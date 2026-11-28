@@ -36,10 +36,7 @@ export const useChannel = <T>({
       channel.on(event, ({ data: data }) => {
         setState(parser(data))
       })
-      channel.on(
-        "auth_expired",
-        _ => socket.disconnect(reload)
-      )
+      channel.on("auth_expired", (_) => socket.disconnect(reload))
 
       channel
         .join()
@@ -60,7 +57,7 @@ export const useChannel = <T>({
             console.error(`joining topic ${topic} failed`, reason)
           }
         })
-        .receive("timeout", _ => socket.disconnect(reload))
+        .receive("timeout", (_) => socket.disconnect(reload))
     }
 
     return () => {
@@ -162,7 +159,7 @@ export const useCheckedTwoWayChannel = <T, U, V>({
       channel.on(event, (data: { data: unknown }) => {
         onOk(data)
       })
-      channel.on("auth_expired", _ => socket.disconnect(reload))
+      channel.on("auth_expired", (_) => socket.disconnect(reload))
 
       channel
         .join()
@@ -183,7 +180,7 @@ export const useCheckedTwoWayChannel = <T, U, V>({
             console.error(`joining topic ${topic} failed`, reason)
           }
         })
-        .receive("timeout", _ => socket.disconnect(reload))
+        .receive("timeout", (_) => socket.disconnect(reload))
     }
 
     return () => {

@@ -138,7 +138,7 @@ const subscribe = (
   channel.on("train_vehicles", handleTrainVehicles)
 
   // Reload our session if the auth has expired
-  channel.on("auth_expired", _ => socket.disconnect(reload))
+  channel.on("auth_expired", (_) => socket.disconnect(reload))
 
   channel
     .join()
@@ -147,7 +147,7 @@ const subscribe = (
       // eslint-disable-next-line no-console
       console.error("Train vehicles join failed", reason)
     })
-    .receive("timeout", _ => socket.disconnect(reload))
+    .receive("timeout", (_) => socket.disconnect(reload))
   return channel
 }
 
