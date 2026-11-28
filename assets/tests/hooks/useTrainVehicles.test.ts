@@ -112,7 +112,14 @@ describe("useTrainVehicles", () => {
   test("reloads the window on channel timeout", async () => {
     const reloadSpy = jest.spyOn(browser, "reload")
     reloadSpy.mockImplementationOnce(() => ({}))
+
     const mockSocket = makeMockSocket()
+    const disconnectSpy = jest
+      .spyOn(mockSocket, "disconnect")
+      .mockImplementation((callback?: () => void | Promise<void>) => {
+        callback?.()
+      })
+
     const mockChannel = makeMockChannel("timeout")
     mockSocket.channel.mockImplementationOnce(() => mockChannel)
 
@@ -120,5 +127,8 @@ describe("useTrainVehicles", () => {
 
     expect(reloadSpy).toHaveBeenCalled()
     reloadSpy.mockRestore()
+
+    expect(disconnectSpy).toHaveBeenCalled()
+    disconnectSpy.mockRestore()
   })
 })

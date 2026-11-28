@@ -36,7 +36,10 @@ export const useChannel = <T>({
       channel.on(event, ({ data: data }) => {
         setState(parser(data))
       })
-      channel.on("auth_expired", reload)
+      channel.on(
+        "auth_expired",
+        _ => socket.disconnect(reload)
+      )
 
       channel
         .join()
@@ -51,13 +54,13 @@ export const useChannel = <T>({
 
         .receive("error", ({ reason }) => {
           if (reason === "not_authenticated") {
-            reload()
+            socket.disconnect(reload)
           } else {
             // eslint-disable-next-line no-console
             console.error(`joining topic ${topic} failed`, reason)
           }
         })
-        .receive("timeout", reload)
+        .receive("timeout", _ => socket.disconnect(reload))
     }
 
     return () => {
@@ -159,7 +162,7 @@ export const useCheckedTwoWayChannel = <T, U, V>({
       channel.on(event, (data: { data: unknown }) => {
         onOk(data)
       })
-      channel.on("auth_expired", reload)
+      channel.on("auth_expired", _ => socket.disconnect(reload))
 
       channel
         .join()
@@ -174,13 +177,13 @@ export const useCheckedTwoWayChannel = <T, U, V>({
         })
         .receive("error", ({ reason }) => {
           if (reason === "not_authenticated") {
-            reload()
+            socket.disconnect(reload)
           } else {
             // eslint-disable-next-line no-console
             console.error(`joining topic ${topic} failed`, reason)
           }
         })
-        .receive("timeout", reload)
+        .receive("timeout", _ => socket.disconnect(reload))
     }
 
     return () => {

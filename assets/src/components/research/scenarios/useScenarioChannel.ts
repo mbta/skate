@@ -69,7 +69,7 @@ export const useScenarioChannel = <T = unknown, Id extends string = string>(
       }
     })
 
-    channel.on("auth_expired", reload)
+    channel.on("auth_expired", _ => socket.disconnect(reload))
 
     channel
       .join()
