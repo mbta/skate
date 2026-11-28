@@ -36,7 +36,7 @@ defmodule SkateWeb.SocketMonitorTest do
         end)
 
       assert log =~
-               ~r/event=phoenix\.socket_disconnected reason='\{:error, :closed\}' duration=\d+/
+               ~r/event=phoenix\.socket_disconnected reason='\{:error, :closed\}' duration_ms=\d+/
     end
   end
 
@@ -80,7 +80,7 @@ defmodule SkateWeb.SocketMonitorTest do
         end)
 
       assert log =~
-               ~r/event=phoenix\.socket_disconnected reason=':killed' duration=\d+/
+               ~r/event=phoenix\.socket_disconnected reason=':killed' duration_ms=\d+/
     end
   end
 end
