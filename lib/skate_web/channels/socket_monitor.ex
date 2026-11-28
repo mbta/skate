@@ -80,7 +80,9 @@ defmodule SkateWeb.SocketMonitor do
         Logger.info(fn ->
           "event=phoenix.socket_disconnected " <>
             "reason='#{inspect(reason)}' " <>
-            "duration=#{max(System.monotonic_time() - connected_at, 0)}"
+            "duration_ms=#{System.convert_time_unit(System.monotonic_time() - connected_at,
+            :native,
+            :millisecond)}"
         end)
 
         Process.demonitor(ref, [:flush])
@@ -102,7 +104,9 @@ defmodule SkateWeb.SocketMonitor do
         Logger.info(fn ->
           "event=phoenix.socket_disconnected " <>
             "reason='#{inspect(reason)}' " <>
-            "duration=#{max(System.monotonic_time() - connected_at, 0)}"
+            "duration_ms=#{System.convert_time_unit(System.monotonic_time() - connected_at,
+            :native,
+            :millisecond)}"
         end)
 
         {:noreply, state}
