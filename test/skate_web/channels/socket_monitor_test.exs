@@ -63,18 +63,19 @@ defmodule SkateWeb.SocketMonitorTest do
       refute SocketMonitor |> :sys.get_state() |> Map.has_key?(self())
     end
 
-    test "multiple calls to monitor/2 update timestamp" do
+    test "multiple calls to monitor/2 update reference and timestamp" do
       {:ok, user_socket_state} = UserSocket.init(@user_socket_initial_state)
 
-      assert {:ok, previous_timestamp} =
+      assert {:ok, {previous_ref, previous_timestamp}} =
                SocketMonitor |> :sys.get_state() |> Map.fetch(self())
 
       {_, %Phoenix.Socket{} = socket} = user_socket_state
       SocketMonitor.monitor(socket)
 
-      assert {:ok, current_timestamp} =
+      assert {:ok, {current_ref, current_timestamp}} =
                SocketMonitor |> :sys.get_state() |> Map.fetch(self())
 
+      refute current_ref == previous_ref
       assert current_timestamp > previous_timestamp
 
       :ok = UserSocket.terminate({:error, :closed}, user_socket_state)
