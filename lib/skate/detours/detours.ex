@@ -25,13 +25,16 @@ defmodule Skate.Detours.Detours do
   """
 
   def list_detours do
-    Repo.all(Skate.Detours.Db.Detour.Queries.select_detour_list_info())
+    Repo.all(
+      Skate.Detours.Db.Detour.Queries.select_detour_list_info(),
+      telemetry_options: [function: :list_detours]
+    )
   end
 
   def list_detours(fields) do
     Skate.Detours.Db.Detour.Queries.select_fields(fields)
     |> Skate.Detours.Db.Detour.Queries.sorted_by_last_updated()
-    |> Repo.all()
+    |> Repo.all(telemetry_options: [function: :list_detours__with_fields])
   end
 
   def detours_for_route(route_id, status, limit \\ nil, offset \\ nil, filters \\ %{})
@@ -41,7 +44,7 @@ defmodule Skate.Detours.Detours do
     |> apply_status_filter(status)
     |> apply_filters(filters)
     |> apply_pagination(limit, offset)
-    |> Repo.all()
+    |> Repo.all(telemetry_options: [function: :detours_for_route__all])
     |> Enum.map(&db_detour_to_detour/1)
     |> Enum.reject(&is_nil/1)
   end
@@ -52,7 +55,7 @@ defmodule Skate.Detours.Detours do
     |> apply_route_id_filter(route_id)
     |> apply_filters(filters)
     |> apply_pagination(limit, offset)
-    |> Repo.all()
+    |> Repo.all(telemetry_options: [function: :detours_for_route])
     |> Enum.map(&db_detour_to_detour/1)
     |> Enum.reject(&is_nil/1)
   end
@@ -63,7 +66,11 @@ defmodule Skate.Detours.Detours do
     Skate.Detours.Db.Detour.Queries.select_detour_list_info()
     |> apply_status_filter(status)
     |> apply_filters(filters)
-    |> Repo.aggregate(:count, :id)
+    |> Repo.aggregate(
+      :count,
+      :id,
+      telemetry_options: [function: :count_detours_for_route__all]
+    )
   end
 
   def count_detours_for_route(route_id, status, filters) do
@@ -71,7 +78,11 @@ defmodule Skate.Detours.Detours do
     |> apply_status_filter(status)
     |> apply_route_id_filter(route_id)
     |> apply_filters(filters)
-    |> Repo.aggregate(:count, :id)
+    |> Repo.aggregate(
+      :count,
+      :id,
+      telemetry_options: [function: :count_detours_for_route]
+    )
   end
 
   defp apply_status_filter(query, status) do
@@ -146,7 +157,7 @@ defmodule Skate.Detours.Detours do
     |> apply_user_and_status_filter(user_id, status)
     |> apply_filters(filters)
     |> apply_pagination(limit, offset)
-    |> Repo.all()
+    |> Repo.all(telemetry_options: [function: :detours_for_user])
     |> Enum.map(&db_detour_to_detour/1)
     |> Enum.reject(&is_nil/1)
   end
@@ -155,7 +166,11 @@ defmodule Skate.Detours.Detours do
     Skate.Detours.Db.Detour.Queries.select_detour_list_info()
     |> apply_user_and_status_filter(user_id, status)
     |> apply_filters(filters)
-    |> Repo.aggregate(:count, :id)
+    |> Repo.aggregate(
+      :count,
+      :id,
+      telemetry_options: [function: :count_detours_for_user]
+    )
   end
 
   defp apply_user_and_status_filter(query, user_id, :draft) do
@@ -187,7 +202,13 @@ defmodule Skate.Detours.Detours do
       ** (Ecto.NoResultsError)
 
   """
-  def get_detour!(id), do: Repo.get!(Detour, id)
+  def get_detour!(id),
+    do:
+      Repo.get!(
+        Detour,
+        id,
+        telemetry_options: [function: :get_detour!]
+      )
 
   @doc """
   Gets a single detour.
@@ -208,7 +229,13 @@ defmodule Skate.Detours.Detours do
       ** (ArgumentError)
 
   """
-  def get_detour(id), do: Repo.get(Detour, id)
+  def get_detour(id),
+    do:
+      Repo.get(
+        Detour,
+        id,
+        telemetry_options: [function: :get_detour]
+      )
 
   @doc """
   Gets a single detour authored by the provided user_id.
@@ -224,7 +251,13 @@ defmodule Skate.Detours.Detours do
       ** (Ecto.NoResultsError)
 
   """
-  def get_detour_for_user!(id, user_id), do: Repo.get_by!(Detour, id: id, author_id: user_id)
+  def get_detour_for_user!(id, user_id),
+    do:
+      Repo.get_by!(
+        Detour,
+        [id: id, author_id: user_id],
+        telemery_options: [function: :get_detour_for_user!]
+      )
 
   @doc """
   Gets a single detour with state intact.
@@ -245,7 +278,7 @@ defmodule Skate.Detours.Detours do
     detour =
       (detour in Skate.Detours.Db.Detour)
       |> from(where: detour.id == ^id, preload: [:author])
-      |> Repo.one!()
+      |> Repo.one!(telemetry_options: [function: :get_detour_with_state!])
 
     %DetourWithState{
       state: SnapshotSerde.serialize(detour),
@@ -279,7 +312,8 @@ defmodule Skate.Detours.Detours do
              enriched_changeset,
              returning: true,
              conflict_target: [:id],
-             on_conflict: {:replace, Map.keys(enriched_changeset.changes)}
+             on_conflict: {:replace, Map.keys(enriched_changeset.changes)},
+             telemetry_options: [function: :do_upsert_from_snapshot]
            ) do
       handle_detour_updated(enriched_changeset, new_record, author_id)
       {:ok, new_record}
@@ -292,7 +326,11 @@ defmodule Skate.Detours.Detours do
     swiftly_response = update_swiftly(partial_changeset, detour)
     changeset = Detour.put_change_from_swiftly(swiftly_response, partial_changeset)
 
-    with {:ok, new_record} <- Repo.update(changeset) do
+    with {:ok, new_record} <-
+           Repo.update(
+             changeset,
+             telemetry_options: [function: :autoclose_detour]
+           ) do
       handle_detour_updated(changeset, new_record, new_record.author_id)
       {:ok, nil}
     end
@@ -356,7 +394,7 @@ defmodule Skate.Detours.Detours do
          changeset <-
            Skate.Detours.Db.Detour.put_change_from_swiftly(swiftly_response, partial_changeset),
          {:ok, new_record} <-
-           Repo.update(changeset) do
+           Repo.update(changeset, telemetry_options: [function: :activate_detour]) do
       handle_detour_updated(changeset, new_record, author_id)
       {:ok, new_record}
     end
@@ -365,11 +403,15 @@ defmodule Skate.Detours.Detours do
   def manual_deactivate_detour(detour_id) do
     get_detour!(detour_id)
     |> build_deactivation_changeset()
-    |> Repo.update!()
+    |> Repo.update!(telemetry_options: [function: :manual_deactivate_detour])
   end
 
   defp fetch_detour_for_activation(detour_id, user_id) do
-    case Repo.get(Detour, detour_id) do
+    case Repo.get(
+           Detour,
+           detour_id,
+           telemetry_options: [function: :fetch_detour_for_activation]
+         ) do
       nil ->
         {:error, :not_found}
 
@@ -413,7 +455,7 @@ defmodule Skate.Detours.Detours do
     with {:ok, new_draft_detour} <-
            %Detour{author_id: author_id, copied_from: detour}
            |> Detour.copy_to_draft_changeset(detour)
-           |> Repo.insert() do
+           |> Repo.insert(telemetry_options: [function: :copy_to_draft_detour]) do
       broadcast_detour(new_draft_detour, author_id)
       {:ok, new_draft_detour}
     end
@@ -785,7 +827,7 @@ defmodule Skate.Detours.Detours do
     skate_detour_ids =
       Skate.Detours.Db.Detour.Queries.select_detour_list_info()
       |> where([detour: d], d.status == :active and d.is_text_only != true)
-      |> Repo.all()
+      |> Repo.all(telemetry_options: [function: :do_sync_swiftly_with_skate])
       |> Enum.map(fn detour -> detour.id end)
       |> MapSet.new()
 
@@ -990,14 +1032,14 @@ defmodule Skate.Detours.Detours do
 
   """
   def delete_detour(%Detour{} = detour) do
-    Repo.delete(detour)
+    Repo.delete(detour, telemetry_options: [function: :delete_detour])
   end
 
   @doc """
   Deletes all detours.
   """
   def delete_all_detours() do
-    Repo.delete_all(Detour)
+    Repo.delete_all(Detour, telemetry_options: [function: :delete_all_detours])
   end
 
   @doc """
