@@ -1,9 +1,12 @@
 import { jest } from "@jest/globals"
 import { Socket, PushStatus, Channel } from "phoenix"
 
-export const makeMockSocket = (): Socket & { channel: jest.Mock } =>
+export const makeMockSocket = (
+  callback?: () => void | Promise<void>
+): Socket & { channel: jest.Mock } =>
   ({
     channel: jest.fn(),
+    disconnect: callback ?? jest.fn<() => void | Promise<void>>(),
   }) as Socket & { channel: jest.Mock }
 
 export const makeMockChannel = (

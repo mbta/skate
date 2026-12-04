@@ -76,7 +76,7 @@ const subscribe = ({
         handleDeleted(detourId)
       }
     })
-  channel.on("auth_expired", reload)
+  channel.on("auth_expired", (_) => socket.disconnect(reload))
 
   channel
     .join()
@@ -106,13 +106,13 @@ const subscribe = ({
 
     .receive("error", ({ reason }) => {
       if (reason === "not_authenticated") {
-        reload()
+        socket.disconnect(reload)
       } else {
         // eslint-disable-next-line no-console
         console.error(`joining topic ${topic} failed`, reason)
       }
     })
-    .receive("timeout", reload)
+    .receive("timeout", (_) => socket.disconnect(reload))
 
   return channel
 }
@@ -341,7 +341,7 @@ const subscribeByRoute = (
       return activeDetours
     })
   })
-  channel.on("auth_expired", reload)
+  channel.on("auth_expired", (_) => socket.disconnect(reload))
 
   channel
     .join()
@@ -358,13 +358,13 @@ const subscribeByRoute = (
 
     .receive("error", ({ reason }) => {
       if (reason === "not_authenticated") {
-        reload()
+        socket.disconnect(reload)
       } else {
         // eslint-disable-next-line no-console
         console.error(`joining topic ${topicWithRoute} failed`, reason)
       }
     })
-    .receive("timeout", reload)
+    .receive("timeout", (_) => socket.disconnect(reload))
 
   return channel
 }
