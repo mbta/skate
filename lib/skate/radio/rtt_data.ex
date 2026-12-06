@@ -1,6 +1,6 @@
 defmodule Skate.Radio.RttData do
   @moduledoc """
-  Runtime contract for JSON-ready frontend `RttCall` data.
+  Runtime contract for JSON-ready frontend `RadioRTT` data.
 
   Required fields must be strings. Optional string fields are omitted when nil;
   response fields also allow explicit nil. Timestamps are strings on the wire,
