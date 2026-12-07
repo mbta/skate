@@ -8,7 +8,9 @@ defmodule Report.MaxConnections do
   @impl Report
   def run() do
     {:ok, %Postgrex.Result{rows: [[max_connections]]}} =
-      Ecto.Adapters.SQL.query(Skate.Repo, "SHOW max_connections")
+      Ecto.Adapters.SQL.query(Skate.Repo, "SHOW max_connections",
+        telemetry_options: [function: :report_max_connections]
+      )
 
     {:ok, [%{max_connections: max_connections}]}
   end
