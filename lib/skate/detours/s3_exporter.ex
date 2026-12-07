@@ -38,7 +38,7 @@ defmodule Skate.Detours.S3Exporter do
       Detour
       |> Ecto.Query.where(status: ^status)
       |> Ecto.Query.order_by(^order_by)
-      |> Skate.Repo.all()
+      |> Skate.Repo.all(telemetry_options: [function: :detours__s3_exporter__export])
 
     converted =
       selected
