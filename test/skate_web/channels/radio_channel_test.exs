@@ -9,11 +9,19 @@ defmodule SkateWeb.RadioChannelTest do
   setup do
     reassign_env(:skate, :valid_token_fn, fn _socket -> true end)
 
-    if Process.whereis(Store) do
-      Store.reset_all()
-    end
+    cleanup_store()
+
+    on_exit(fn -> cleanup_store() end)
 
     %{socket: socket(UserSocket, "", %{})}
+  end
+
+  defp cleanup_store do
+    Enum.each(Store.types(), fn type ->
+      Enum.each(Store.all(type), fn {id, _entity} ->
+        Store.delete(type, id)
+      end)
+    end)
   end
 
   test "joins collection and individual topics and pushes updates", %{socket: socket} do

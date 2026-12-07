@@ -58,21 +58,6 @@ defmodule Skate.Radio.Store do
     :ok
   end
 
-  @spec reset(entity_type(), GenServer.server()) :: :ok
-  def reset(type, name \\ __MODULE__) when type in @types do
-    Agent.update(name, &Map.put(&1, type, %{}))
-    broadcast("radio:#{type}", %{})
-    :ok
-  end
-
-  @spec reset_all(GenServer.server()) :: :ok
-  def reset_all(name \\ __MODULE__) do
-    Agent.update(name, fn _ -> Map.new(@types, &{&1, %{}}) end)
-
-    Enum.each(@types, fn type -> broadcast("radio:#{type}", %{}) end)
-    :ok
-  end
-
   defp broadcast(topic, data) do
     Phoenix.PubSub.broadcast(Skate.PubSub, topic, {:radio_updated, topic, data})
   end
