@@ -57,7 +57,7 @@ defmodule Skate.Notifications.Notification do
     |> select_detour_info()
     |> select_detour_expiration_notifications()
     |> where(id: ^id)
-    |> Skate.Repo.one()
+    |> Skate.Repo.one(telemetry_options: [function: :get_notification])
   end
 
   @doc """
@@ -79,7 +79,8 @@ defmodule Skate.Notifications.Notification do
         where: [id: ^id],
         join: user in assoc(n, :users),
         select: user.id
-      )
+      ),
+      telemetry_options: [function: :get_notification_user_ids]
     )
   end
 
@@ -196,7 +197,7 @@ defmodule Skate.Notifications.Notification do
   def create_bridge_movement_notification(attrs) do
     %Notifications.Db.BridgeMovement{}
     |> Notifications.Db.BridgeMovement.changeset(attrs)
-    |> Skate.Repo.insert()
+    |> Skate.Repo.insert(telemetry_options: [function: :create_bridge_movement_notification])
     |> log_notification()
     |> broadcast_notification(:users_from_notification)
   end
@@ -204,7 +205,7 @@ defmodule Skate.Notifications.Notification do
   def create_block_waiver_notification(attrs) do
     %Notifications.Db.BlockWaiver{}
     |> Notifications.Db.BlockWaiver.changeset(attrs)
-    |> Skate.Repo.insert()
+    |> Skate.Repo.insert(telemetry_options: [function: :create_block_waiver_notification])
     |> log_notification()
     |> broadcast_notification(:users_from_notification)
   end
@@ -263,7 +264,7 @@ defmodule Skate.Notifications.Notification do
     detour
     |> Ecto.build_assoc(:detour_expiration_notifications)
     |> Notifications.Db.DetourExpiration.changeset(params)
-    |> Skate.Repo.insert()
+    |> Skate.Repo.insert(telemetry_options: [function: :create_detour_expiration_notification])
     |> log_notification()
     |> broadcast_notification(:users_from_notification)
   end
@@ -278,7 +279,9 @@ defmodule Skate.Notifications.Notification do
       status: :deactivated,
       route_id: detour.route_id
     })
-    |> Skate.Repo.insert()
+    |> Skate.Repo.insert(
+      telemetry_options: [function: :create_deactivated_detour_notification_from_detour]
+    )
     |> log_notification()
     |> broadcast_notification(:users_from_notification)
   end
@@ -293,7 +296,9 @@ defmodule Skate.Notifications.Notification do
       status: :activated,
       route_id: detour.route_id
     })
-    |> Skate.Repo.insert()
+    |> Skate.Repo.insert(
+      telemetry_options: [function: :create_activated_detour_notification_from_detour]
+    )
     |> log_notification()
     |> broadcast_notification(:users_from_notification)
   end
@@ -308,7 +313,9 @@ defmodule Skate.Notifications.Notification do
       status: :updated,
       route_id: detour.route_id
     })
-    |> Skate.Repo.insert()
+    |> Skate.Repo.insert(
+      telemetry_options: [function: :create_updated_detour_notification_from_detour]
+    )
     |> log_notification()
     |> broadcast_notification(:users_from_notification)
   end
@@ -327,7 +334,7 @@ defmodule Skate.Notifications.Notification do
     |> select_detour_expiration_notifications()
     |> where([notification: n], n.created_at > ^cutoff_time)
     |> order_by([notification: n], desc: n.created_at)
-    |> Skate.Repo.all()
+    |> Skate.Repo.all(telemetry_options: [function: :unexpired_notifications_for_user])
     |> Enum.map(&NotificationEncoder.from_db_notification/1)
   end
 
@@ -342,7 +349,11 @@ defmodule Skate.Notifications.Notification do
         where: nu.notification_id in ^notification_ids
       )
 
-    Skate.Repo.update_all(query, set: [state: read_state])
+    Skate.Repo.update_all(
+      query,
+      [set: [state: read_state]],
+      telemetry_options: [function: :update_read_states]
+    )
   end
 
   defdelegate subscribe(user_id), to: Notifications.NotificationServer
