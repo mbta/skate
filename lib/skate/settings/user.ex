@@ -12,7 +12,11 @@ defmodule Skate.Settings.User do
   Get a user with the matching email, if one exists
   """
   def get_by_email(email) when is_binary(email) do
-    Skate.Repo.get_by(DbUser, email: String.downcase(email))
+    Skate.Repo.get_by(
+      DbUser,
+      [email: String.downcase(email)],
+      telemetry_options: [function: :get_by_email]
+    )
   end
 
   @spec get_by_id(integer()) :: DbUser.t() | nil
@@ -20,7 +24,7 @@ defmodule Skate.Settings.User do
   Get a user by ID, if one exists
   """
   def get_by_id(id) do
-    Skate.Repo.get(DbUser, id)
+    Skate.Repo.get(DbUser, id, telemetry_options: [function: :get_by_id])
   end
 
   @spec get_by_id!(integer()) :: DbUser.t()
@@ -28,12 +32,12 @@ defmodule Skate.Settings.User do
   Get a user by ID or raise an error if none found.
   """
   def get_by_id!(id) do
-    Skate.Repo.get!(DbUser, id)
+    Skate.Repo.get!(DbUser, id, telemetry_options: [function: :get_by_id!])
   end
 
   @spec get_all() :: [DbUser.t()]
   def get_all() do
-    Skate.Repo.all(DbUser)
+    Skate.Repo.all(DbUser, telemetry_options: [function: :get_all])
   end
 
   @spec upsert(username :: String.t(), email :: String.t()) :: DbUser.t()
@@ -55,7 +59,8 @@ defmodule Skate.Settings.User do
             }),
             returning: true,
             conflict_target: [:username],
-            on_conflict: {:replace, [:email]}
+            on_conflict: {:replace, [:email]},
+            telemetry_options: [function: :upsert]
           )
 
         existing_user_with_email ->
@@ -64,18 +69,24 @@ defmodule Skate.Settings.User do
       end
 
     if is_nil(user.uuid) do
-      user |> Ecto.Changeset.change(%{uuid: Ecto.UUID.generate()}) |> Skate.Repo.update!()
+      user
+      |> Ecto.Changeset.change(%{uuid: Ecto.UUID.generate()})
+      |> Skate.Repo.update!(telemetry_options: [functioin: :upsert])
     else
       user
     end
   end
 
   def list_users_with_route_ids(route_ids) do
-    Skate.Repo.all(from(u in users_for_route_ids_query(route_ids), select: [:id], distinct: true))
+    Skate.Repo.all(
+      from(u in users_for_route_ids_query(route_ids), select: [:id], distinct: true),
+      telemetry_options: [function: :list_users_with_route_ids]
+    )
   end
 
   def all_test_group_names(user) do
-    user = Skate.Repo.preload(user, :test_groups)
+    user =
+      Skate.Repo.preload(user, :test_groups, telemetry_options: [function: :all_test_group_names])
 
     enabled_test_groups = TestGroup.get_override_enabled()
 
