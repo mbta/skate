@@ -45,9 +45,9 @@ defmodule Skate.Telemetry do
         "function=#{function} " <>
         "connection_id=#{connection_id} " <>
         "num_rows=#{num_rows} " <>
-        "decode_time_ms=#{System.convert_time_unit(decode_time, :native, :microsecond) / 1_000} " <>
-        "query_time_ms=#{System.convert_time_unit(query_time, :native, :microsecond) / 1_000} " <>
-        "total_time_ms=#{System.convert_time_unit(total_time, :native, :microsecond) / 1_000}"
+        "decode_time_μs=#{System.convert_time_unit(decode_time, :native, :microsecond)} " <>
+        "query_time_μs=#{System.convert_time_unit(query_time, :native, :microsecond)} " <>
+        "total_time_μs=#{System.convert_time_unit(total_time, :native, :microsecond)}"
     end)
   end
 
