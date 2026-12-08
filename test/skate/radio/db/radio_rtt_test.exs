@@ -9,7 +9,7 @@ defmodule Skate.Radio.Db.RadioRTTTest do
         call_type: "RTT",
         vehicle_id: "y0501",
         received_at: ~N[2026-12-04 22:00:00.123456],
-        last_sequence_number: Decimal.new("340282366920938463463374607431768211455")
+        last_sequence_number: Decimal.new(340_282_366_920_938_463_463_374_607_431_768_211_455)
       }
     }
   end
