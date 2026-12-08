@@ -45,7 +45,8 @@ defmodule Skate.Settings.UserSettings do
         }),
         returning: true,
         conflict_target: [:user_id],
-        on_conflict: {:replace, [:user_id]}
+        on_conflict: {:replace, [:user_id]},
+        telemetry_options: [function: :get_or_create]
       )
 
     %__MODULE__{
@@ -65,7 +66,8 @@ defmodule Skate.Settings.UserSettings do
         on: user.id == user_settings.user_id,
         where: user.id == ^user_id
       ),
-      set: [{field, db_value}]
+      [set: [{field, db_value}]],
+      telemetry_options: [function: :set]
     )
 
     :ok
