@@ -45,7 +45,7 @@ defmodule Skate.Radio.VehicleData do
   @doc """
   Maps the RTT-related fields to JSON-ready format.
   """
-  @spec map_rtt_fields(map()) ::
+  @spec map_rtt_fields(term()) ::
           {:ok, data()} | {:error, :invalid_rtt_data}
   def map_rtt_fields(%{"CurrentGroup" => group})
       when not is_map(group) and not is_nil(group) do
@@ -94,7 +94,7 @@ defmodule Skate.Radio.VehicleData do
   Missing or unavailable realtime data leaves vehicle fields absent. Lookup
   failures are logged; invalid RTT data is returned as an error.
   """
-  @spec merge_and_validate_data(map()) ::
+  @spec merge_and_validate_data(term()) ::
           {:ok, RttData.t()}
           | {:error,
              :invalid_rtt_data | :invalid_vehicle_id | {:invalid_rtt_data, RttData.error()}}
