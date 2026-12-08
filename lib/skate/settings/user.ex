@@ -71,7 +71,7 @@ defmodule Skate.Settings.User do
     if is_nil(user.uuid) do
       user
       |> Ecto.Changeset.change(%{uuid: Ecto.UUID.generate()})
-      |> Skate.Repo.update!(telemetry_options: [functioin: :upsert])
+      |> Skate.Repo.update!(telemetry_options: [function: :upsert])
     else
       user
     end
