@@ -42,6 +42,6 @@ defmodule Skate.TelemetryTest do
                       source: "detours"
                     }}
 
-    assert log =~ "Telemetry for db query, source=detours"
+    assert log =~ "Database query source=detours"
   end
 end
