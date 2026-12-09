@@ -22,10 +22,18 @@ defmodule Skate.Detours.NotificationScheduler do
   def do_detour_activated(detour, expires_at) do
     [expired_task, warning_task] = generate_changesets(detour, expires_at)
 
-    Skate.Repo.transaction(
-      fn -> [Skate.Repo.insert!(expired_task), Skate.Repo.insert!(warning_task)] end,
-      telemetry_options: [function: :do_detour_activated]
-    )
+    Skate.Repo.transaction(fn ->
+      [
+        Skate.Repo.insert!(
+          expired_task,
+          telemetry_options: [function: :do_detour_activated]
+        ),
+        Skate.Repo.insert!(
+          warning_task,
+          telemetry_options: [function: :do_detour_activated]
+        )
+      ]
+    end)
   end
 
   def detour_deactivated(%Detour{status: :past} = detour) do

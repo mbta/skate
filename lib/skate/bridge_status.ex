@@ -44,7 +44,7 @@ defmodule Skate.BridgeStatus do
     |> Ecto.Multi.run(:bridge_movement_notification, fn _repo, _multi ->
       Notifications.Notification.create_bridge_movement_notification(attrs)
     end)
-    |> Skate.Repo.transaction(telemetry_options: [function: :maybe_record_bridge_status])
+    |> Skate.Repo.transaction()
     |> case do
       {:ok, %{bridge_movement_notification: out}} -> {:ok, out}
       {:error, name, message, _multi_map} -> {:error, {name, message}}
