@@ -297,7 +297,8 @@ defmodule Realtime.VehiclesTest do
                  }
         end)
 
-      assert log =~ "block_date_missing block_id=block1 trip_id=trip1 service_id=service route_id=route1"
+      assert log =~
+               "block_date_missing block_id=block1 trip_id=trip1 service_id=service route_id=route1"
     end
 
     test "includes trip without a vehicle as a ghost" do
