@@ -256,7 +256,7 @@ defmodule Skate.Detours.Detours do
       Repo.get_by!(
         Detour,
         [id: id, author_id: user_id],
-        telemery_options: [function: :get_detour_for_user!]
+        telemetry_options: [function: :get_detour_for_user!]
       )
 
   @doc """
