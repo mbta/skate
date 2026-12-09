@@ -38,7 +38,7 @@ defmodule Skate.Settings.RouteTab do
   @spec get_all_for_user(DbUser.id()) :: [t()]
   def get_all_for_user(user_id) do
     from(rt in DbRouteTab, join: u in assoc(rt, :user), where: u.id == ^user_id)
-    |> Repo.all()
+    |> Repo.all(telemetry_options: [function: :get_all_for_user])
     |> Enum.map(&db_route_tab_to_route_tab(&1))
   end
 
@@ -54,11 +54,11 @@ defmodule Skate.Settings.RouteTab do
 
     user_id
     |> User.get_by_id!()
-    |> Repo.preload(:route_tabs)
+    |> Repo.preload(:route_tabs, telemetry_options: [function: :update_for_all_user!])
     |> DbUser.changeset(%{route_tabs: Enum.map(unmodified_route_tabs, &Map.from_struct/1)})
-    |> Repo.update!()
+    |> Repo.update!(telemetry_options: [function: :update_for_all_user!])
     |> DbUser.changeset(%{route_tabs: Enum.map(route_tabs, &Map.from_struct/1)})
-    |> Repo.update!()
+    |> Repo.update!(telemetry_options: [function: :update_for_all_user!])
     |> Map.get(:route_tabs)
     |> Enum.map(&db_route_tab_to_route_tab(&1))
   end

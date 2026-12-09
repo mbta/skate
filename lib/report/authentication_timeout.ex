@@ -8,7 +8,9 @@ defmodule Report.AuthenticationTimeout do
   @impl Report
   def run() do
     {:ok, %Postgrex.Result{rows: [[authentication_timeout]]}} =
-      Ecto.Adapters.SQL.query(Skate.Repo, "SHOW authentication_timeout")
+      Ecto.Adapters.SQL.query(Skate.Repo, "SHOW authentication_timeout",
+        telemetry_options: [function: :report_authentication_timeout]
+      )
 
     {:ok, [%{max_connections: authentication_timeout}]}
   end

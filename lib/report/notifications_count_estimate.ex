@@ -11,7 +11,8 @@ defmodule Report.NotificationsCountEstimate do
   def run() do
     [count] =
       Skate.Repo.all(
-        from(p in "pg_class", where: p.relname == "notifications", select: p.reltuples)
+        from(p in "pg_class", where: p.relname == "notifications", select: p.reltuples),
+        telemetry_options: [function: :report_notifications_count_estimate]
       )
 
     {:ok, [%{count: count}]}
