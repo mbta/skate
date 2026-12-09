@@ -44,7 +44,7 @@ defmodule Skate.BridgeStatus do
     |> Ecto.Multi.run(:bridge_movement_notification, fn _repo, _multi ->
       Notifications.Notification.create_bridge_movement_notification(attrs)
     end)
-    |> Skate.Repo.transaction()
+    |> Skate.Repo.transaction(telemetry_options: [function: :maybe_record_bridge_status])
     |> case do
       {:ok, %{bridge_movement_notification: out}} -> {:ok, out}
       {:error, name, message, _multi_map} -> {:error, {name, message}}
@@ -69,7 +69,11 @@ defmodule Skate.BridgeStatus do
 
   defp lock_bridge_movements_table(multi) do
     Ecto.Multi.run(multi, :lock_bridge_movements_table, fn repo, _ ->
-      repo.query("LOCK TABLE bridge_movements")
+      repo.query(
+        "LOCK TABLE bridge_movements",
+        [],
+        telemetry_options: [function: :lock_bridge_movements_table]
+      )
     end)
   end
 
@@ -82,7 +86,8 @@ defmodule Skate.BridgeStatus do
       from(bm in Notifications.Db.BridgeMovement,
         where: bm.status == ^status,
         where: bm.inserted_at > ^cutoff_time
-      )
+      ),
+      telemetry_options: [function: :assert_bridge_movement_nonexistent]
     )
     |> Ecto.Multi.run(:bridge_movement_already_exists, fn
       _, %{bridge_movement_exists?: true} -> {:error, "Bridge Movement Already Exists"}
