@@ -11,7 +11,7 @@ defmodule Report.UserConfigurations do
   def run() do
     all_user_configuration =
       from(user in Skate.Settings.Db.User)
-      |> Skate.Repo.all()
+      |> Skate.Repo.all(telemetry_options: [function: :report_user_configurations])
       |> Skate.Repo.preload([:user_settings, :route_tabs])
       |> Enum.map(&format_configuration(&1))
 

@@ -35,7 +35,7 @@ defmodule Skate.Telemetry do
         %{
           options: [function: function],
           result: {:ok, %{connection_id: connection_id, num_rows: num_rows}},
-          source: "detours" = source
+          source: source
         },
         _
       ) do

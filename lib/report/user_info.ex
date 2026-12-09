@@ -20,7 +20,8 @@ defmodule Report.UserInfo do
            "uuid" => u.uuid,
            "email" => u.email
          }
-       )
+       ),
+       telemetry_options: [function: :report_user_info]
      )}
   end
 
