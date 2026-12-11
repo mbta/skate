@@ -55,17 +55,14 @@ defmodule Skate.Radio.VehicleData do
 
   def map_rtt_fields(
         %{
-          "RadioMessageID" => id,
           "Initiator" => %{"UnitID" => unit_id},
           "InitialTimeStamp" => received_at,
           "MessagePriority" => message_priority
         } = rtt_data
       )
-      when ((is_integer(id) and id >= 0) or (is_binary(id) and id != "")) and
-             is_integer(unit_id) and unit_id > 0 and is_integer(message_priority) and
+      when is_integer(unit_id) and unit_id > 0 and is_integer(message_priority) and
              message_priority >= 0 and is_binary(received_at) and received_at != "" do
     mapped_data = %{
-      "id" => to_string(id),
       "vehicleId" => "y" <> to_string(unit_id),
       "callType" =>
         if(message_priority == 0,

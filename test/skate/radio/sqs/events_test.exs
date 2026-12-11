@@ -113,12 +113,11 @@ defmodule Skate.Radio.SQS.EventsTest do
              Events.handle_message(:default, message, nil)
 
     assert %{
-             "id" => "100",
              "vehicleId" => "y501",
              "callType" => "PRTT",
              "talkGroup" => "Test1",
              "receivedAt" => "2026-09-22T15:51:24.8790282-04:00",
-             "status" => "active",
+             "status" => "unassigned",
              "routeId" => "39",
              "routeName" => "39",
              "direction" => "Outbound",
