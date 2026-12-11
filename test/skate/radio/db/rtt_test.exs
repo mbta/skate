@@ -3,7 +3,6 @@ defmodule Skate.Radio.Db.RttTest do
 
   alias Skate.Radio.Db.{Rtt, VehicleSnapshot}
   alias Skate.Repo
-  alias Skate.Settings.Db.User
 
   test "an RTT can reference a vehicle snapshot" do
     snapshot = Repo.insert!(%VehicleSnapshot{route_id: "1", garage: "Albany"})
@@ -52,7 +51,7 @@ defmodule Skate.Radio.Db.RttTest do
   end
 
   test "deleting a responding user clears the association without deleting the RTT" do
-    user = Repo.insert!(%User{username: "rtt-responder"})
+    user = Skate.Factory.insert(:user, username: "rtt-responder")
 
     rtt =
       Repo.insert!(%Rtt{
