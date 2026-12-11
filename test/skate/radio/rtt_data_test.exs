@@ -6,7 +6,6 @@ defmodule Skate.Radio.RttDataTest do
   setup do
     %{
       data: %{
-        "id" => "100",
         "callType" => "RTT",
         "routeId" => "39",
         "routeName" => "39",
@@ -17,9 +16,9 @@ defmodule Skate.Radio.RttDataTest do
     }
   end
 
-  test "defaults are RTT and active" do
+  test "defaults are RTT and unassigned" do
     assert RttData.default_call_type() == "RTT"
-    assert RttData.default_status() == "active"
+    assert RttData.default_status() == "unassigned"
   end
 
   test "accepts every call type and status", %{data: data} do
@@ -30,7 +29,7 @@ defmodule Skate.Radio.RttDataTest do
   end
 
   test "rejects missing and incorrectly typed required fields", %{data: data} do
-    for field <- ~w(id vehicleId receivedAt callType status) do
+    for field <- ~w(vehicleId receivedAt callType status) do
       for invalid <- [
             Map.delete(data, field),
             Map.put(data, field, nil),
@@ -44,11 +43,11 @@ defmodule Skate.Radio.RttDataTest do
   test "returns only the first validation error", %{data: data} do
     invalid =
       data
-      |> Map.put("id", nil)
+      |> Map.put("vehicleId", nil)
       |> Map.put("routeId", 123)
       |> Map.put("callType", "unknown")
 
-    assert {:error, {:invalid_field, "id"}} = RttData.validate(invalid)
+    assert {:error, {:invalid_field, "vehicleId"}} = RttData.validate(invalid)
   end
 
   test "rejects unknown enum values", %{data: data} do

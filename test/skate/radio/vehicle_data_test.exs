@@ -215,10 +215,12 @@ defmodule Skate.Radio.VehicleDataTest do
       stop_supervised!(Server)
 
       assert {:ok, fields} = VehicleData.map_rtt_fields(rtt_data)
-      assert fields["id"] == "100"
+      refute Map.has_key?(fields, "id")
       assert fields["vehicleId"] == "y501"
       assert fields["talkGroup"] == "Test1"
       refute Map.has_key?(fields, "routeId")
+
+      assert {:ok, ^fields} = VehicleData.map_rtt_fields(Map.delete(rtt_data, "RadioMessageID"))
     end
 
     test "returns the exact RTT call field set with default type and status", %{
@@ -230,7 +232,6 @@ defmodule Skate.Radio.VehicleDataTest do
       assert {:ok, data} = VehicleData.merge_and_validate_data(rtt_data)
 
       assert data == %{
-               "id" => "100",
                "callType" => "RTT",
                "talkGroup" => "Test1",
                "routeId" => "39",
@@ -248,7 +249,7 @@ defmodule Skate.Radio.VehicleDataTest do
                "respondedBy" => nil,
                "answeredAt" => nil,
                "markedDoneAt" => nil,
-               "status" => "active"
+               "status" => "unassigned"
              }
 
       assert data == data |> Jason.encode!() |> Jason.decode!()
@@ -332,10 +333,10 @@ defmodule Skate.Radio.VehicleDataTest do
       assert capture_log(fn ->
                assert {:error, :vehicle_data_unavailable} = VehicleData.fetch("y501")
                assert {:ok, data} = VehicleData.merge_and_validate_data(rtt_data)
-               assert data["id"] == "100"
+               refute Map.has_key?(data, "id")
                assert data["vehicleId"] == "y501"
                assert data["talkGroup"] == "Test1"
-               assert data["status"] == "active"
+               assert data["status"] == "unassigned"
                refute Map.has_key?(data, "routeId")
                refute Map.has_key?(data, "operatorName")
              end) =~ "lookup unavailable"
@@ -356,12 +357,11 @@ defmodule Skate.Radio.VehicleDataTest do
                assert {:ok, data} = VehicleData.merge_and_validate_data(rtt_data)
 
                assert data == %{
-                        "id" => "100",
                         "vehicleId" => "y501",
                         "callType" => "RTT",
                         "talkGroup" => "Test1",
                         "receivedAt" => rtt_data["InitialTimeStamp"],
-                        "status" => "active",
+                        "status" => "unassigned",
                         "respondedBy" => nil,
                         "answeredAt" => nil,
                         "markedDoneAt" => nil
@@ -391,11 +391,10 @@ defmodule Skate.Radio.VehicleDataTest do
       invalid_messages =
         [nil, %{}] ++
           Enum.map(
-            ["RadioMessageID", "Initiator", "InitialTimeStamp", "MessagePriority"],
+            ["Initiator", "InitialTimeStamp", "MessagePriority"],
             &Map.delete(rtt_data, &1)
           ) ++
           [
-            %{rtt_data | "RadioMessageID" => nil},
             %{rtt_data | "Initiator" => %{"UnitID" => nil}},
             %{rtt_data | "Initiator" => %{"UnitID" => ""}},
             %{rtt_data | "MessagePriority" => -1},
