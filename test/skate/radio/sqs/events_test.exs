@@ -60,6 +60,16 @@ defmodule Skate.Radio.SQS.EventsTest do
              processors: [%{concurrency: 1}],
              batchers: [%{concurrency: 1}]
            ] = Broadway.topology(Events)
+
+    [producer] = Broadway.producer_names(Events)
+
+    assert %GenStage{
+             state: %{
+               module_state: %{
+                 sqs_client: {_, %{attribute_names: [:message_group_id, :sequence_number]}}
+               }
+             }
+           } = :sys.get_state(producer)
   end
 
   test "maps each RTT in order and enriches it with its realtime data", %{event: event} do
@@ -92,7 +102,14 @@ defmodule Skate.Radio.SQS.EventsTest do
         })
       )
 
-    assert %Message{status: :ok, metadata: %{message_id: "sqs-id"}, data: [rtt, other_rtt]} =
+    assert %Message{
+             status: :ok,
+             metadata: %{
+               message_id: "sqs-id",
+               attributes: %{"message_group_id" => "radio", "sequence_number" => 123}
+             },
+             data: [rtt, other_rtt]
+           } =
              Events.handle_message(:default, message, nil)
 
     assert %{
@@ -169,7 +186,10 @@ defmodule Skate.Radio.SQS.EventsTest do
   defp message(data) do
     %Message{
       data: data,
-      metadata: %{message_id: "sqs-id"},
+      metadata: %{
+        message_id: "sqs-id",
+        attributes: %{"message_group_id" => "radio", "sequence_number" => 123}
+      },
       acknowledger: Broadway.NoopAcknowledger.init()
     }
   end

@@ -22,7 +22,9 @@ defmodule Skate.Radio.SQS.Events do
         Broadway.start_link(__MODULE__,
           name: __MODULE__,
           producer: [
-            module: {BroadwaySQS.Producer, queue_url: queue_url},
+            module:
+              {BroadwaySQS.Producer,
+               queue_url: queue_url, attribute_names: [:message_group_id, :sequence_number]},
             concurrency: 1
           ],
           processors: [
