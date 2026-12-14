@@ -91,8 +91,15 @@ defmodule Skate.Radio.SQS.Events do
   def handle_batch(_batcher, messages, _batch_info, _context) do
     Enum.map(
       messages,
-      fn %Message{data: event} = message ->
-        Logger.info("received radio event: #{inspect(event)}")
+      fn %Message{data: rtts, metadata: metadata} = message ->
+        attributes = Map.get(metadata, :attributes, %{})
+
+        Logger.info(
+          "received radio event: rtt_count=#{length(rtts)} " <>
+            "message_group_id=#{Map.get(attributes, "message_group_id")} " <>
+            "sequence_number=#{Map.get(attributes, "sequence_number")}"
+        )
+
         message
       end
     )

@@ -180,6 +180,30 @@ defmodule Skate.Radio.SQS.EventsTest do
            end) =~ "Radio event processing failed"
   end
 
+  test "batch logs omit operator PII", %{} do
+    message =
+      message([
+        %{
+          "operatorName" => "Private Operator Name",
+          "operatorBadge" => "Private Badge",
+          "vehicleId" => "y501"
+        }
+      ])
+
+    log =
+      capture_log(fn ->
+        assert [^message] = Events.handle_batch(:default, [message], nil, nil)
+      end)
+
+    assert log =~ "rtt_count=1"
+    assert log =~ "message_group_id=radio"
+    assert log =~ "sequence_number=123"
+    refute log =~ "Private Operator Name"
+    refute log =~ "Private Badge"
+    refute log =~ "operatorName"
+    refute log =~ "operatorBadge"
+  end
+
   defp envelope(rtts), do: message(Jason.encode!(%{"RTTMessages" => rtts}))
 
   defp message(data) do
