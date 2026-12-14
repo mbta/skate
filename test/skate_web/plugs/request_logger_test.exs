@@ -2,8 +2,13 @@ defmodule SkateWeb.Plugs.RequestLoggerTest do
   use ExUnit.Case, async: false
 
   import ExUnit.CaptureLog
+  import Test.Support.Helpers, only: [set_log_level: 1]
 
   alias SkateWeb.Plugs.{LogsterProbePathFilter, RequestLogger, SupportedRequest}
+
+  setup do
+    set_log_level(:info)
+  end
 
   setup_all do
     if is_nil(Process.whereis(SkateWeb.Endpoint)) do
