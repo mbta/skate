@@ -36,7 +36,6 @@ defmodule Skate.Radio.SQS.EventsTest do
 
     %{
       event: %{
-        "RadioMessageID" => 100,
         "Initiator" => %{"UnitID" => 501},
         "CurrentGroup" => %{"Alias" => "Test1"},
         "MessagePriority" => 0,
@@ -181,6 +180,10 @@ defmodule Skate.Radio.SQS.EventsTest do
   end
 
   test "batch logs omit operator PII", %{} do
+    old_level = Logger.level()
+    on_exit(fn -> Logger.configure(level: old_level) end)
+    Logger.configure(level: :info)
+
     message =
       message([
         %{
@@ -191,7 +194,7 @@ defmodule Skate.Radio.SQS.EventsTest do
       ])
 
     log =
-      capture_log(fn ->
+      capture_log([level: :info], fn ->
         assert [^message] = Events.handle_batch(:default, [message], nil, nil)
       end)
 

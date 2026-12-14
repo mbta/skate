@@ -200,7 +200,6 @@ defmodule Skate.Radio.VehicleDataTest do
     setup do
       %{
         rtt_data: %{
-          "RadioMessageID" => 100,
           "Initiator" => %{"UnitID" => 501, "Alias" => "ALBANY-123456"},
           "CurrentGroup" => %{"Alias" => "Test1"},
           "MessagePriority" => 2,
