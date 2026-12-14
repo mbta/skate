@@ -45,7 +45,7 @@ defmodule Skate.Radio.VehicleData do
   @doc """
   Maps the RTT-related fields to JSON-ready format.
   """
-  @spec map_rtt_fields(map()) ::
+  @spec map_rtt_fields(term()) ::
           {:ok, data()} | {:error, :invalid_rtt_data}
   def map_rtt_fields(%{"CurrentGroup" => group})
       when not is_map(group) and not is_nil(group) do
@@ -55,17 +55,14 @@ defmodule Skate.Radio.VehicleData do
 
   def map_rtt_fields(
         %{
-          "RadioMessageID" => id,
           "Initiator" => %{"UnitID" => unit_id},
           "InitialTimeStamp" => received_at,
           "MessagePriority" => message_priority
         } = rtt_data
       )
-      when ((is_integer(id) and id >= 0) or (is_binary(id) and id != "")) and
-             is_integer(unit_id) and unit_id > 0 and is_integer(message_priority) and
+      when is_integer(unit_id) and unit_id > 0 and is_integer(message_priority) and
              message_priority >= 0 and is_binary(received_at) and received_at != "" do
     mapped_data = %{
-      "id" => to_string(id),
       "vehicleId" => "y" <> to_string(unit_id),
       "callType" =>
         if(message_priority == 0,
@@ -94,7 +91,7 @@ defmodule Skate.Radio.VehicleData do
   Missing or unavailable realtime data leaves vehicle fields absent. Lookup
   failures are logged; invalid RTT data is returned as an error.
   """
-  @spec merge_and_validate_data(map()) ::
+  @spec merge_and_validate_data(term()) ::
           {:ok, RttData.t()}
           | {:error,
              :invalid_rtt_data | :invalid_vehicle_id | {:invalid_rtt_data, RttData.error()}}
