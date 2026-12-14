@@ -20,7 +20,8 @@ defmodule Report.UserSettings do
            "shuttle_page_vehicle_label" => s.shuttle_page_vehicle_label,
            "vehicle_adherence_colors" => s.vehicle_adherence_colors
          }
-       )
+       ),
+       telemetry_options: [function: :report_user_settings]
      )}
   end
 

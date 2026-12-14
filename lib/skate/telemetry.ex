@@ -16,21 +16,40 @@ defmodule Skate.Telemetry do
     )
   end
 
+  @spec repo_query_telemetry(
+          :telemetry.event_name(),
+          :telemetry.event_measurements(),
+          :telemetry.event_metadata(),
+          :telemetry.handler_config()
+        ) :: :ok
+  def repo_query_telemetry(
+        event_name,
+        event_measurements,
+        event_metadata,
+        handler_config
+      )
+
   def repo_query_telemetry(
         [:skate, :repo, :query],
         %{decode_time: decode_time, query_time: query_time, total_time: total_time},
         %{
-          source: source,
+          options: [function: function],
           result: {:ok, %{connection_id: connection_id, num_rows: num_rows}},
-          query: query
+          source: source
         },
-        _config
-      )
-      when source in ["detours"] do
+        _
+      ) do
     Logger.info(fn ->
-      "Telemetry for db query, source=#{source} connection_id=#{connection_id} num_rows=#{num_rows} decode_time=#{decode_time} query_time=#{query_time} total_time=#{total_time} query='#{query}'"
+      "Database query " <>
+        "source=#{source} " <>
+        "function=#{function} " <>
+        "connection_id=#{connection_id} " <>
+        "num_rows=#{num_rows} " <>
+        "decode_time_μs=#{System.convert_time_unit(decode_time, :native, :microsecond)} " <>
+        "query_time_μs=#{System.convert_time_unit(query_time, :native, :microsecond)} " <>
+        "total_time_μs=#{System.convert_time_unit(total_time, :native, :microsecond)}"
     end)
   end
 
-  def repo_query_telemetry(_event, _measurements, _metadata, _config), do: nil
+  def repo_query_telemetry(_, _, _, _), do: :ok
 end

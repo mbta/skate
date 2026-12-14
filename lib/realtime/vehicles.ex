@@ -121,7 +121,7 @@ defmodule Realtime.Vehicles do
 
               _ ->
                 Logger.warning(
-                  "block_date_missing block_id=#{incoming_trip.block_id} route_id=#{route_id}"
+                  "block_date_missing block_id=#{incoming_trip.block_id} trip_id=#{incoming_trip.id} service_id=#{incoming_trip.service_id} route_id=#{route_id}"
                 )
 
                 Util.Time.date_of_timestamp(System.system_time(:second))

@@ -23,7 +23,16 @@ defmodule Skate.Detours.NotificationScheduler do
     [expired_task, warning_task] = generate_changesets(detour, expires_at)
 
     Skate.Repo.transaction(fn ->
-      [Skate.Repo.insert!(expired_task), Skate.Repo.insert!(warning_task)]
+      [
+        Skate.Repo.insert!(
+          expired_task,
+          telemetry_options: [function: :do_detour_activated]
+        ),
+        Skate.Repo.insert!(
+          warning_task,
+          telemetry_options: [function: :do_detour_activated]
+        )
+      ]
     end)
   end
 
@@ -34,7 +43,10 @@ defmodule Skate.Detours.NotificationScheduler do
   def detour_deactivated(_), do: :error
 
   defp delete_expiration_tasks(detour) do
-    Skate.Repo.delete_all(from d in DetourExpirationTask, where: d.detour_id == ^detour.id)
+    Skate.Repo.delete_all(
+      from(d in DetourExpirationTask, where: d.detour_id == ^detour.id),
+      telemetry_options: [function: :delete_expiration_tasks]
+    )
   end
 
   def detour_duration_changed(
@@ -56,7 +68,10 @@ defmodule Skate.Detours.NotificationScheduler do
         expires_at
       ) do
     changesets =
-      case Skate.Repo.all(from d in DetourExpirationTask, where: d.detour_id == ^detour.id) do
+      case Skate.Repo.all(
+             from(d in DetourExpirationTask, where: d.detour_id == ^detour.id),
+             telemetry_options: [function: :do_detour_duration_changed]
+           ) do
         [] ->
           generate_changesets(detour, expires_at)
 
@@ -70,9 +85,10 @@ defmodule Skate.Detours.NotificationScheduler do
           end)
       end
 
-    Skate.Repo.transaction(fn ->
-      Enum.map(changesets, &Skate.Repo.insert_or_update!/1)
-    end)
+    Skate.Repo.transaction(
+      fn -> Enum.map(changesets, &Skate.Repo.insert_or_update!/1) end,
+      telemetry_options: [function: :do_detour_duration_changed]
+    )
   end
 
   defp generate_changesets(
@@ -109,7 +125,8 @@ defmodule Skate.Detours.NotificationScheduler do
                (t.expires_at <= from_now(0, "minute") and
                   t.notification_offset_minutes == 0)),
         preload: [:detour]
-      )
+      ),
+      telemetry_options: [function: :tasks_ready_to_run]
     )
   end
 

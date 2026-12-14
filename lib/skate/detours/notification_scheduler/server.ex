@@ -49,7 +49,7 @@ defmodule Skate.Detours.NotificationScheduler.Server do
   def handle_task({:run, %DetourExpirationTask{} = task}) do
     task
     |> DetourExpirationTask.update_changeset(%{status: :executing})
-    |> Skate.Repo.update!()
+    |> Skate.Repo.update!(telemetry_options: [function: :handle_task])
 
     task
     |> Skate.Detours.NotificationScheduler.create_detour_expiration_notification_from_task()
@@ -59,7 +59,7 @@ defmodule Skate.Detours.NotificationScheduler.Server do
   def handle_result({:ok, _result}, task) do
     task
     |> DetourExpirationTask.update_changeset(%{status: :completed})
-    |> Skate.Repo.update!()
+    |> Skate.Repo.update!(telemetry_options: [function: :handle_result])
   end
 
   def handle_result({:error, error}, task) do
@@ -67,7 +67,7 @@ defmodule Skate.Detours.NotificationScheduler.Server do
 
     task
     |> DetourExpirationTask.update_changeset(%{status: :retryable})
-    |> Skate.Repo.update!()
+    |> Skate.Repo.update!(telemetry_options: [function: :handle_result])
   end
 
   @impl true

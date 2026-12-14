@@ -39,7 +39,8 @@ defmodule Skate.Oban.CleanUpNotifications do
                   select: notification_limited.id
                 )
               )
-          )
+          ),
+          telemetry_options: [function: :clean_up_notifications]
         )
       end)
 

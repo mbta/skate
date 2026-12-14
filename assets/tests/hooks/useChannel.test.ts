@@ -287,7 +287,14 @@ describe("useChannel", () => {
   test("reloads on join error due to not being authenticated", async () => {
     const reloadSpy = jest.spyOn(browser, "reload")
     reloadSpy.mockImplementationOnce(() => ({}))
+
     const mockSocket = makeMockSocket()
+    const disconnectSpy = jest
+      .spyOn(mockSocket, "disconnect")
+      .mockImplementation((callback?: () => void | Promise<void>) => {
+        callback?.()
+      })
+
     const mockChannel = makeMockChannel("error", {
       reason: "not_authenticated",
     })
@@ -305,12 +312,22 @@ describe("useChannel", () => {
 
     expect(reloadSpy).toHaveBeenCalled()
     reloadSpy.mockRestore()
+
+    expect(disconnectSpy).toHaveBeenCalled()
+    disconnectSpy.mockRestore()
   })
 
   test("reloads the window on channel timeout", async () => {
     const reloadSpy = jest.spyOn(browser, "reload")
     reloadSpy.mockImplementationOnce(() => ({}))
+
     const mockSocket = makeMockSocket()
+    const disconnectSpy = jest
+      .spyOn(mockSocket, "disconnect")
+      .mockImplementation((callback?: () => void | Promise<void>) => {
+        callback?.()
+      })
+
     const mockChannel = makeMockChannel("timeout")
     mockSocket.channel.mockImplementationOnce(() => mockChannel)
 
@@ -326,6 +343,9 @@ describe("useChannel", () => {
 
     expect(reloadSpy).toHaveBeenCalled()
     reloadSpy.mockRestore()
+
+    expect(disconnectSpy).toHaveBeenCalled()
+    disconnectSpy.mockRestore()
   })
 
   test("returns data from the initial join with closeAfterFirstRead, leaves", () => {
@@ -529,7 +549,14 @@ describe("useCheckedChannel", () => {
   test("reloads on auth_expired event", () => {
     const reloadSpy = jest.spyOn(browser, "reload")
     reloadSpy.mockImplementationOnce(() => ({}))
+
     const mockSocket = makeMockSocket()
+    const disconnectSpy = jest
+      .spyOn(mockSocket, "disconnect")
+      .mockImplementation((callback?: () => void | Promise<void>) => {
+        callback?.()
+      })
+
     const mockChannel = makeMockChannel()
     mockSocket.channel.mockImplementationOnce(() => mockChannel)
     mockChannel.on.mockImplementation((event, handler) => {
@@ -553,6 +580,9 @@ describe("useCheckedChannel", () => {
 
     expect(reloadSpy).toHaveBeenCalled()
     reloadSpy.mockRestore()
+
+    expect(disconnectSpy).toHaveBeenCalled()
+    disconnectSpy.mockRestore()
   })
 
   test("leaves the channel on unmount", () => {
@@ -722,7 +752,14 @@ describe("useCheckedChannel", () => {
   test("reloads on join error due to not being authenticated", async () => {
     const reloadSpy = jest.spyOn(browser, "reload")
     reloadSpy.mockImplementationOnce(() => ({}))
+
     const mockSocket = makeMockSocket()
+    const disconnectSpy = jest
+      .spyOn(mockSocket, "disconnect")
+      .mockImplementation((callback?: () => void | Promise<void>) => {
+        callback?.()
+      })
+
     const mockChannel = makeMockChannel("error", {
       reason: "not_authenticated",
     })
@@ -742,12 +779,22 @@ describe("useCheckedChannel", () => {
 
     expect(reloadSpy).toHaveBeenCalled()
     reloadSpy.mockRestore()
+
+    expect(disconnectSpy).toHaveBeenCalled()
+    disconnectSpy.mockRestore()
   })
 
   test("reloads the window on channel timeout", async () => {
     const reloadSpy = jest.spyOn(browser, "reload")
     reloadSpy.mockImplementationOnce(() => ({}))
+
     const mockSocket = makeMockSocket()
+    const disconnectSpy = jest
+      .spyOn(mockSocket, "disconnect")
+      .mockImplementation((callback?: () => void | Promise<void>) => {
+        callback?.()
+      })
+
     const mockChannel = makeMockChannel("timeout")
     mockSocket.channel.mockImplementationOnce(() => mockChannel)
     const dataStruct = unknown()
@@ -765,6 +812,9 @@ describe("useCheckedChannel", () => {
 
     expect(reloadSpy).toHaveBeenCalled()
     reloadSpy.mockRestore()
+
+    expect(disconnectSpy).toHaveBeenCalled()
+    disconnectSpy.mockRestore()
   })
 
   test("returns data from the initial join with closeAfterFirstRead, leaves", () => {

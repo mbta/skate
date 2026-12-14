@@ -33,7 +33,7 @@ const subscribe = (
 
   channel.on("alerts", handleAlerts)
 
-  channel.on("auth_expired", reload)
+  channel.on("auth_expired", (_) => socket.disconnect(reload))
 
   channel
     .join()
@@ -42,7 +42,7 @@ const subscribe = (
       // eslint-disable-next-line no-console
       console.error("join failed", reason)
     })
-    .receive("timeout", reload)
+    .receive("timeout", (_) => socket.disconnect(reload))
 
   return channel
 }

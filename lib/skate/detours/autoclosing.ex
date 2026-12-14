@@ -114,7 +114,11 @@ defmodule Skate.Detours.Autoclosing do
           args: %{"detour_id" => detour_id}
         })
         when is_integer(detour_id) do
-      case Repo.get(Detour, detour_id) do
+      case Repo.get(
+             Detour,
+             detour_id,
+             telemetry_options: [function: :autoclosing_job]
+           ) do
         %Detour{} = detour ->
           Detours.autoclose_detour(detour)
 

@@ -15,6 +15,8 @@ defmodule Skate.TelemetryTest do
       on_exit(fn -> :telemetry.detach(ref) end)
 
       %{telemetry_ref: ref}
+    else
+      :ok
     end
   end
 
@@ -40,6 +42,6 @@ defmodule Skate.TelemetryTest do
                       source: "detours"
                     }}
 
-    assert log =~ "Telemetry for db query, source=detours"
+    assert log =~ "Database query source=detours"
   end
 end

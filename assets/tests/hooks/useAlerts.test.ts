@@ -79,7 +79,14 @@ describe("useAlerts", () => {
   test("reloads the window on channel timeout", async () => {
     const reloadSpy = jest.spyOn(browser, "reload")
     reloadSpy.mockImplementation(() => ({}))
+
     const mockSocket = makeMockSocket()
+    const disconnectSpy = jest
+      .spyOn(mockSocket, "disconnect")
+      .mockImplementation((callback?: () => void | Promise<void>) => {
+        callback?.()
+      })
+
     const mockChannel = makeMockChannel("timeout")
     mockSocket.channel.mockImplementation(() => mockChannel)
 
@@ -87,5 +94,8 @@ describe("useAlerts", () => {
 
     expect(reloadSpy).toHaveBeenCalled()
     reloadSpy.mockRestore()
+
+    expect(disconnectSpy).toHaveBeenCalled()
+    disconnectSpy.mockRestore()
   })
 })
