@@ -1,6 +1,8 @@
 defmodule Skate.Radio.RttData do
   @moduledoc """
-  Runtime contract for JSON-ready frontend `RTT` data.
+  Runtime contract for mapped RTT data before persistence.
+
+  The frontend requires an ID, which must be added after the RTT is saved.
 
   Required fields must be strings. Optional string fields are omitted when nil;
   response fields also allow explicit nil. Timestamps are strings on the wire,
@@ -10,7 +12,7 @@ defmodule Skate.Radio.RttData do
   @call_types %{emergency: "Emergency", prtt: "PRTT", rtt: "RTT"}
   @rtt_statuses %{unassigned: "unassigned", active: "active", done: "done"}
 
-  @required_fields ~w(id vehicleId receivedAt)
+  @required_fields ~w(vehicleId receivedAt)
   @optional_fields ~w(talkGroup routeId routeName garage direction variant currentLocation operatorBadge operatorName runNumber adherence)
   @nullable_fields ~w(respondedBy answeredAt markedDoneAt)
   @call_type_values Map.values(@call_types)
@@ -27,7 +29,7 @@ defmodule Skate.Radio.RttData do
   def default_call_type, do: call_type(:rtt)
 
   @spec default_status() :: String.t()
-  def default_status, do: @rtt_statuses.active
+  def default_status, do: @rtt_statuses.unassigned
 
   @doc """
   Validates mapped call data without coercing values or filling required fields.
