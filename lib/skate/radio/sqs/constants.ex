@@ -14,7 +14,7 @@ defmodule Skate.Radio.SQS.Constants do
   @spec queue_names() :: [queue_name()]
   def queue_names, do: [:commands, :events]
 
-  @type command_name :: :noop
+  @type command_name :: :claim_rtt | :clear_rtt
 
   @doc """
   Canonical list of command names.
@@ -22,8 +22,8 @@ defmodule Skate.Radio.SQS.Constants do
   ## Examples
 
       iex> Skate.Radio.SQS.Constants.command_names()
-      [:noop]
+      [:claim_rtt, :clear_rtt]
   """
   @spec command_names() :: [command_name()]
-  def command_names, do: [:noop]
+  def command_names, do: [:claim_rtt, :clear_rtt]
 end
