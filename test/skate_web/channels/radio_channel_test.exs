@@ -31,7 +31,8 @@ defmodule SkateWeb.RadioChannelTest do
       assert {:ok, %{data: nil}, _} = subscribe_and_join(socket, "radio:#{type}:1")
 
       entity = %{"status" => "active"}
-      Store.set(type, "1", entity) # Replace with db insert
+      # Replace with db insert
+      Store.set(type, "1", entity)
 
       assert {:ok, %{data: %{"1" => ^entity}}, _} =
                subscribe_and_join(socket, "radio:#{type}")
@@ -43,7 +44,8 @@ defmodule SkateWeb.RadioChannelTest do
       {:ok, _, _} = subscribe_and_join(socket, "radio:#{type}:1")
 
       replacement = %{"status" => "updated"}
-      Store.set(type, "1", replacement) # Replace with db update
+      # Replace with db update
+      Store.set(type, "1", replacement)
 
       assert_push("radio_updated", %{data: %{"1" => ^replacement}})
       assert_push("radio_updated", %{data: ^replacement})
@@ -54,7 +56,8 @@ defmodule SkateWeb.RadioChannelTest do
     Store.set("rtts", "1", %{"status" => "active"})
     {:ok, _, _} = subscribe_and_join(socket, "radio:rtts:1")
 
-    Store.delete("rtts", "1") # Replace with db row deactivation
+    # Replace with db row deactivation
+    Store.delete("rtts", "1")
 
     assert_push("radio_updated", %{data: nil})
   end
@@ -79,7 +82,8 @@ defmodule SkateWeb.RadioChannelTest do
     monitor = Process.monitor(socket.channel_pid)
     reassign_env(:skate, :valid_token_fn, fn _socket -> false end)
 
-    Store.set("rtts", "1", %{"status" => "active"}) # Replace with db insert
+    # Replace with db insert
+    Store.set("rtts", "1", %{"status" => "active"})
     assert_push("auth_expired", %{})
     assert_receive {:DOWN, ^monitor, :process, _, :normal}
     refute_push("radio_updated", _)
