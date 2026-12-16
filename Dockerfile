@@ -37,7 +37,7 @@ RUN apk add --no-cache --update curl
 
 WORKDIR /root
 
-# Fetch Amazon RDS certificate chain
+# Fetch AWS RDS certificate bundle
 RUN curl https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem \
     -o aws-cert-bundle.pem
 
