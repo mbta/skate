@@ -16,6 +16,7 @@ defmodule SkateWeb.RadioChannelTest do
     %{socket: socket(UserSocket, "", %{})}
   end
 
+  # Update to reset db state between tests when migrating to persistent store
   defp cleanup_store do
     Enum.each(Store.types(), fn type ->
       Enum.each(Store.all(type), fn {id, _entity} ->
@@ -30,7 +31,7 @@ defmodule SkateWeb.RadioChannelTest do
       assert {:ok, %{data: nil}, _} = subscribe_and_join(socket, "radio:#{type}:1")
 
       entity = %{"status" => "active"}
-      Store.set(type, "1", entity)
+      Store.set(type, "1", entity) # Replace with db insert
 
       assert {:ok, %{data: %{"1" => ^entity}}, _} =
                subscribe_and_join(socket, "radio:#{type}")
@@ -42,7 +43,7 @@ defmodule SkateWeb.RadioChannelTest do
       {:ok, _, _} = subscribe_and_join(socket, "radio:#{type}:1")
 
       replacement = %{"status" => "updated"}
-      Store.set(type, "1", replacement)
+      Store.set(type, "1", replacement) # Replace with db update
 
       assert_push("radio_updated", %{data: %{"1" => ^replacement}})
       assert_push("radio_updated", %{data: ^replacement})
@@ -53,7 +54,7 @@ defmodule SkateWeb.RadioChannelTest do
     Store.set("rtts", "1", %{"status" => "active"})
     {:ok, _, _} = subscribe_and_join(socket, "radio:rtts:1")
 
-    Store.delete("rtts", "1")
+    Store.delete("rtts", "1") # Replace with db row deactivation
 
     assert_push("radio_updated", %{data: nil})
   end
@@ -78,7 +79,7 @@ defmodule SkateWeb.RadioChannelTest do
     monitor = Process.monitor(socket.channel_pid)
     reassign_env(:skate, :valid_token_fn, fn _socket -> false end)
 
-    Store.set("rtts", "1", %{"status" => "active"})
+    Store.set("rtts", "1", %{"status" => "active"}) # Replace with db insert
     assert_push("auth_expired", %{})
     assert_receive {:DOWN, ^monitor, :process, _, :normal}
     refute_push("radio_updated", _)

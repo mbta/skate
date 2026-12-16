@@ -51,7 +51,7 @@ defmodule Skate.Application do
           {Singleton.Supervisor, name: Skate.Singleton},
           Skate.Detours.FeedSynchronizer,
           {Skate.Research.ScenarioStore, []},
-          {Skate.Radio.Store, []}
+          {Skate.Radio.Store, []} # Delete when migrating to persistent store
         ] ++
         case Skate.Radio.SQS.Config.queue_url(:commands) do
           {:ok, _queue_url} -> [Skate.Radio.SQS.Commands]

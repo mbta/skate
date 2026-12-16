@@ -1,4 +1,5 @@
 defmodule Skate.Radio.StoreTest do
+  # Migrate tests to cover these actions when migrating to persistent store
   use ExUnit.Case
 
   alias Skate.Radio.Store

@@ -1,5 +1,5 @@
 defmodule Skate.Radio.Store do
-  @moduledoc "In-memory storage for radio entities, organized by entity type and ID."
+  @moduledoc "Temporary in-memory storage for radio entities, organized by entity type and ID. Delete when migrating to persistent store"
 
   use Agent
 
