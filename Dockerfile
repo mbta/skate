@@ -37,10 +37,9 @@ RUN apk add --no-cache --update curl
 
 WORKDIR /root
 
-ADD \
-  --checksum=sha256:90a6f1a7978a1b1b096dca6c57511ca48d3b8cf052f8e704baf358f34ea2f21b \
-  https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem \
-  aws-cert-bundle.pem
+# Fetch AWS RDS certificate bundle
+RUN curl https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem \
+    -o aws-cert-bundle.pem
 
 # Add frontend assets compiled in node container, required by phx.digest
 COPY --from=assets-builder /root/priv/static ./priv/static
