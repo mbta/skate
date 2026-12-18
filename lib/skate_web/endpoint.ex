@@ -38,7 +38,7 @@ defmodule SkateWeb.Endpoint do
 
   plug Plug.RequestId
 
-  plug Logster.Plugs.Logger
+  plug SkateWeb.Plugs.RequestLogger
 
   plug SkateWeb.Plugs.LogsterProbePathFilter
 
@@ -52,5 +52,6 @@ defmodule SkateWeb.Endpoint do
   plug Plug.Head
   plug Plug.Session, @session_options
 
+  plug SkateWeb.Plugs.SupportedRequest
   plug SkateWeb.Router
 end
