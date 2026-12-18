@@ -24,7 +24,9 @@ defmodule Skate.Radio.SQS.Events do
           producer: [
             module:
               {BroadwaySQS.Producer,
-               queue_url: queue_url, attribute_names: [:message_group_id, :sequence_number]},
+               queue_url: queue_url,
+               config: [region: "us-east-1"],
+               attribute_names: [:message_group_id, :sequence_number]},
             concurrency: 1
           ],
           processors: [
