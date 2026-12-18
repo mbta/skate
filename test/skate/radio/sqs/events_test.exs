@@ -65,7 +65,12 @@ defmodule Skate.Radio.SQS.EventsTest do
     assert %GenStage{
              state: %{
                module_state: %{
-                 sqs_client: {_, %{attribute_names: [:message_group_id, :sequence_number]}}
+                 sqs_client:
+                   {_,
+                    %{
+                      attribute_names: [:message_group_id, :sequence_number],
+                      config: [region: "us-east-1"]
+                    }}
                }
              }
            } = :sys.get_state(producer)
