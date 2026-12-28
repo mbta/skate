@@ -1,0 +1,24 @@
+@use "sass:color";
+@use "color/legacy";
+
+$transition-slide-duration: 0.2s;
+$transition-slide: all $transition-slide-duration ease-in-out;
+$subtle-box-shadow: 0 2px 4px 0 rgba(176, 181, 192, 0.5);
+
+@mixin modal-backdrop {
+  background-color: color.change(legacy.$color-component-dark, $alpha: 0.2);
+  height: 100%;
+  left: 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+}
+
+@mixin modal-content {
+  background-color: legacy.$color-bg-base;
+  box-shadow: 0 0 2rem 0 color.change(legacy.$black, $alpha: 0.5);
+}
+
+@mixin blur {
+  filter: blur(5px);
+}

@@ -1,14 +1,12 @@
 @use "sass:map";
-
-$color-route-tabs-bg: #e5e7eb;
-$color-route-tabs-separator: #9fa2ac;
+@use "../abstracts" as ui;
 
 .c-ladder-page {
   box-sizing: border-box;
   height: 100%;
   position: relative;
-  transition: $transition-slide;
-  background-color: $color-gray-50;
+  transition: ui.$transition-slide;
+  background-color: ui.$color-gray-50;
 }
 
 .c-ladder-page--picker-container-hidden {
@@ -16,19 +14,19 @@ $color-route-tabs-separator: #9fa2ac;
 }
 
 .c-ladder-page--picker-container-visible {
-  padding-left: $route-picker-width;
+  padding-left: ui.$route-picker-width;
 }
 
-@media screen and (max-width: map.get($old-breakpoints, "mobile-max-width")) {
+@media screen and (max-width: map.get(ui.$old-breakpoints, "mobile-max-width")) {
   .c-ladder-page--picker-container-visible {
-    padding-left: $mobile-route-picker-width;
+    padding-left: ui.$mobile-route-picker-width;
   }
 }
 
-@media screen and (max-width: map.get($old-breakpoints, "mobile-max-width")) {
+@media screen and (max-width: map.get(ui.$old-breakpoints, "mobile-max-width")) {
   .c-ladder-page--picker-container-visible {
     .c-ladder-page__tab-bar-and-ladders {
-      @include blur;
+      @include ui.blur;
     }
   }
 }
@@ -40,18 +38,18 @@ $color-route-tabs-separator: #9fa2ac;
 }
 
 .c-ladder-page {
-  background-color: $white;
+  background-color: ui.$white;
 }
 
 .c-ladder-page__route-tab-bar {
   display: flex;
   height: 2.5rem;
-  background-color: $color-gray-100;
+  background-color: ui.$color-gray-100;
 }
 
 .c-ladder-page__tab {
-  @include font-body;
-  color: $color-gray-500;
+  @include ui.font-body;
+  color: ui.$color-gray-500;
   font-weight: 400;
   flex-basis: 10rem;
   min-width: 0;
@@ -61,18 +59,18 @@ $color-route-tabs-separator: #9fa2ac;
   justify-content: center;
 
   &:not(:first-child) .c-ladder-page__tab-contents {
-    border-left: 1px solid $color-gray-400;
+    border-left: 1px solid ui.$color-gray-400;
   }
 
   &:nth-last-child(2) .c-ladder-page__tab-contents {
-    border-right: 1px solid $color-gray-400;
+    border-right: 1px solid ui.$color-gray-400;
   }
 }
 
 .c-ladder-page__tab-current {
   font-weight: 500;
-  color: $color-gray-800;
-  background-color: $white;
+  color: ui.$color-gray-800;
+  background-color: ui.$white;
   border-radius: 0.25rem 0.25rem 0 0;
 
   &:first-child {
@@ -90,7 +88,7 @@ $color-route-tabs-separator: #9fa2ac;
   &:not(:nth-last-child(2)) .c-ladder-page__tab-contents {
     position: relative;
     z-index: 900;
-    box-shadow: 1px 0px $color-gray-100;
+    box-shadow: 1px 0px ui.$color-gray-100;
   }
 }
 
@@ -116,7 +114,7 @@ $color-route-tabs-separator: #9fa2ac;
   }
 
   .c-old-close-button {
-    @include button-icon(0.5rem);
+    @include ui.button-icon(0.5rem);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -125,7 +123,7 @@ $color-route-tabs-separator: #9fa2ac;
   }
 
   .c-ladder-page__tab-save-button {
-    @include button-icon(0.625rem);
+    @include ui.button-icon(0.625rem);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -162,7 +160,7 @@ $color-route-tabs-separator: #9fa2ac;
 
 .c-ladder-page__routes-presets-toggle {
   display: flex;
-  border-bottom: 1px solid $color-gray-900;
+  border-bottom: 1px solid ui.$color-gray-900;
   font-size: 0.85rem;
 
   button {
@@ -171,13 +169,13 @@ $color-route-tabs-separator: #9fa2ac;
   }
 
   .c-ladder-page__routes_picker_button--selected {
-    border-bottom: 2px inset $color-gray-900;
-    color: $color-gray-900;
+    border-bottom: 2px inset ui.$color-gray-900;
+    color: ui.$color-gray-900;
     font-weight: 700;
   }
 
   .c-ladder-page__routes_picker_button--unselected {
-    color: $color-gray-600;
+    color: ui.$color-gray-600;
     font-weight: 400;
   }
 }

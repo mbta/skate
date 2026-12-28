@@ -1,6 +1,7 @@
-@use "../abstracts/color/definitions" as semantic;
-@use "../abstracts/color/tokens_2024" as tokens;
 @use "sass:map";
+@use "../abstracts" as ui;
+@use "../abstracts/color/definitions" as semantic;
+@use "../abstracts/typography/variables" as type;
 
 .l-diversion-page {
   display: grid;
@@ -66,7 +67,7 @@
     }
   }
 
-  @include media-breakpoint-up(md) {
+  @media (min-width: map.get(ui.$breakpoints, "max-mobile-landscape-tablet-portrait-width")) {
     // For larger breakpoints, layout into grid
     grid-template:
       "heading heading-right" min-content
@@ -197,18 +198,18 @@
 }
 
 .c-diversion-panel__section-header {
-  @include font-size($h4-font-size);
+  font-size: type.$h4-font-size;
   font-weight: var(--font-weight-semi);
-  margin: 0 0 map.get($spacers, 2) 0;
+  margin: 0 0 0.5rem 0;
 }
 
 .c-diversion-panel__help-text {
   line-height: 1.5;
-  margin-top: map.get($spacers, 2);
+  margin-top: 0.5rem;
 }
 
 .c-diversion-panel__deletion-button {
-  --bs-btn-hover-color: #{$white};
+  --bs-btn-hover-color: #{ui.$white};
 }
 
 .c-active-detour__alert-icon {
@@ -254,7 +255,7 @@
   }
 
   div {
-    margin-bottom: map.get($spacers, 1);
+    margin-bottom: 0.25rem;
     // Expected to be controlled by bootstrap css "reboot" in the future
     line-height: 1.5;
   }

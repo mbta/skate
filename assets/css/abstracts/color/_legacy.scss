@@ -1,0 +1,47 @@
+@use "tokens_2021" as tokens;
+
+$white: tokens.$white;
+$black: tokens.$black;
+
+$color-bg-light: #f7f8f9;
+$color-bg-base: #f2f3f5;
+$color-bg-medium: #d5d8e0;
+
+$color-component-light: $color-bg-medium;
+$color-component-medium: #8b8d91;
+$color-component-dark: #1c1e23;
+$color-component-red: tokens.$persimmon;
+$color-component-highlight: tokens.$highlighter;
+
+$color-primary-legacy: #586f7c;
+$color-primary-dark-legacy: #465863;
+$color-secondary-dark: #4db6ac;
+$color-secondary-medium: #b8dbd9;
+$color-secondary-light: #d4e7e7;
+$color-text-blue: #0041ea;
+
+$color-button-simple: $color-component-light;
+$color-button-secondary: $color-secondary-dark;
+$color-button-light: $color-bg-base;
+$color-button-disabled: #e6e8ec;
+
+$color-font-dark: $color-component-dark;
+$color-font-grey: $color-component-medium;
+$color-font-light: $white;
+$color-font-warning: $color-component-red;
+$color-rule: $color-component-light;
+
+$color-vehicle-normal: $color-component-medium;
+$color-vehicle-normal-line: $color-component-light;
+$color-vehicle-ontime: tokens.$lime;
+$color-vehicle-ontime-light: #e8f6cd;
+$color-vehicle-blue: tokens.$sky;
+$color-vehicle-blue-light: #b5dbf6;
+$color-vehicle-red: $color-component-red;
+$color-vehicle-red-light: #f5bfad;
+$color-vehicle-ghost: $white;
+$color-vehicle-ghost-border: $color-component-medium;
+$color-vehicle-off-course: $color-component-dark;
+
+$color-line-normal: $color-component-light;
+$color-tooltip-background: #333333;
