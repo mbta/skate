@@ -1,0 +1,438 @@
+// colors
+@use "./color/tokens_2021" as tokens;
+@use "./color/tokens_2024" as new_tokens;
+@use "sass:color";
+
+$white: tokens.$white;
+$black: tokens.$black;
+
+$color-bg-light: #f7f8f9;
+$color-bg-base: #f2f3f5;
+$color-bg-medium: #d5d8e0;
+
+$color-component-light: $color-bg-medium;
+$color-component-medium: #8b8d91;
+$color-component-dark: #1c1e23;
+$color-component-red: tokens.$persimmon;
+$color-component-highlight: tokens.$highlighter;
+
+$color-primary-legacy: #586f7c;
+$color-primary-dark-legacy: #465863;
+$color-secondary-dark: #4db6ac;
+$color-secondary-medium: #b8dbd9;
+$color-secondary-light: #d4e7e7;
+
+$color-text-blue: #0041ea;
+
+$color-button-simple: $color-component-light;
+$color-button-simple-focus: $color-secondary-medium;
+$color-button-primary-legacy: $color-primary-legacy;
+$color-button-primary-focus-legacy: $color-primary-dark-legacy;
+$color-button-secondary: $color-secondary-dark;
+$color-button-secondary-focus: $color-secondary-medium;
+$color-button-light: $color-bg-base;
+$color-button-light-focus: $color-secondary-medium;
+$color-button-disabled: #e6e8ec;
+
+$color-toggle-selected-border: $color-primary-dark-legacy;
+$color-toggle-selected-text: $color-primary-dark-legacy;
+$color-toggle-selected-fill: #ebf4ff;
+$color-toggle-unselected-border: #d6d6d6;
+$color-toggle-unselected-text: $color-component-medium;
+
+$color-font-dark: $color-component-dark;
+$color-font-grey: $color-component-medium;
+$color-font-link: $color-secondary-dark;
+$color-font-light: $white;
+$color-font-warning: $color-component-red;
+
+$color-rule: $color-component-light;
+
+$color-vehicle-normal: $color-component-medium;
+$color-vehicle-normal-line: $color-component-light;
+$color-vehicle-ontime: tokens.$lime;
+$color-vehicle-ontime-light: #e8f6cd;
+$color-vehicle-blue: tokens.$sky;
+$color-vehicle-blue-light: #b5dbf6;
+$color-vehicle-red: $color-component-red;
+$color-vehicle-red-light: #f5bfad;
+$color-vehicle-ghost: $white;
+$color-vehicle-ghost-border: $color-component-medium;
+$color-vehicle-nonrevenue: #8f7ed6;
+$color-vehicle-off-course: $color-component-dark;
+
+$color-line-normal: $color-component-light;
+$color-line-bunched: #ff66bc;
+$color-line-bunched-light: #ffcce9;
+$color-line-gapped: #00c6ed;
+$color-line-gapped-light: #75e8ff;
+
+$color-stop-fill: $white;
+$color-stop-stroke: tokens.$gray-700;
+
+$color-tooltip-background: #333333;
+
+// #endregion
+
+// #region type styles [v1]
+
+@mixin font-header-big {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+@mixin font-header {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+@mixin font-header-small {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+@mixin font-big {
+  font-size: 1.25rem;
+}
+
+@mixin font-body {
+  font-size: 0.875rem;
+}
+
+@mixin font-emph {
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@mixin font-link {
+  color: $color-font-link;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  &:focus,
+  &:hover {
+    font-weight: 700;
+  }
+}
+
+@mixin font-small {
+  font-size: 0.75rem;
+}
+
+@mixin font-tiny {
+  font-size: 0.5625rem;
+}
+
+@mixin font-label {
+  color: $color-font-grey;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+@mixin font-timepoint {
+  // uses fill instead of color because it's in an svg
+  fill: $color-font-grey;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+// #endregion
+
+// #region button styles
+
+@mixin button-base {
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.3125rem;
+  text-decoration: none;
+}
+
+@mixin button-simple {
+  @include button-base;
+  background-color: $color-button-simple;
+
+  &:focus,
+  &:hover {
+    background-color: $color-button-simple-focus;
+  }
+}
+
+@mixin button-light {
+  @include button-base;
+  background-color: $color-button-light;
+
+  &:focus,
+  &:hover {
+    background-color: $color-button-light-focus;
+  }
+}
+
+@mixin button-primary-legacy {
+  @include button-base;
+  background-color: $color-button-primary-legacy;
+  color: $color-font-light;
+
+  &:focus,
+  &:hover {
+    background-color: $color-button-primary-focus-legacy;
+  }
+}
+
+@mixin button-primary {
+  color: $white;
+  padding: 8px;
+  background-color: tokens.$eggplant-700;
+  border-radius: 4px;
+
+  &:hover {
+    background-color: tokens.$eggplant-500;
+  }
+
+  &:focus-visible {
+    background-color: tokens.$eggplant-700;
+    outline: 2px solid tokens.$eggplant-700;
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    background-color: tokens.$gray-500;
+  }
+}
+
+@mixin button-primary-new {
+  color: $white;
+  padding: 8px;
+  background-color: new_tokens.$eggplant-500;
+  border-radius: 4px;
+
+  &:hover {
+    background-color: #5d3092;
+  }
+
+  &:focus-visible {
+    background-color: new_tokens.$eggplant-500;
+    outline: 2px solid new_tokens.$eggplant-500;
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    background-color: new_tokens.$gray-400;
+  }
+}
+
+@mixin button-secondary {
+  color: tokens.$eggplant-700;
+  background-color: $white;
+  border: 1px solid tokens.$eggplant-700;
+  border-radius: 4px;
+  span svg path {
+    stroke: currentColor;
+  }
+
+  &:hover {
+    color: $white;
+    background-color: tokens.$eggplant-700;
+  }
+
+  &:focus {
+    border: 2px solid tokens.$eggplant-500;
+  }
+
+  &:disabled {
+    color: $white;
+    background-color: tokens.$gray-500;
+  }
+}
+
+@mixin button-disabled {
+  @include button-base;
+  background-color: $color-button-disabled;
+  color: $color-font-grey;
+  cursor: default;
+}
+
+@mixin button-transparent {
+  color: currentColor;
+
+  &:focus,
+  &:hover {
+    color: $color-secondary-dark;
+  }
+}
+
+@mixin button-icon($size) {
+  // Typical HTML: <button><span><svg/></span>optional text</button>
+  // @include alongside other button mixins styles
+  span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: $size;
+
+    svg {
+      stroke: currentColor;
+      fill: currentColor;
+
+      height: $size;
+      width: $size;
+    }
+  }
+}
+
+@mixin button-text {
+  color: $color-button-secondary;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0;
+  text-decoration: none;
+
+  &:focus,
+  &:hover {
+    color: $color-primary-legacy;
+  }
+}
+
+@mixin filter-label {
+  @include font-body;
+  color: $black;
+  font-weight: 400;
+}
+
+@mixin filter-placeholder {
+  color: new_tokens.$gray-700;
+}
+
+@mixin filter-border {
+  border-color: new_tokens.$eggplant-500;
+
+  &:hover {
+    border-color: new_tokens.$eggplant-500;
+    box-shadow: 0 0 0 4px color.change(new_tokens.$eggplant-500, $alpha: 0.25);
+  }
+
+  &::placeholder {
+    @include filter-placeholder;
+  }
+}
+
+@mixin filter-input {
+  @extend .form-control;
+
+  padding-right: 64px;
+  text-overflow: ellipsis;
+
+  @include filter-border;
+}
+
+@mixin filter-input-controls {
+  position: absolute;
+  // Stick to right side of box, do not intercept mouse events to the text input
+  inset: 0;
+  left: unset;
+
+  width: 0;
+
+  // Layout controls from the right side
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: end;
+
+  button {
+    @include button-icon(16px);
+    color: new_tokens.$gray-800;
+    min-width: 32px;
+
+    &:hover,
+    &:focus {
+      color: var(--bs-primary);
+    }
+
+    span svg {
+      stroke: none;
+    }
+  }
+}
+
+// #endregion
+
+// #region toggle styles
+
+@mixin toggle-base {
+  @include font-small;
+  border: 1px solid;
+  padding: 0.375rem 0 0.3125rem 0;
+  width: 7.5rem;
+  display: flex;
+  justify-content: center;
+
+  &:first-child {
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+  }
+
+  &:last-child {
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+  }
+}
+
+@mixin toggle-selected {
+  @include toggle-base;
+  color: $color-toggle-selected-text;
+  border-color: $color-toggle-selected-border;
+  background-color: $color-toggle-selected-fill;
+  font-weight: 600;
+}
+
+@mixin toggle-unselected {
+  @include toggle-base;
+  color: $color-toggle-unselected-text;
+  border-color: $color-toggle-unselected-border;
+}
+
+// #endregion
+
+// #region transitions
+
+$transition-slide-duration: 0.2s;
+$transition-slide: all $transition-slide-duration ease-in-out;
+
+// #endregion
+
+// #region modals
+$modal-backdrop-color: color.change($color-component-dark, $alpha: 0.2);
+$modal-box-shadow: 0 0 2rem 0 color.change($black, $alpha: 0.5);
+
+@mixin modal-backdrop {
+  background-color: $modal-backdrop-color;
+  height: 100%;
+  left: 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+}
+
+@mixin modal-content {
+  background-color: $color-bg-base;
+  box-shadow: $modal-box-shadow;
+}
+
+$subtle-box-shadow: 0 2px 4px 0 rgba(176, 181, 192, 0.5);
+$box-shadow-secondary: 0 2px 4px 0 rgba(77, 182, 172, 0.2);
+$submenu-box-shadow: 0 2px 4px 0 rgba(126, 126, 126, 0.5);
+
+$font-family-route-pill: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+// #endregion
+
+// #region blur state
+@mixin blur {
+  filter: blur(5px);
+}
+// #endregion

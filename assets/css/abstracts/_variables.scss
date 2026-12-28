@@ -1,0 +1,19 @@
+$font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+$breakpoints: (
+  "max-mobile-width": 480px,
+  "max-mobile-landscape-tablet-portrait-width": 800px,
+  "max-tablet-width": 1340px,
+);
+
+$old-breakpoints: (
+  "mobile-max-width": 767px,
+  "mobile-portrait-max-width": 480px,
+);
+$tab-bar-width: 3rem;
+$drawer-tab-width: 2rem;
+$route-picker-width: 21.875rem;
+$mobile-route-picker-width: 18.125rem;
+$shuttle-picker-width: 12.6rem;
+$view-header-height: 2.5rem;
+$vpp-location-padding: 1rem;

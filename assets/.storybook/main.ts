@@ -1,4 +1,5 @@
 import type { StorybookConfig } from "@storybook/react-webpack5"
+import sassLoader from "../sass-loader.cjs"
 
 const config: StorybookConfig = {
   stories: [
@@ -40,7 +41,7 @@ const config: StorybookConfig = {
       },
       {
         test: /\.scss$/,
-        use: ["style-loader", "css-loader", "sass-loader"],
+        use: ["style-loader", "css-loader", sassLoader],
       }
     )
 

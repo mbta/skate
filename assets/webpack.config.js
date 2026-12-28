@@ -4,6 +4,7 @@ const MiniCssExtractPlugin = require("mini-css-extract-plugin")
 const TerserPlugin = require("terser-webpack-plugin")
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin")
 const CopyWebpackPlugin = require("copy-webpack-plugin")
+const sassLoader = require("./sass-loader.cjs")
 
 module.exports = (env, options) => {
   const plugins = [
@@ -42,15 +43,7 @@ module.exports = (env, options) => {
         },
         {
           test: /\.s?css$/,
-          use: [
-            MiniCssExtractPlugin.loader,
-            {
-              loader: "css-loader",
-            },
-            {
-              loader: "sass-loader",
-            },
-          ],
+          use: [MiniCssExtractPlugin.loader, "css-loader", sassLoader],
         },
         {
           test: /\.svg$/,

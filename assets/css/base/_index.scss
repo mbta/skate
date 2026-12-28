@@ -1,0 +1,24 @@
+@import "defaults";
+@import "base";
+@import "inter";
+@import "skate_ui";
+@import "utilities";
+
+[hidden] {
+  display: none !important;
+}
+
+.border-box {
+  box-sizing: border-box;
+}
+
+.inherit-box :where(*, *::before, *::after) {
+  box-sizing: inherit;
+}
+
+body {
+  background-color: $color-bg-base;
+  color: $color-font-dark;
+  font-family: $font-family;
+  font-size: 16px;
+}

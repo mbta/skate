@@ -1,5 +1,0 @@
-@use "../../color/tokens_2024" as colors;
-
-:export {
-  @include colors.system-state-colors;
-}

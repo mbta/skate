@@ -1,0 +1,150 @@
+@use "../../abstracts/color/definitions" as semantic;
+@use "../../abstracts/color/tokens_2024" as tokens;
+
+.c-detour_map--map__clickable {
+  cursor:
+    url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cstyle%3E .color %7B fill: %236D39AC; %7D %3C/style%3E%3Ccircle cx='7' cy='7' r='6' class='color' style='filter: blur(0.5px)'/%3E%3Ccircle cx='7' cy='7' r='4.5' class='color' stroke='white'/%3E%3C/svg%3E")
+      7 7,
+    pointer;
+
+  .c-vehicle-map {
+    cursor: unset;
+  }
+}
+
+.c-detour_map--original-route-shape-core {
+  stroke: $color-kiwi-500;
+  opacity: 50%;
+}
+
+.c-detour_map--text-only {
+  .c-detour_map--original-route-shape-core {
+    stroke: tokens.$gray-900;
+
+    &.zoom-far {
+      stroke-dasharray: 5 10;
+    }
+    &.zoom-mid {
+      stroke-dasharray: 10;
+    }
+    &.zoom-close {
+      stroke-dasharray: 10 15;
+    }
+  }
+}
+
+.c-detour_map--original-route-shape-after-start-point {
+  stroke: $color-kiwi-500;
+  stroke-dasharray: 10 10;
+  opacity: 50%;
+}
+
+.c-detour_map--original-route-shape-after-start-point--interactive,
+.c-detour_map--original-route-shape {
+  stroke: $color-kiwi-500;
+  opacity: 0%;
+
+  &:hover {
+    opacity: 35%;
+  }
+}
+
+.c-detour_map--original-route-shape-diverted {
+  stroke: semantic.$missed-stop;
+  stroke-dasharray: 10 10;
+  opacity: 50%;
+}
+
+.c-detour_map--original-route-shape__unstarted {
+  cursor:
+    url("data:image/svg+xml,%3Csvg width='22' height='22' viewBox='0 0 22 22' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cstyle%3E .color %7B fill: %2303A900; %7D %3C/style%3E%3Ccircle cx='11' cy='11' r='10' class='color' style='filter: opacity(0.5) blur(0.5px)'/%3E%3Ccircle cx='11' cy='11' r='7' class='color' stroke='white' stroke-width='2'/%3E%3C/svg%3E")
+      11 11,
+    pointer;
+}
+
+.c-detour_map--original-route-shape__unfinished {
+  cursor:
+    url("data:image/svg+xml,%3Csvg width='22' height='22' viewBox='0 0 22 22' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cstyle%3E .color %7B fill: %239C074D; %7D %3C/style%3E%3Ccircle cx='11' cy='11' r='10' class='color' style='filter: opacity(0.5) blur(0.5px)'/%3E%3Ccircle cx='11' cy='11' r='7' class='color' stroke='white' stroke-width='2'/%3E%3C/svg%3E")
+      11 11,
+    pointer;
+}
+
+.c-detour_map--detour-route-shape {
+  stroke: tokens.$eggplant-400;
+  opacity: 50%;
+
+  &:hover {
+    opacity: 70%;
+  }
+}
+
+.c-detour_map--detour-route-shape--click-area {
+  stroke: tokens.$eggplant-400;
+  opacity: 0%;
+  stroke-linecap: butt;
+
+  &:hover {
+    opacity: 20%;
+  }
+}
+
+.c-detour_map--detour-route-shape--temporary-marker {
+  cursor: grabbing;
+}
+
+.c-detour_map-circle-marker--start {
+  stroke: tokens.$detour-start-point;
+  fill: tokens.$detour-start-point;
+}
+
+.c-detour_map-circle-marker--start-snap {
+  stroke: tokens.$detour-start-point;
+}
+
+.c-detour_map-circle-marker--end {
+  stroke: $color-strawberry-700;
+  fill: $color-strawberry-700;
+}
+
+.c-detour_map-circle-marker--end-snap {
+  stroke: $color-strawberry-700;
+}
+
+.c-detour_map-circle-marker--start,
+.c-detour_map-circle-marker--end {
+  display: block;
+
+  &:hover {
+    :first-child {
+      opacity: 20%;
+    }
+
+    g {
+      transform: scale(1.5);
+      transform-origin: center;
+    }
+  }
+}
+
+.c-detour_map-circle-marker--detour-point {
+  stroke: tokens.$eggplant-500;
+  fill: white;
+  display: block;
+
+  :first-child {
+    fill: tokens.$eggplant-500;
+    stroke: none;
+    opacity: 0;
+  }
+
+  &:hover {
+    :first-child {
+      opacity: 20%;
+    }
+
+    :last-child {
+      transform: scale(1.5);
+      transform-origin: center;
+    }
+  }
+}

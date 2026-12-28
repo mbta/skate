@@ -1,0 +1,15 @@
+:root {
+  --color-vehicle-off-course: #{$color-vehicle-off-course};
+  --color-vehicle-ontime: #{$color-vehicle-ontime};
+}
+
+:root,
+.early-red {
+  --color-vehicle-early: #{$color-vehicle-red};
+  --color-vehicle-late: #{$color-vehicle-blue};
+}
+
+.early-blue {
+  --color-vehicle-early: #{$color-vehicle-blue};
+  --color-vehicle-late: #{$color-vehicle-red};
+}
