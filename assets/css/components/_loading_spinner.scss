@@ -1,7 +1,9 @@
+@use "../abstracts" as ui;
+
 .c-loading-spinner {
   svg {
     animation: rotate 2s linear infinite;
-    fill: $color-secondary-dark;
+    fill: ui.$color-secondary-dark;
   }
 }
 

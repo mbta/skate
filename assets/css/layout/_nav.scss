@@ -1,5 +1,6 @@
 @use "sass:map";
-@import "nav/pagination";
+@use "../abstracts" as ui;
+@use "nav/pagination";
 
 .l-nav--wide {
   display: grid;
@@ -27,7 +28,7 @@
 }
 
 .l-nav__nav-bar {
-  z-index: map.get($z-page-layout-context, "navbar");
+  z-index: map.get(ui.$z-page-layout-context, "navbar");
 }
 
 .l-nav__nav-bar--left {

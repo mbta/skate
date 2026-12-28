@@ -1,16 +1,18 @@
+@use "../abstracts/color/tokens_2021" as tokens;
+
 // #region Text Styles [v2]
 
 // https://www.notion.so/mbta-downtown-crossing/2022-12-19-Type-Styles-6f6c90eb449248b7a954e234b718137f
 
 $font-colors: (
-  "on-light-900": $color-gray-900,
-  "on-light-800": $color-gray-800,
-  "on-light-700": $color-gray-700,
-  "on-light-600": $color-gray-600,
+  "on-light-900": tokens.$gray-900,
+  "on-light-800": tokens.$gray-800,
+  "on-light-700": tokens.$gray-700,
+  "on-light-600": tokens.$gray-600,
 
-  "on-dark": $white,
+  "on-dark": tokens.$white,
 
-  "text-clickable": $color-eggplant-700,
+  "text-clickable": tokens.$eggplant-700,
 );
 
 // > We can append t-shirt sizes to text styles where variants are needed.
@@ -99,12 +101,12 @@ $font-weights: (
   text-decoration: underline;
 
   &:hover {
-    color: $color-eggplant-500;
+    color: tokens.$eggplant-500;
   }
 
   &:focus {
-    color: $color-eggplant-500;
-    border: 1px solid $color-eggplant-700;
+    color: tokens.$eggplant-500;
+    border: 1px solid tokens.$eggplant-700;
     border-radius: 3px;
   }
 }
@@ -128,20 +130,20 @@ $font-weights: (
 /* Input Submit Button */
 
 .button-submit {
-  color: $white;
-  background-color: $color-eggplant-700;
+  color: tokens.$white;
+  background-color: tokens.$eggplant-700;
 
   &:hover {
-    background-color: $color-eggplant-500;
+    background-color: tokens.$eggplant-500;
   }
 
   &:focus {
-    background-color: $color-eggplant-500;
-    border: 2px solid $color-eggplant-700;
+    background-color: tokens.$eggplant-500;
+    border: 2px solid tokens.$eggplant-700;
   }
 
   &:disabled {
-    background-color: $color-gray-600;
+    background-color: tokens.$gray-600;
   }
 }
 
@@ -151,40 +153,40 @@ $font-weights: (
   font-size: var(--font-size-s);
   font-weight: var(--font-weight-bold);
   color: var(--font-color-on-light-600);
-  background-color: $color-gray-50;
+  background-color: tokens.$gray-50;
 
   border-radius: 4px;
 
   input:checked + & {
     color: var(--font-color-on-dark);
-    background-color: $color-eggplant-700;
+    background-color: tokens.$eggplant-700;
   }
 
   &:hover {
     color: var(--font-color-on-dark);
-    background-color: $color-eggplant-500;
+    background-color: tokens.$eggplant-500;
   }
 
   &:focus {
     color: var(--font-color-on-light-700);
-    border: 1px solid $color-eggplant-500;
+    border: 1px solid tokens.$eggplant-500;
   }
 }
 
 .button-text {
-  color: $color-eggplant-700;
+  color: tokens.$eggplant-700;
   font-size: var(--font-size-s);
   font-weight: var(--font-weight-semi);
   padding: 0;
   text-decoration: none;
 
   &:hover {
-    color: $color-eggplant-500;
+    color: tokens.$eggplant-500;
   }
 
   &:focus {
-    color: $color-eggplant-500;
-    border: 1px solid $color-eggplant-700;
+    color: tokens.$eggplant-500;
+    border: 1px solid tokens.$eggplant-700;
     border-radius: 3px;
   }
 }

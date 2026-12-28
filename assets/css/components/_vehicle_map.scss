@@ -1,4 +1,5 @@
 @use "sass:map";
+@use "../abstracts" as ui;
 
 $map-component-z-index: (
   "overlay-cutout": 800,
@@ -18,12 +19,12 @@ $map-component-z-index: (
 }
 
 .c-vehicle-properties-panel__location .c-vehicle-map .leaflet-right {
-  padding-right: calc(env(safe-area-inset-right) - #{$vpp-location-padding});
+  padding-right: calc(env(safe-area-inset-right) - #{ui.$vpp-location-padding});
 }
 
 .c-vehicle-map__train-icon {
-  fill: $white;
-  stroke: $color-component-dark;
+  fill: ui.$white;
+  stroke: ui.$color-component-dark;
   stroke-width: 4;
   width: 12px;
   height: 12px;
@@ -34,7 +35,7 @@ $map-component-z-index: (
 }
 
 .c-vehicle-map__route-shape {
-  stroke: $color-kiwi-500;
+  stroke: ui.$color-kiwi-500;
   stroke-opacity: 0.5;
   stroke-width: 5;
 }
@@ -49,19 +50,19 @@ $map-component-z-index: (
 }
 
 .c-vehicle-map__route-shape.route-shape--blue {
-  stroke: $color-mbta-blue;
+  stroke: ui.$color-mbta-blue;
 }
 
 .c-vehicle-map__route-shape.route-shape--green {
-  stroke: $color-mbta-green;
+  stroke: ui.$color-mbta-green;
 }
 
 .c-vehicle-map__route-shape.route-shape--orange {
-  stroke: $color-mbta-orange;
+  stroke: ui.$color-mbta-orange;
 }
 
 .c-vehicle-map__route-shape.route-shape--red {
-  stroke: $color-mbta-red;
+  stroke: ui.$color-mbta-red;
 }
 
 .c-vehicle-map__route-shape:not(.c-vehicle-map__route-shape--no-hover):hover,
@@ -70,29 +71,29 @@ $map-component-z-index: (
 }
 
 .c-vehicle-map__route-shape--satellite {
-  stroke: $color-kiwi-300;
+  stroke: ui.$color-kiwi-300;
   stroke-opacity: 1;
 }
 
 .leaflet-tooltip.c-vehicle-map__mobile-friendly-tooltip,
 .leaflet-tooltip.route-shape__tooltip {
-  background-color: $color-tooltip-background;
-  color: $white;
-  border-color: $color-tooltip-background;
+  background-color: ui.$color-tooltip-background;
+  color: ui.$white;
+  border-color: ui.$color-tooltip-background;
   opacity: 1 !important;
 }
 
 .leaflet-popup.c-vehicle-map__mobile-friendly-tooltip .leaflet-popup-content {
   margin: 0px;
-  background-color: $color-tooltip-background;
+  background-color: ui.$color-tooltip-background;
   opacity: 1 !important;
   text-align: center;
 }
 
 .leaflet-popup.c-vehicle-map__mobile-friendly-tooltip
   .leaflet-popup-content-wrapper {
-  background-color: $color-tooltip-background;
-  color: $white;
+  background-color: ui.$color-tooltip-background;
+  color: ui.$white;
   padding: 0;
   box-shadow: none;
 }
@@ -115,16 +116,16 @@ $map-component-z-index: (
 // The tooltip triangle
 .leaflet-tooltip-top.c-vehicle-map__mobile-friendly-tooltip::before,
 .leaflet-tooltip-top.route-shape__tooltip::before {
-  border-top-color: $color-tooltip-background;
+  border-top-color: ui.$color-tooltip-background;
 }
 
 .c-garage-icon__label {
   paint-order: stroke;
   stroke: white;
   stroke-width: 2px;
-  font-family: $font-family;
+  font-family: ui.$font-family;
   font-weight: 600;
-  color: $color-gray-800;
+  color: ui.$color-gray-800;
 
   &--satellite {
     stroke-width: 4px;

@@ -1,3 +1,5 @@
+@use "../abstracts" as ui;
+
 .c-cutout-overlay {
   &,
   &__rect,
@@ -15,7 +17,9 @@
   // Unfortunately, this means `c-cutout-overlay-hover-target` must come before
   // `c-cutout-overlay`.
   .c-cutout-overlay-hover-target:hover ~ &,
-  &.c-cutout-overlay--circle-expanded {
+  &.c-cutout-overlay--circle-expanded,
+  // The overlay follows the map pane so hovering controls won't expand it.
+  .leaflet-map-pane:hover ~ & {
     --circle-radius: clamp(48px, 10vw, 152px);
   }
 
@@ -29,7 +33,7 @@
   }
 
   &__rect {
-    fill: $color-eggplant-500;
+    fill: ui.$color-eggplant-500;
     opacity: 25%;
   }
 

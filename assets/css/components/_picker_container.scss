@@ -1,7 +1,8 @@
 @use "sass:map";
+@use "../abstracts" as ui;
 
 .c-picker-container {
-  background-color: $color-gray-200;
+  background-color: ui.$color-gray-200;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -11,8 +12,8 @@
   padding: 1rem;
   position: absolute;
   top: inherit;
-  transition: $transition-slide;
-  width: $route-picker-width;
+  transition: ui.$transition-slide;
+  width: ui.$route-picker-width;
   z-index: 100;
 
   & > :not(:last-child) {
@@ -24,24 +25,24 @@
   }
 
   &--hidden {
-    left: -$route-picker-width;
+    left: -(ui.$route-picker-width);
   }
 }
 
 .c-picker-container .c-drawer-tab {
   left: 100%;
-  background-color: $color-gray-200;
+  background-color: ui.$color-gray-200;
 }
 
 .c-picker-container-backdrop {
   display: none;
 }
 
-@media screen and (max-width: map.get($old-breakpoints, "mobile-max-width")) {
+@media screen and (max-width: map.get(ui.$old-breakpoints, "mobile-max-width")) {
   .c-picker-container {
     --picker-container-width: min(
-      #{$mobile-route-picker-width},
-      calc(100% - #{$drawer-tab-width})
+      #{ui.$mobile-route-picker-width},
+      calc(100% - #{ui.$drawer-tab-width})
     );
     width: var(--picker-container-width);
 

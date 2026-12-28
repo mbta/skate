@@ -1,10 +1,9 @@
-// From here: https://github.com/Leaflet/Leaflet/blob/5c29d615563835d373a51b91fc3513a17907da96/dist/leaflet.css#L110
-$max-leaflet-z-index: 1000;
+@use "../abstracts" as ui;
 
 .leaflet-container {
   width: 100%;
   height: 100%;
-  font-family: $font-family;
+  font-family: ui.$font-family;
 }
 
 .c-vehicle-map-state--street-view-enabled + .leaflet-container {
@@ -24,8 +23,8 @@ $max-leaflet-z-index: 1000;
 }
 
 .leaflet-bar.leaflet-control-zoom .leaflet-disabled {
-  background-color: $color-button-disabled;
-  color: $color-font-grey;
+  background-color: ui.$color-button-disabled;
+  color: ui.$color-font-grey;
 }
 
 .fullscreen-icon {
@@ -36,6 +35,7 @@ $max-leaflet-z-index: 1000;
     background-image: url("data:image/svg+xml,%3Csvg id='Layer_1' data-name='Layer 1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpolygon points='13.07 13.07 0 13.07 0 16.8 13.07 16.8 16.8 16.8 16.8 13.07 16.8 0 13.07 0 13.07 13.07'/%3E%3Cpolygon points='0 31.2 0 34.93 13.07 34.93 13.07 48 16.8 48 16.8 34.93 16.8 31.2 13.07 31.2 0 31.2'/%3E%3Cpolygon points='34.93 13.07 34.93 0 31.2 0 31.2 13.07 31.2 16.8 34.93 16.8 48 16.8 48 13.07 34.93 13.07'/%3E%3Cpolygon points='31.2 31.2 31.2 34.93 31.2 48 34.93 48 34.93 34.93 48 34.93 48 31.2 34.93 31.2 31.2 31.2'/%3E%3C/svg%3E");
   }
 }
+
 // From https://github.com/brunob/leaflet.fullscreen/blob/master/Control.FullScreen.css - workaround for safari
 // mobile not natively supporting fullscreen API
 .leaflet-pseudo-fullscreen {
@@ -45,19 +45,4 @@ $max-leaflet-z-index: 1000;
   top: 0px !important;
   left: 0px !important;
   z-index: 99999;
-}
-
-.leaflet-map-pane:hover ~ .c-cutout-overlay {
-  /**
-   * Only when hovering over map elements(i.e., not Controls),
-   * expand the cutout in the overlay.
-   *
-   * Because `c-cutout-overlay-hover-target` is not a parent of
-   * `leaflet-map-pane`, we need to enable the circle-expanded state when
-   * hovering over map elements. Unfortunately, this relies on
-   * `c-cutout-overlay` being a direct child of the leaflet map, and must be a
-   * CSS selectable sibling of the `leaflet-map-pane`
-   * (in addition to the `c-cutout-overlay-hover-target`).
-  */
-  @extend .c-cutout-overlay--circle-expanded;
 }

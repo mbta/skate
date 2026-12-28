@@ -1,6 +1,8 @@
+@use "../abstracts" as ui;
+
 .c-old-close-button {
-  @include button-transparent;
-  @include button-icon(0.9rem);
+  @include ui.button-transparent;
+  @include ui.button-icon(0.9rem);
   font-size: 1rem;
   padding: 0;
 }

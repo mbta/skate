@@ -1,4 +1,5 @@
 @use "sass:map";
+@use "../../abstracts" as ui;
 
 .c-top-nav {
   width: 100%;
@@ -9,9 +10,9 @@
   align-items: center;
   padding: 0;
 
-  background-color: $color-gray-50;
+  background-color: ui.$color-gray-50;
 
-  border-bottom: 1px solid $color-gray-300;
+  border-bottom: 1px solid ui.$color-gray-300;
 }
 
 .c-top-nav__logo {
@@ -28,14 +29,14 @@
     margin-left: 1.5rem;
   }
   svg {
-    fill: $color-eggplant-900;
+    fill: ui.$color-eggplant-900;
   }
 }
 
 .c-top-nav__logo-halloween-icon {
   background-color: #f4b347;
   padding: 0 0.875rem;
-  @include media-breakpoint-up(lg) {
+  @media (min-width: map.get(ui.$breakpoints, "max-tablet-width")) {
     margin-left: 1.5rem;
   }
 }
@@ -51,22 +52,22 @@
 }
 
 .c-top-nav__right-item {
-  @include button-icon(1.5rem);
-  color: $color-gray-600;
+  @include ui.button-icon(1.5rem);
+  color: ui.$color-gray-600;
 
   & span svg {
     stroke: none;
   }
 
   &:hover {
-    color: $color-gray-500;
+    color: ui.$color-gray-500;
   }
 
   &.c-top-nav__right-item--active {
-    color: $color-eggplant-800;
+    color: ui.$color-eggplant-800;
   }
 }
 
 .c-top-nav__popover {
-  z-index: map.get($z-page-layout-context, "user-info-popover");
+  z-index: map.get(ui.$z-page-layout-context, "user-info-popover");
 }

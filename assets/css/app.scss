@@ -1,7 +1,6 @@
-@import "abstracts";
-@import "vendors";
-@import "base";
-@import "layout";
-@import "components";
-@import "pages";
-@import "themes";
+@use "vendors";
+@use "base";
+@use "layout";
+@use "components";
+@use "pages";
+@use "themes";

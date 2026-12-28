@@ -1,3 +1,6 @@
+@use "../abstracts" as ui;
+@use "../abstracts/color/definitions" as semantic;
+
 .c-route-picker {
   flex-grow: 1;
   display: flex;
@@ -10,7 +13,7 @@
 }
 
 .c-route-picker__label {
-  @include font-label();
+  @include ui.font-label();
 }
 
 .c-route-picker__routes-container {
@@ -24,8 +27,8 @@
 
   ul {
     min-height: 0;
-    background-color: $white;
-    border: 1px solid $primary;
+    background-color: ui.$white;
+    border: 1px solid semantic.$primary;
     border-top-left-radius: 6px;
     border-bottom-left-radius: 6px;
     margin: 0;
@@ -44,14 +47,14 @@
   }
 
   p {
-    @include font-small;
-    background-color: $white;
-    border: 1px solid $color-gray-400;
+    @include ui.font-small;
+    background-color: ui.$white;
+    border: 1px solid ui.$color-gray-400;
     border-top-left-radius: 6px;
     border-bottom-left-radius: 6px;
     margin: 0;
     padding: 0.5rem 0.59375rem 0 0.84375rem;
-    color: $color-gray-600;
+    color: ui.$color-gray-600;
     line-height: calc(4 / 3);
   }
 }
@@ -79,19 +82,19 @@
 
 .c-route-picker__route-list-button {
   @include route-picker-button;
-  color: $color-gray-700;
-  background-color: $color-gray-200;
-  border: 1px solid $color-gray-400;
+  color: ui.$color-gray-700;
+  background-color: ui.$color-gray-200;
+  border: 1px solid ui.$color-gray-400;
 
   &:hover {
-    color: $color-gray-900;
-    background-color: $color-gray-300;
+    color: ui.$color-gray-900;
+    background-color: ui.$color-gray-300;
   }
 
   &:focus {
-    color: $color-gray-900;
-    background-color: $color-gray-300;
-    border: 1px solid $color-gray-500;
+    color: ui.$color-gray-900;
+    background-color: ui.$color-gray-300;
+    border: 1px solid ui.$color-gray-500;
   }
 }
 
@@ -101,10 +104,10 @@
 
 .c-route-picker__selected-routes-button {
   @include route-picker-button;
-  @include button-icon(0.75rem);
-  color: $color-gray-100;
-  background-color: $color-primary-dark-legacy;
-  border: 1px solid $color-gray-400;
+  @include ui.button-icon(0.75rem);
+  color: ui.$color-gray-100;
+  background-color: ui.$color-primary-dark-legacy;
+  border: 1px solid ui.$color-gray-400;
 
   span {
     position: absolute;
@@ -112,32 +115,32 @@
     right: 0.75rem;
 
     svg {
-      stroke: $color-gray-100;
-      fill: $color-gray-100;
+      stroke: ui.$color-gray-100;
+      fill: ui.$color-gray-100;
     }
   }
 
   &:hover {
-    color: $color-gray-50;
-    background-color: $color-primary-legacy;
+    color: ui.$color-gray-50;
+    background-color: ui.$color-primary-legacy;
 
     span {
       svg {
-        stroke: $color-gray-50;
-        fill: $color-gray-50;
+        stroke: ui.$color-gray-50;
+        fill: ui.$color-gray-50;
       }
     }
   }
 
   &:focus-within {
     background-color: #324450;
-    color: $color-gray-50;
-    border: 1px solid $color-primary-legacy;
+    color: ui.$color-gray-50;
+    border: 1px solid ui.$color-primary-legacy;
 
     span {
       svg {
-        stroke: $color-gray-50;
-        fill: $color-gray-50;
+        stroke: ui.$color-gray-50;
+        fill: ui.$color-gray-50;
       }
     }
   }

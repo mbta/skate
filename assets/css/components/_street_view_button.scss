@@ -1,9 +1,11 @@
-$street-view-button-background-color: $color-eggplant-700;
-$street-view-button-text-color: $color-eggplant-50;
+@use "../abstracts" as ui;
+
+$street-view-button-background-color: ui.$color-eggplant-700;
+$street-view-button-text-color: ui.$color-eggplant-50;
 
 .c-street-view-button {
-  @include button-primary;
-  @include button-icon(1rem);
+  @include ui.button-primary;
+  @include ui.button-icon(1rem);
   /* Layout */
   /** push button to newline */
   display: inline-flex;

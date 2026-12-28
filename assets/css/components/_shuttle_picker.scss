@@ -1,3 +1,5 @@
+@use "../abstracts" as ui;
+
 .c-shuttle-picker {
   display: flex;
   flex-direction: column;
@@ -5,7 +7,7 @@
 }
 
 .c-shuttle-picker__label {
-  @include font-label();
+  @include ui.font-label();
 }
 
 .c-shuttle-picker__selected-routes {
@@ -33,15 +35,15 @@
   word-break: break-word;
 
   &--selected {
-    @include button-primary-legacy;
+    @include ui.button-primary-legacy;
   }
 
   &--unselected {
-    @include button-light;
+    @include ui.button-light;
   }
 
   &--disabled {
-    @include button-disabled;
+    @include ui.button-disabled;
   }
 
   &--with-count {
@@ -71,7 +73,7 @@
 }
 
 .c-shuttle-picker__route-list-button-count {
-  border-left: 1px solid $color-bg-medium;
+  border-left: 1px solid ui.$color-bg-medium;
   display: inline-block;
   flex: 0 0 auto;
   font-weight: normal;
@@ -80,6 +82,6 @@
   padding-left: 0.3125rem;
 
   .c-shuttle-picker__route-list-button--unselected & {
-    color: $color-font-grey;
+    color: ui.$color-font-grey;
   }
 }

@@ -1,5 +1,7 @@
+@use "../../abstracts" as ui;
+
 .c-block-waiver-banner .c-card__title {
-  @include button-icon(0.5rem);
+  @include ui.button-icon(0.5rem);
 
   justify-content: space-between;
 
@@ -32,7 +34,7 @@
 
   &--current,
   &--future {
-    background-color: $color-kiwi-200;
+    background-color: ui.$color-kiwi-200;
 
     .c-icon-alert-circle__outline {
       fill: none;
@@ -40,18 +42,18 @@
   }
 
   &--past {
-    background-color: $color-gray-200;
+    background-color: ui.$color-gray-200;
   }
 
   &--unknown {
-    background-color: $color-lemon-300;
+    background-color: ui.$color-lemon-300;
   }
 }
 
 .c-block-waiver-banner .c-properties-list__property-label {
-  color: $color-gray-800;
+  color: ui.$color-gray-800;
 }
 
 .c-block-waiver-banner .c-properties-list__property-value {
-  color: $color-gray-600;
+  color: ui.$color-gray-600;
 }

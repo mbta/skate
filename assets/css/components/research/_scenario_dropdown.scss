@@ -15,6 +15,10 @@
   }
 
   &__item {
+    // Bootstrap defaults differ from the UI palette.
+    $gray-100: #f8f9fa;
+    $gray-800: #343a40;
+
     font-size: 0.875rem;
     padding: 0.375rem 1rem;
     box-sizing: border-box;

@@ -1,7 +1,8 @@
+@use "../abstracts" as ui;
 @use "../abstracts/color/tokens_2024" as new_tokens;
 
 .c-alert {
-  @include media-breakpoint-up(md) {
+  @media (min-width: ui.$tablet-min-width) {
     min-width: 400px;
   }
 

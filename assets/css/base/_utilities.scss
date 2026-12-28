@@ -1,4 +1,3 @@
-@import "utilities/hideable";
-
-@import "utilities/isolation";
-@import "utilities/no_overscroll";
+@use "utilities/hideable";
+@use "utilities/isolation";
+@use "utilities/no_overscroll";

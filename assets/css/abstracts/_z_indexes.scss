@@ -1,3 +1,6 @@
+// Leaflet's controls occupy the highest map layer.
+$max-leaflet-z-index: 1000;
+
 $z-page-layout-context: (
   "properties-panel-backdrop": 1000,
   "properties-panel": 1002,

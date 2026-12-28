@@ -1,3 +1,5 @@
+@use "../../abstracts" as ui;
+
 .c-stale-data-properties-panel {
   .c-card {
     width: calc(100% - 2rem);
@@ -5,6 +7,6 @@
   }
 
   .c-vehicle-icon__triangle {
-    fill: $color-gray-400;
+    fill: ui.$color-gray-400;
   }
 }

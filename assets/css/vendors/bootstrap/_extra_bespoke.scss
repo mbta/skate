@@ -1,4 +1,5 @@
 @use "sass:color";
+@use "../../abstracts/forms";
 @use "../../abstracts/color/tokens_2024" as new_tokens;
 
 .btn-warning-light {
@@ -19,19 +20,20 @@
   display: flex;
 
   input {
-    @include filter-input;
+    @extend .form-control;
+    @include forms.filter-input;
 
     & + div {
-      @include filter-input-controls;
+      @include forms.filter-input-controls;
     }
   }
 }
 
 .select-filter {
-  @include filter-border;
+  @include forms.filter-border;
 
   &:has(option[value="all"]:checked) {
-    @include filter-placeholder;
+    @include forms.filter-placeholder;
   }
 }
 
@@ -63,4 +65,13 @@
   margin-left: -5px;
   width: max-content;
   white-space: nowrap;
+}
+
+// Extend after the overrides so filters inherit validation and readonly styles.
+.c-filter-accordion {
+  @extend .form-control;
+}
+
+.c-garage-filter {
+  @extend .form-control;
 }

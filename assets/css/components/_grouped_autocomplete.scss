@@ -1,18 +1,20 @@
+@use "../abstracts" as ui;
+
 // #region Autocomplete
 .c-autocomplete {
   padding: 1rem;
   padding-bottom: 0.875rem;
 
-  color: $color-gray-700;
+  color: ui.$color-gray-700;
 
-  background-color: $white;
+  background-color: ui.$white;
 
-  border: 1px solid $color-gray-400;
+  border: 1px solid ui.$color-gray-400;
   border-top-color: transparent;
   border-radius: 0 0 4px 4px;
 
-  box-shadow: 0 0 10px $color-gray-400;
-  box-shadow: 0 5px 5px $color-gray-400;
+  box-shadow: 0 0 10px ui.$color-gray-400;
+  box-shadow: 0 5px 5px ui.$color-gray-400;
 
   &__list &__group-heading:not(:empty) {
     // make space between heading and list content
@@ -34,7 +36,7 @@
       margin-top: 0;
       margin-bottom: 0;
 
-      color: $color-gray-700;
+      color: ui.$color-gray-700;
       font-size: var(--font-size-xs);
       font-weight: normal;
     }
@@ -42,7 +44,7 @@
 
   &__group-heading:not(:first-of-type) {
     // Display a line between each group
-    border-top: 1px solid $color-gray-100;
+    border-top: 1px solid ui.$color-gray-100;
     margin-top: 1rem;
     padding-top: 1rem;
     line-height: 1;
@@ -71,7 +73,7 @@
     border-radius: 4px;
 
     &:hover {
-      background-color: $color-gray-100;
+      background-color: ui.$color-gray-100;
     }
 
     &:focus {
@@ -79,15 +81,15 @@
       // So that hover's `background-color` does not overlap the focus ring
       isolation: isolate;
       z-index: 1;
-      outline: $color-eggplant-600 solid 1.5px;
+      outline: ui.$color-eggplant-600 solid 1.5px;
     }
   }
 
   &:focus,
   &:active {
-    border: 1px solid $color-eggplant-500;
+    border: 1px solid ui.$color-eggplant-500;
     box-shadow:
-      0 5px 5px $color-gray-400,
+      0 5px 5px ui.$color-gray-400,
       0 0 0 2px #aa4ef22b;
   }
 }

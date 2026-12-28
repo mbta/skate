@@ -1,7 +1,8 @@
 @use "sass:map";
+@use "../abstracts" as ui;
 
 .c-notification-drawer {
-  @include modal-content;
+  @include ui.modal-content;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -10,12 +11,12 @@
   right: 0;
   top: 0;
   width: 23.5rem;
-  z-index: map.get($z-page-layout-context, "view");
+  z-index: map.get(ui.$z-page-layout-context, "view");
 
-  @media screen and (max-width: map.get($breakpoints, "max-mobile-landscape-tablet-portrait-width")) {
+  @media screen and (max-width: map.get(ui.$breakpoints, "max-mobile-landscape-tablet-portrait-width")) {
     width: 100vw;
   }
-  @media screen and (max-width: map.get($breakpoints, "max-mobile-width")) {
+  @media screen and (max-width: map.get(ui.$breakpoints, "max-mobile-width")) {
     position: fixed;
     bottom: 0;
   }
@@ -34,7 +35,7 @@
 }
 
 .c-notification-drawer__mark-all-read-button {
-  color: $color-secondary-dark;
+  color: ui.$color-secondary-dark;
   cursor: pointer;
   position: absolute;
   right: 0;
@@ -45,7 +46,7 @@
 }
 
 .c-notification-drawer__n-unread {
-  color: $color-component-medium;
+  color: ui.$color-component-medium;
   text-transform: uppercase;
 }
 

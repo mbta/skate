@@ -1,3 +1,5 @@
+@use "../abstracts" as ui;
+
 .c-card {
   display: flex;
 
@@ -72,7 +74,7 @@
 .c-card__time {
   font-size: 1rem;
   font-weight: 500;
-  color: $color-kiwi-800;
+  color: ui.$color-kiwi-800;
 }
 
 .c-card__unread-icon {
@@ -89,7 +91,7 @@
 .c-card__body {
   font-size: 0.875rem;
   font-weight: 400;
-  color: $color-gray-700;
+  color: ui.$color-gray-700;
 }
 
 .c-card__contents .c-properties-list {
@@ -117,24 +119,24 @@
       }
 
       td .highlighted {
-        background-color: $color-eggplant-200;
+        background-color: ui.$color-eggplant-200;
       }
 
       .c-properties-list__property-label {
-        color: $color-gray-700;
+        color: ui.$color-gray-700;
         text-align: left;
         text-transform: initial;
         font-size: inherit;
       }
 
       .c-properties-list__property-value {
-        color: $color-gray-600;
+        color: ui.$color-gray-600;
       }
     }
 
     .c-properties-list__property--last-login
       .c-properties-list__property-value {
-      color: $color-gray-600;
+      color: ui.$color-gray-600;
       font-size: inherit;
     }
   }
@@ -145,77 +147,77 @@
   display: inline-block;
 
   font-weight: 500;
-  color: $color-gray-700;
+  color: ui.$color-gray-700;
 }
 
 .c-card__properties-value {
   font-weight: 400;
-  color: $color-gray-600;
+  color: ui.$color-gray-600;
 }
 
 .c-card--kiwi {
   &.c-card {
-    background-color: $color-kiwi-100;
-    border: 1px solid $color-kiwi-400;
+    background-color: ui.$color-kiwi-100;
+    border: 1px solid ui.$color-kiwi-400;
 
     &:hover:not(.c-card--no-focus-or-hover):not(.c-card--selected) {
-      background-color: $white;
-      border: 1px solid $color-kiwi-300;
+      background-color: ui.$white;
+      border: 1px solid ui.$color-kiwi-300;
     }
 
     &:focus-within:not(.c-card--no-focus-or-hover) {
-      background-color: $color-kiwi-200;
-      border: 2px solid $color-kiwi-400;
+      background-color: ui.$color-kiwi-200;
+      border: 2px solid ui.$color-kiwi-400;
     }
   }
 
   &.c-card--inactive {
-    background-color: $color-gray-50;
-    border: 1px solid $color-gray-400;
+    background-color: ui.$color-gray-50;
+    border: 1px solid ui.$color-gray-400;
 
     &:hover:not(.c-card--no-focus-or-hover):not(.c-card--selected) {
-      background-color: $color-gray-50;
-      border: 1px solid $color-kiwi-300;
+      background-color: ui.$color-gray-50;
+      border: 1px solid ui.$color-kiwi-300;
     }
   }
 
   &.c-card__title {
-    color: $color-kiwi-800;
+    color: ui.$color-kiwi-800;
   }
 }
 
 .c-card--white {
   &.c-card {
-    background-color: $white;
-    border: 1px solid $color-gray-400;
+    background-color: ui.$white;
+    border: 1px solid ui.$color-gray-400;
 
     &:hover:not(.c-card--no-focus-or-hover):not(.c-card--selected) {
-      background-color: $color-gray-100;
-      border: 1px solid $color-gray-300;
+      background-color: ui.$color-gray-100;
+      border: 1px solid ui.$color-gray-300;
     }
 
     &:focus-within:not(.c-card--no-focus-or-hover):not(.c-card--selected) {
-      background-color: $color-gray-100;
-      border: 2px solid $color-eggplant-500;
+      background-color: ui.$color-gray-100;
+      border: 2px solid ui.$color-eggplant-500;
     }
 
     &.c-card--selected {
-      background-color: $color-eggplant-100;
-      border: 1px solid $color-eggplant-500;
+      background-color: ui.$color-eggplant-100;
+      border: 1px solid ui.$color-eggplant-500;
     }
 
     &:focus-within:not(.c-card--no-focus-or-hover).c-card--selected {
-      background-color: $color-eggplant-100;
-      border: 2px solid $color-eggplant-500;
+      background-color: ui.$color-eggplant-100;
+      border: 2px solid ui.$color-eggplant-500;
     }
   }
 
   &.c-card__title {
-    color: $color-gray-900;
+    color: ui.$color-gray-900;
   }
 }
 
 .c-card--lemon.c-card {
-  background-color: $color-lemon-50;
-  border: 1px solid $color-lemon-400;
+  background-color: ui.$color-lemon-50;
+  border: 1px solid ui.$color-lemon-400;
 }

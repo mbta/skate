@@ -1,16 +1,18 @@
+@use "../abstracts" as ui;
+
 .c-incoming-box {
-  background-color: $color-bg-light;
+  background-color: ui.$color-bg-light;
   display: flex;
   flex-direction: column;
   grid-row-start: c-incoming-box;
   margin: 0 0.5rem;
   min-height: 2.5rem;
   background-color: rgba(255, 255, 255, 0.5);
-  border: 2px solid $color-gray-300;
+  border: 2px solid ui.$color-gray-300;
 }
 
 .c-incoming-box__vehicle {
-  @include font-body;
+  @include ui.font-body;
   justify-content: center;
   display: flex;
   padding: 0.25rem;
@@ -18,11 +20,11 @@
 
   &:focus,
   &:hover {
-    background-color: $color-secondary-light;
+    background-color: ui.$color-secondary-light;
   }
 
   &--selected {
-    background-color: $color-secondary-medium;
+    background-color: ui.$color-secondary-medium;
   }
 
   .c-icon-alert-circle {

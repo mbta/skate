@@ -1,4 +1,5 @@
 @use "sass:map";
+@use "../../abstracts" as ui;
 @use "../../abstracts/color/tokens_2024" as tokens;
 
 .c-left-nav {
@@ -7,7 +8,7 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid $color-gray-300;
+  border-right: 1px solid ui.$color-gray-300;
 
   @media not (prefers-reduced-motion: reduce) {
     transition: all 0.3s;
@@ -40,7 +41,7 @@
 }
 
 .c-left-nav__menu-button {
-  @include button-icon(1.25rem);
+  @include ui.button-icon(1.25rem);
   display: flex;
   justify-content: flex-start;
   align-items: center;
@@ -49,7 +50,7 @@
   height: 4rem;
   min-height: 3rem;
 
-  background-color: $color-gray-200;
+  background-color: ui.$color-gray-200;
 }
 
 .c-left-nav__links {
@@ -73,7 +74,7 @@
 }
 
 .c-left-nav__link {
-  @include button-icon(1rem);
+  @include ui.button-icon(1rem);
   display: flex;
   align-items: center;
   box-sizing: border-box;
@@ -99,12 +100,12 @@
   &.c-left-nav__link--active {
     background-color: tokens.$eggplant-500;
     font-weight: 500;
-    color: $white;
+    color: ui.$white;
   }
 
   &:focus-visible {
     outline: 2px solid tokens.$eggplant-400;
-    border: 1px solid $white;
+    border: 1px solid ui.$white;
   }
 
   @media not (prefers-reduced-motion: reduce) {
@@ -113,12 +114,12 @@
 }
 
 .c-left-nav__view {
-  background-color: $white;
+  background-color: ui.$white;
   font-weight: var(--font-weight-reg);
 
   &.c-left-nav__view--active {
     background-color: tokens.$eggplant-400;
-    color: $white;
+    color: ui.$white;
 
     .c-left-nav__icon {
       svg {
@@ -150,7 +151,7 @@
       &:hover {
         svg {
           path {
-            fill: $color-gray-500;
+            fill: ui.$color-gray-500;
             stroke: none;
           }
         }
@@ -170,15 +171,15 @@
         }
 
         circle {
-          fill: $color-strawberry-500;
-          stroke: $color-strawberry-500;
+          fill: ui.$color-strawberry-500;
+          stroke: ui.$color-strawberry-500;
         }
 
         &:hover {
           svg {
             circle {
-              fill: $color-strawberry-400;
-              stroke: $color-strawberry-400;
+              fill: ui.$color-strawberry-400;
+              stroke: ui.$color-strawberry-400;
             }
           }
         }
@@ -187,7 +188,7 @@
   }
 }
 
-@media screen and (max-width: map.get($breakpoints, "max-mobile-width")) {
+@media screen and (max-width: map.get(ui.$breakpoints, "max-mobile-width")) {
   .c-left-nav {
     width: unset;
     border-right: unset;

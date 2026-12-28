@@ -1,3 +1,5 @@
+@use "../abstracts" as ui;
+
 // #region Vehicle Route Summary
 .c-vehicle-route-summary {
   // #region Layout
@@ -77,7 +79,7 @@
     justify-self: center;
     align-self: center;
     height: 100%;
-    background-color: $color-gray-300;
+    background-color: ui.$color-gray-300;
     width: 1px;
   }
   // #endregion
@@ -85,18 +87,18 @@
 
   // #region Appearance
   .c-vehicle-route-summary__route-variant--clickable {
-    color: $color-eggplant-700;
+    color: ui.$color-eggplant-700;
     text-decoration: underline;
     text-align: left;
     text-underline-offset: 0.25rem;
 
     &:hover {
-      color: $color-eggplant-500;
+      color: ui.$color-eggplant-500;
     }
 
     &:focus {
-      color: $color-eggplant-500;
-      border: 1px solid $color-eggplant-700;
+      color: ui.$color-eggplant-500;
+      border: 1px solid ui.$color-eggplant-700;
       border-radius: 3px;
     }
   }

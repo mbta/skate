@@ -1,6 +1,8 @@
+@use "../../abstracts" as ui;
+
 .c-tabs__tab-list {
   box-sizing: border-box; // todo: fix usages of c-tabs to have border box
-  border-bottom: 1px solid $color-button-simple;
+  border-bottom: 1px solid ui.$color-button-simple;
   display: flex;
   margin: 0;
   margin-block-end: 0;
@@ -8,11 +10,11 @@
 }
 
 .c-tabs__tab {
-  @include button-base;
-  background-color: $color-button-simple;
-  border-left: 1px solid $color-bg-base;
+  @include ui.button-base;
+  background-color: ui.$color-button-simple;
+  border-left: 1px solid ui.$color-bg-base;
   border-radius: 0;
-  color: $color-font-grey;
+  color: ui.$color-font-grey;
   flex: 1 0 auto;
   list-style: none;
   padding: 0;
@@ -31,13 +33,13 @@
   }
 
   &--selected {
-    background-color: $color-button-light;
-    border-left-color: $white;
-    color: $color-font-dark;
+    background-color: ui.$color-button-light;
+    border-left-color: ui.$white;
+    color: ui.$color-font-dark;
   }
 
   &--selected + & {
-    border-left-color: $white;
+    border-left-color: ui.$white;
   }
 }
 
@@ -49,11 +51,11 @@
 
 .c-tabs__tab-status-icon-outer-circle {
   fill: none;
-  stroke: $color-component-medium;
+  stroke: ui.$color-component-medium;
 
   .c-tabs__tab--selected & {
-    fill: $color-secondary-medium;
-    stroke: $color-secondary-dark;
+    fill: ui.$color-secondary-medium;
+    stroke: ui.$color-secondary-dark;
   }
 }
 
@@ -62,7 +64,7 @@
   stroke: none;
 
   .c-tabs__tab--selected & {
-    fill: $color-secondary-dark;
+    fill: ui.$color-secondary-dark;
   }
 }
 

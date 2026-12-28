@@ -1,18 +1,19 @@
 @use "sass:map";
+@use "../abstracts" as ui;
 
-$late-view-background-color: $color-bg-light;
+$late-view-background-color: ui.$color-bg-light;
 
 .c-late-view {
-  @include modal-content;
+  @include ui.modal-content;
   background-color: $late-view-background-color;
   height: 100%;
   width: 33.5rem;
   position: absolute;
   right: 0;
   top: 0;
-  z-index: map.get($z-page-layout-context, "view");
+  z-index: map.get(ui.$z-page-layout-context, "view");
 
-  @media screen and (max-width: map.get($breakpoints, "max-mobile-landscape-tablet-portrait-width")) {
+  @media screen and (max-width: map.get(ui.$breakpoints, "max-mobile-landscape-tablet-portrait-width")) {
     width: 100vw;
   }
 }
@@ -30,7 +31,7 @@ $late-view-background-color: $color-bg-light;
 
 .c-late-view__panel {
   overflow-x: scroll;
-  background-color: $white;
+  background-color: ui.$white;
   border-radius: 0.5rem;
   filter: drop-shadow(0px 8px 25px rgba(23, 31, 38, 0.14))
     drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.11))
@@ -60,10 +61,10 @@ $late-view-background-color: $color-bg-light;
     width: 100%;
 
     thead {
-      background-color: $color-bg-light;
-      border-bottom: solid $color-primary-dark-legacy 1px;
-      border-top: solid $color-bg-medium 1px;
-      color: $color-component-dark;
+      background-color: ui.$color-bg-light;
+      border-bottom: solid ui.$color-primary-dark-legacy 1px;
+      border-top: solid ui.$color-bg-medium 1px;
+      color: ui.$color-component-dark;
       font-weight: bold;
       text-align: left;
     }
@@ -75,12 +76,12 @@ $late-view-background-color: $color-bg-light;
       }
 
       tr:not(:last-child) {
-        border-bottom: solid $color-secondary-light 1px;
+        border-bottom: solid ui.$color-secondary-light 1px;
       }
 
       tr:hover {
-        border-right: solid $color-bg-medium 1px;
-        border-left: solid $color-bg-medium 1px;
+        border-right: solid ui.$color-bg-medium 1px;
+        border-left: solid ui.$color-bg-medium 1px;
         box-shadow: 0 0 3px 0 rgba(0, 0, 0, 0.2);
       }
     }
@@ -127,7 +128,7 @@ $late-view-background-color: $color-bg-light;
   .c-late-view__block-waiver-icon {
     svg {
       height: 1.25rem;
-      stroke: $color-primary-dark-legacy;
+      stroke: ui.$color-primary-dark-legacy;
       top: -0.625rem;
       width: 1.25rem;
     }
@@ -144,7 +145,7 @@ $late-view-background-color: $color-bg-light;
   .c-late-view__up-right-icon {
     svg {
       height: 0.5rem;
-      stroke: $color-primary-dark-legacy;
+      stroke: ui.$color-primary-dark-legacy;
       top: -0.25rem;
       width: 0.5rem;
     }
@@ -202,16 +203,16 @@ $late-view-background-color: $color-bg-light;
 }
 
 .c-late-view__route-pill {
-  background: $color-primary-dark-legacy;
+  background: ui.$color-primary-dark-legacy;
   border-radius: 0.25rem;
-  font-family: $font-family-route-pill;
+  font-family: ui.$font-family-route-pill;
   width: 1.625rem;
   height: 0.9375rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  color: $white;
+  color: ui.$white;
 }
 
 .c-late-view__popup {
@@ -221,7 +222,7 @@ $late-view-background-color: $color-bg-light;
   bottom: 1rem;
   left: 3rem;
   width: 28rem;
-  background-color: $color-gray-50;
+  background-color: ui.$color-gray-50;
   border-radius: 0.25rem;
   padding: 0.75rem;
   font-size: 0.75rem;
@@ -247,21 +248,21 @@ $late-view-background-color: $color-bg-light;
 .c-late-view__hide-popup {
   button {
     background-color: #055c66;
-    color: $color-gray-50;
+    color: ui.$color-gray-50;
 
     &:hover {
       background-color: #118d86;
     }
 
     svg path {
-      stroke: $color-gray-50;
+      stroke: ui.$color-gray-50;
     }
   }
 }
 
 .c-late-view__unhide-popup {
   button {
-    background-color: $color-gray-50;
+    background-color: ui.$color-gray-50;
     color: #055c66;
   }
 }
@@ -338,16 +339,16 @@ $late-view-background-color: $color-bg-light;
 
 .c-late-view__hide-toggle--unhidden {
   svg path {
-    stroke: $color-gray-800;
+    stroke: ui.$color-gray-800;
   }
 
   .c-late-view__toggle-interior {
     right: -1px;
-    background-color: $color-gray-800;
+    background-color: ui.$color-gray-800;
   }
 
   .c-late-view__toggle-exterior,
   .c-late-view__toggle-interior {
-    border-color: $color-gray-800;
+    border-color: ui.$color-gray-800;
   }
 }

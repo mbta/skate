@@ -1,17 +1,19 @@
+@use "../../../abstracts" as ui;
+
 .c-recenter-control {
   path {
     fill: none;
-    stroke: $color-button-secondary;
+    stroke: ui.$color-button-secondary;
     stroke-width: 2;
   }
 
   &[data-is-active="true"] {
-    background-color: $color-button-disabled;
-    color: $color-font-grey;
+    background-color: ui.$color-button-disabled;
+    color: ui.$color-font-grey;
     cursor: default;
 
     path {
-      stroke: $color-font-grey;
+      stroke: ui.$color-font-grey;
     }
   }
 }

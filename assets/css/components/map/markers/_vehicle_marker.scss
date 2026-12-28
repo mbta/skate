@@ -1,13 +1,15 @@
+@use "../../../abstracts" as ui;
+
 .c-vehicle-map__icon {
   // Vehicle doesn't fit in marker as is.
   overflow: visible;
 
-  fill: $color-primary-legacy;
-  stroke: $color-bg-base;
+  fill: ui.$color-primary-legacy;
+  stroke: ui.$color-bg-base;
   stroke-width: 2;
 
   .on-time {
-    fill: $color-vehicle-ontime;
+    fill: ui.$color-vehicle-ontime;
   }
 
   .early {
@@ -19,19 +21,19 @@
   }
 
   .off-course {
-    fill: $color-vehicle-off-course;
+    fill: ui.$color-vehicle-off-course;
   }
 
   .logged-out {
-    fill: $color-gray-300;
-    stroke: $color-gray-600;
+    fill: ui.$color-gray-300;
+    stroke: ui.$color-gray-600;
     stroke-width: 1px;
   }
 
   .selected {
-    stroke: $color-eggplant-600;
+    stroke: ui.$color-eggplant-600;
     stroke-width: 1.5;
-    filter: drop-shadow(1px 1px 4px $color-eggplant-400);
+    filter: drop-shadow(1px 1px 4px ui.$color-eggplant-400);
   }
 
   &.c-vehicle-marker--shuttle {
@@ -63,10 +65,10 @@
   }
 
   &.secondary {
-    @include font-tiny;
+    @include ui.font-tiny;
   }
 
   &.selected .c-vehicle-icon__label-background {
-    fill: $color-eggplant-300;
+    fill: ui.$color-eggplant-300;
   }
 }

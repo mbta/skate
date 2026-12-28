@@ -1,25 +1,26 @@
 @use "sass:map";
+@use "../abstracts" as ui;
 
 .c-drawer {
-  width: $drawer-panel-width;
+  width: ui.$drawer-panel-width;
   height: 100%;
-  background-color: $color-gray-50;
+  background-color: ui.$color-gray-50;
   position: relative;
-  z-index: map.get($z-map-page-context, "drawer");
-  transition: $transition-slide;
+  z-index: map.get(ui.$z-map-page-context, "drawer");
+  transition: ui.$transition-slide;
 
   &--visible {
     left: 0;
   }
 
   &--hidden {
-    width: $drawer-panel-width;
-    left: calc(-1 * #{$drawer-panel-width});
+    width: ui.$drawer-panel-width;
+    left: calc(-1 * #{ui.$drawer-panel-width});
   }
 }
 
 .c-drawer .c-drawer-tab {
-  @include button-primary-new;
+  @include ui.button-primary-new;
   left: 100%;
 }
 
@@ -35,7 +36,7 @@
     inset: 48.8px 0 0 0;
 
     // Inbetween panel and map
-    z-index: map.get($z-map-page-context, "drawer-backdrop");
+    z-index: map.get(ui.$z-map-page-context, "drawer-backdrop");
 
     backdrop-filter: blur(3.25px);
   }

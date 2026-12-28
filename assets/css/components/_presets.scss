@@ -1,3 +1,5 @@
+@use "../abstracts" as ui;
+
 .c-presets-panel {
   ul {
     margin-top: 0rem;
@@ -27,8 +29,8 @@
   .c-presets-panel__save-as-preset-button {
     font-size: 0.85rem;
     font-weight: 700;
-    color: $color-gray-50;
-    background: $color-primary-legacy;
+    color: ui.$color-gray-50;
+    background: ui.$color-primary-legacy;
     border-radius: 4px;
     padding: 0.25rem 0.5rem;
     display: flex;
@@ -41,7 +43,7 @@
 
       svg {
         path {
-          stroke: $color-gray-50;
+          stroke: ui.$color-gray-50;
         }
       }
     }

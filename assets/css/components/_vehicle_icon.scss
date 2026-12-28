@@ -1,30 +1,32 @@
+@use "../abstracts" as ui;
+
 .c-vehicle-icon__triangle {
-  fill: $color-vehicle-normal;
-  stroke: $color-bg-base;
+  fill: ui.$color-vehicle-normal;
+  stroke: ui.$color-bg-base;
   stroke-width: 2;
 
   .logged-out & {
-    fill: $color-gray-300;
-    stroke: $color-gray-600;
+    fill: ui.$color-gray-300;
+    stroke: ui.$color-gray-600;
     stroke-width: 1px;
   }
   .on-time & {
-    fill: $color-vehicle-ontime;
+    fill: ui.$color-vehicle-ontime;
   }
   .early.early-red & {
-    fill: $color-vehicle-red;
+    fill: ui.$color-vehicle-red;
   }
   .early.early-blue & {
-    fill: $color-vehicle-blue;
+    fill: ui.$color-vehicle-blue;
   }
   .late.early-red & {
-    fill: $color-vehicle-blue;
+    fill: ui.$color-vehicle-blue;
   }
   .late.early-blue & {
-    fill: $color-vehicle-red;
+    fill: ui.$color-vehicle-red;
   }
   .off-course & {
-    fill: $color-vehicle-off-course;
+    fill: ui.$color-vehicle-off-course;
   }
 }
 
@@ -35,20 +37,20 @@
 }
 
 .c-vehicle-icon__ghost-body {
-  fill: $color-vehicle-ghost;
-  stroke: $color-vehicle-ghost-border;
+  fill: ui.$color-vehicle-ghost;
+  stroke: ui.$color-vehicle-ghost-border;
   stroke-width: 3;
 }
 
 .c-vehicle-icon__ghost-eye {
-  fill: $color-vehicle-ghost-border;
+  fill: ui.$color-vehicle-ghost-border;
 }
 
 .c-vehicle-icon__label-background {
-  fill: $color-bg-base;
+  fill: ui.$color-bg-base;
 
   .c-vehicle-icon--highlighted & {
-    fill: $color-component-highlight;
+    fill: ui.$color-component-highlight;
   }
 }
 
@@ -57,44 +59,44 @@
 }
 
 .c-vehicle-icon__variant {
-  fill: $color-font-light;
+  fill: ui.$color-font-light;
 
   .ghost & {
-    fill: $color-vehicle-ghost-border;
+    fill: ui.$color-vehicle-ghost-border;
   }
 }
 
 .c-vehicle-icon--small {
   .c-vehicle-icon__label {
-    @include font-tiny;
+    @include ui.font-tiny;
   }
 
   .c-vehicle-icon__variant {
-    @include font-tiny;
+    @include ui.font-tiny;
   }
 }
 
 .c-vehicle-icon--medium {
   .c-vehicle-icon__label {
-    @include font-tiny;
+    @include ui.font-tiny;
   }
 
   .c-vehicle-icon__variant {
-    @include font-small;
+    @include ui.font-small;
   }
 }
 
 .c-vehicle-icon--large {
   .c-vehicle-icon__label {
-    @include font-header-big;
+    @include ui.font-header-big;
 
     &--extended {
-      @include font-header-small;
+      @include ui.font-header-small;
     }
   }
 
   .c-vehicle-icon__variant {
-    @include font-big;
+    @include ui.font-big;
   }
 }
 

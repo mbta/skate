@@ -1,6 +1,8 @@
+@use "../abstracts" as ui;
+
 .c-route-properties-card {
   background-color: white;
-  border: 1px solid $color-gray-400;
+  border: 1px solid ui.$color-gray-400;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -34,7 +36,7 @@
 
 .c-route-properties-card__route-description {
   font-size: var(--font-size-s);
-  color: $color-gray-700;
+  color: ui.$color-gray-700;
   font-weight: var(--font-weight-reg);
   line-height: 1.1;
 }
@@ -48,7 +50,7 @@
   padding: 0.25rem;
   margin: 0rem 1rem 1rem 1rem;
   gap: 4px;
-  background-color: $color-gray-100;
+  background-color: ui.$color-gray-100;
   border-radius: 0.5rem;
   height: 44px;
   box-shadow: inset 0px 1px 2px rgba(0, 0, 0, 0.075);
@@ -64,7 +66,7 @@
   flex: 1;
   height: 36px;
   cursor: pointer;
-  color: $color-gray-600;
+  color: ui.$color-gray-600;
 
   label {
     flex: 1;
@@ -74,10 +76,10 @@
   }
 
   &--selected {
-    color: $color-gray-900;
-    background-color: $white;
+    color: ui.$color-gray-900;
+    background-color: ui.$white;
     font-weight: var(--font-weight-semi);
-    border: 1px solid $color-gray-500;
+    border: 1px solid ui.$color-gray-500;
     border-radius: 0.5rem;
     box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.075);
   }
@@ -101,7 +103,7 @@
   text-align: left;
   font-size: var(--font-size-sm);
   text-decoration: underline;
-  color: $color-eggplant-700;
+  color: ui.$color-eggplant-700;
   padding: 0rem 1rem;
   &[aria-expanded="true"] {
     font-weight: var(--font-weight-semi);
@@ -145,7 +147,7 @@
   }
 
   &:hover {
-    background-color: $color-eggplant-100;
+    background-color: ui.$color-eggplant-100;
   }
 
   & > * {
@@ -155,18 +157,18 @@
   .variant-check {
     visibility: hidden;
     vertical-align: middle;
-    fill: $color-eggplant-800;
+    fill: ui.$color-eggplant-800;
     width: 16px;
     height: 16px;
   }
 }
 
 .c-route-properties-card__variant-option--selected {
-  background-color: $color-eggplant-100;
-  color: $color-eggplant-800;
+  background-color: ui.$color-eggplant-100;
+  color: ui.$color-eggplant-800;
 
   .c-route-properties-card__variant-option-description {
-    color: $color-eggplant-700;
+    color: ui.$color-eggplant-700;
   }
   .variant-check {
     visibility: visible;
@@ -179,13 +181,13 @@
 
 .c-route-properties-card__variant-option-description {
   font-size: var(--font-size-xs);
-  color: $color-gray-700;
+  color: ui.$color-gray-700;
 }
 
 .c-route-properties-card hr {
   flex: none;
   height: 1px;
-  background-color: $color-gray-400;
+  background-color: ui.$color-gray-400;
   width: 100%;
   border: none;
 }

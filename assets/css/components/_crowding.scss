@@ -1,9 +1,11 @@
-$color-crowding-empty-icon: $color-bg-medium;
-$color-crowding-no-data-icon: $color-secondary-light;
+@use "../abstracts" as ui;
+
+$color-crowding-empty-icon: ui.$color-bg-medium;
+$color-crowding-no-data-icon: ui.$color-secondary-light;
 $color-crowding-not-crowded: #14cc00;
 $color-crowding-some-crowding: #fca400;
 $color-crowding-crowded: #e90d0d;
-$color-crowding-icon-bg: $color-bg-medium;
+$color-crowding-icon-bg: ui.$color-bg-medium;
 
 @mixin crowding-icon-colors {
   circle,
@@ -53,7 +55,7 @@ $color-crowding-icon-bg: $color-bg-medium;
 }
 
 .c-crowding-diagram {
-  border-top: 1px solid $color-rule;
+  border-top: 1px solid ui.$color-rule;
   font-size: 0.875rem;
   line-height: 1.3rem;
   padding: 1rem;
@@ -92,7 +94,7 @@ $color-crowding-icon-bg: $color-bg-medium;
     width: 0.75rem;
 
     * {
-      fill: $color-bg-medium;
+      fill: ui.$color-bg-medium;
     }
   }
 }

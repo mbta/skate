@@ -1,13 +1,15 @@
+@use "../abstracts" as ui;
+
 .c-search-results {
-  @include font-body;
+  @include ui.font-body;
 }
 
 .c-search-results__heading {
-  @include font-label;
+  @include ui.font-label;
 }
 
 .c-search-results__clear-search-button {
-  @include button-text;
+  @include ui.button-text;
 }
 
 .c-search-results__none {
@@ -18,29 +20,29 @@
   .c-search-results__heading {
     font-size: var(--font-size-s);
     font-weight: var(--font-weight-bold);
-    color: $black;
+    color: ui.$black;
   }
 
   p {
     font-size: var(--font-size-s);
     font-weight: var(--font-weight-reg);
-    color: $color-gray-700;
+    color: ui.$color-gray-700;
   }
 
   button {
-    color: $color-eggplant-700;
+    color: ui.$color-eggplant-700;
     font-size: var(--font-size-s);
     font-weight: var(--font-weight-semi);
     padding: 0;
     text-decoration: none;
 
     &:hover {
-      color: $color-eggplant-500;
+      color: ui.$color-eggplant-500;
     }
 
     &:focus {
-      color: $color-eggplant-500;
-      border: 1px solid $color-eggplant-700;
+      color: ui.$color-eggplant-500;
+      border: 1px solid ui.$color-eggplant-700;
       border-radius: 3px;
     }
   }

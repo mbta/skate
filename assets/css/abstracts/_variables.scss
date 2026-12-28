@@ -1,9 +1,13 @@
+$tablet-min-width: 800px;
+// Match Bootstrap's exclusive upper bound below the tablet breakpoint.
+$below-tablet-width: $tablet-min-width - 0.02px;
+
 $font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
 $font-family-route-pill: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
 $breakpoints: (
   "max-mobile-width": 480px,
-  "max-mobile-landscape-tablet-portrait-width": 800px,
+  "max-mobile-landscape-tablet-portrait-width": $tablet-min-width,
   "max-tablet-width": 1340px,
 );
 

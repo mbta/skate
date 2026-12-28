@@ -1,4 +1,3 @@
-@use "sass:map";
 @use "../abstracts" as ui;
 @use "../abstracts/color/definitions" as semantic;
 @use "../abstracts/typography/variables" as type;
@@ -67,7 +66,7 @@
     }
   }
 
-  @media (min-width: map.get(ui.$breakpoints, "max-mobile-landscape-tablet-portrait-width")) {
+  @media (min-width: ui.$tablet-min-width) {
     // For larger breakpoints, layout into grid
     grid-template:
       "heading heading-right" min-content

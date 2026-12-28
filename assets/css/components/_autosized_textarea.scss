@@ -1,3 +1,5 @@
+@use "../abstracts/color/definitions" as semantic;
+
 .c-autosized-textarea {
   display: grid;
   // The main area that the textarea and the "'Sizer" occupy
@@ -19,7 +21,7 @@
   }
   &::after,
   > textarea {
-    border: 1px solid $primary;
+    border: 1px solid semantic.$primary;
     padding: 0.5rem;
     font: inherit;
     line-height: 1.5rem;

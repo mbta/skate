@@ -1,14 +1,16 @@
+@use "../abstracts" as ui;
+
 .c-data-status-banner {
   width: 100%;
 }
 
 .c-data-status-banner--outage {
-  background-color: $black;
-  color: $color-font-light;
+  background-color: ui.$black;
+  color: ui.$color-font-light;
 }
 
 .c-data-status-banner__heading {
-  @include font-emph;
+  @include ui.font-emph;
   font-weight: 700;
   padding-left: 0.625rem;
   padding-top: 0.625rem;

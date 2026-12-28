@@ -1,5 +1,7 @@
+@use "../abstracts" as ui;
+
 .c-state-of-charge-info {
-  border-top: 1px solid $color-rule;
+  border-top: 1px solid ui.$color-rule;
   font-size: 0.875rem;
   line-height: 1.3rem;
   padding: 1rem;

@@ -1,5 +1,7 @@
+@use "../abstracts" as ui;
+
 .c-shuttle-picker-container {
-  background-color: $color-bg-medium;
+  background-color: ui.$color-bg-medium;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -9,8 +11,8 @@
   padding: 1rem;
   position: absolute;
   top: inherit;
-  transition: $transition-slide;
-  width: $shuttle-picker-width;
+  transition: ui.$transition-slide;
+  width: ui.$shuttle-picker-width;
   z-index: 1;
 
   &--visible {
@@ -18,10 +20,10 @@
   }
 
   &--hidden {
-    left: -$shuttle-picker-width;
+    left: -(ui.$shuttle-picker-width);
   }
 }
 
 .c-shuttle-picker-container .c-drawer-tab {
-  left: $shuttle-picker-width;
+  left: ui.$shuttle-picker-width;
 }

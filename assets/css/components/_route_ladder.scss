@@ -1,3 +1,4 @@
+@use "../abstracts" as ui;
 @use "../abstracts/color/tokens_2024" as new_tokens;
 
 .c-route-ladder__header,
@@ -27,7 +28,7 @@
     }
 
     .dropdown-divider {
-      border-color: $color-gray-300;
+      border-color: ui.$color-gray-300;
     }
   }
 
@@ -83,9 +84,9 @@
 
 .c-route-ladder__reverse,
 .c-route-ladder__crowding-toggle {
-  @include font-small;
-  @include button-transparent;
-  @include button-icon(0.625rem);
+  @include ui.font-small;
+  @include ui.button-transparent;
+  @include ui.button-icon(0.625rem);
   flex: 0 1 auto;
   margin-top: 0.5rem;
 
@@ -103,8 +104,8 @@
   &--hide {
     circle,
     path {
-      fill: $color-secondary-dark;
-      stroke: $color-secondary-dark;
+      fill: ui.$color-secondary-dark;
+      stroke: ui.$color-secondary-dark;
     }
   }
 

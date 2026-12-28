@@ -1,3 +1,5 @@
+@use "../abstracts" as ui;
+
 .c-properties-list {
   padding: 1rem;
 }
@@ -11,22 +13,22 @@
 }
 
 .c-properties-list__property-label {
-  @include font-label;
+  @include ui.font-label;
   margin-bottom: 0.5rem;
   text-align: left;
   width: 6rem;
 }
 
 .c-properties-list__property-value {
-  @include font-body;
+  @include ui.font-body;
   margin-bottom: 1rem;
 
   .highlighted {
-    background-color: $color-secondary-light;
+    background-color: ui.$color-secondary-light;
   }
 
   .c-properties-list__property--last-login & {
-    color: $color-font-grey;
+    color: ui.$color-font-grey;
     font-size: 0.75rem;
   }
 }

@@ -1,3 +1,4 @@
+@use "../../abstracts" as ui;
 @use "../../abstracts/color/tokens_2024" as tokens;
 
 .c-nav-menu--open {
@@ -24,7 +25,7 @@
 
 .c-nav-menu__header {
   padding: 8px 24px 8px 24px;
-  background-color: $white;
+  background-color: ui.$white;
   border-bottom: 1px solid tokens.$gray-500;
   display: flex;
   justify-content: space-between;
@@ -39,7 +40,7 @@
 }
 
 .c-nav-menu__button {
-  @include button-secondary;
+  @include ui.button-secondary;
   flex-grow: 1;
   display: flex;
   align-items: center;

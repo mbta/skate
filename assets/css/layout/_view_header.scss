@@ -1,15 +1,17 @@
+@use "../abstracts" as ui;
+
 .c-view-header {
   position: sticky;
   top: 0;
   z-index: 1;
   width: 100%;
-  min-height: $view-header-height;
+  min-height: ui.$view-header-height;
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  background-color: $white;
+  background-color: ui.$white;
 
   .c-old-close-button {
     position: absolute;
@@ -32,11 +34,11 @@
 .c-view-header__title {
   font-size: 0.875rem;
   font-weight: 500;
-  color: $color-gray-800;
+  color: ui.$color-gray-800;
 }
 
 .c-view-header__backlink {
-  @include button-icon(0.875rem);
+  @include ui.button-icon(0.875rem);
   position: absolute;
   top: 0;
   left: 0;
@@ -48,13 +50,13 @@
 
   font-size: 0.75rem;
   font-weight: 400;
-  color: $color-eggplant-600;
+  color: ui.$color-eggplant-600;
 
   span {
     padding-right: 0.125rem;
 
     svg {
-      stroke: $color-eggplant-600;
+      stroke: ui.$color-eggplant-600;
       fill: none;
     }
   }

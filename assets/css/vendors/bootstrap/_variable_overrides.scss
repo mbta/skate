@@ -1,3 +1,4 @@
+@use "../../abstracts/variables" as ui;
 @use "../../abstracts/color/tokens_2021" as tokens;
 @use "../../abstracts/color/tokens_2024" as new_tokens;
 
@@ -35,7 +36,7 @@ $grid-breakpoints: (
   sm: 480px,
 
   // md - Breakpoint between tablet and desktop
-  md: 800px,
+  md: ui.$tablet-min-width,
 
   // lg - Breakpoint between desktop and wide-screen desktop
   lg: 1340px,

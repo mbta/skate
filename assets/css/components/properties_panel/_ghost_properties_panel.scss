@@ -1,4 +1,5 @@
 @use "sass:color";
+@use "../../abstracts" as ui;
 
 .c-ghost-properties-panel {
   display: flex;
@@ -15,10 +16,10 @@
 }
 
 .c-ghost-properties-panel__no-waiver-banner {
-  @include font-body;
-  background-color: color.adjust($color-component-highlight, $alpha: -0.6);
-  border: 1px solid $color-component-highlight;
-  border-bottom: 1px solid $color-rule;
+  @include ui.font-body;
+  background-color: color.adjust(ui.$color-component-highlight, $alpha: -0.6);
+  border: 1px solid ui.$color-component-highlight;
+  border-bottom: 1px solid ui.$color-rule;
   font-weight: 400;
   padding: 1rem 1rem 1rem 2rem;
 }

@@ -1,8 +1,9 @@
+@use "../../abstracts" as ui;
 @use "../../abstracts/color/tokens_2024" as tokens;
 
 .c-bottom-nav-mobile {
-  background-color: $color-gray-50;
-  border-top: 1px solid $color-gray-300;
+  background-color: ui.$color-gray-50;
+  border-top: 1px solid ui.$color-gray-300;
   padding: 8px 24px 16px 24px;
 }
 
@@ -33,7 +34,7 @@
   &.c-bottom-nav-mobile__link--active {
     .c-bottom-nav-mobile__icon {
       background-color: tokens.$eggplant-500;
-      color: $white;
+      color: ui.$white;
     }
 
     .c-bottom-nav-mobile__text {

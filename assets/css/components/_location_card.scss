@@ -1,3 +1,5 @@
+@use "../abstracts" as ui;
+
 .c-location-card {
   padding: 1rem;
 
@@ -33,7 +35,7 @@
       height: 1.5rem !important;
 
       path {
-        fill: $color-strawberry-500;
+        fill: ui.$color-strawberry-500;
       }
     }
   }
@@ -44,7 +46,7 @@
   }
 
   .highlighted {
-    background-color: $color-eggplant-200;
+    background-color: ui.$color-eggplant-200;
   }
 }
 

@@ -1,8 +1,9 @@
-@import "defaults";
-@import "base";
-@import "inter";
-@import "skate_ui";
-@import "utilities";
+@use "../abstracts" as ui;
+@use "defaults";
+@use "base";
+@use "inter";
+@use "skate_ui";
+@use "utilities";
 
 [hidden] {
   display: none !important;
@@ -17,8 +18,8 @@
 }
 
 body {
-  background-color: $color-bg-base;
-  color: $color-font-dark;
-  font-family: $font-family;
+  background-color: ui.$color-bg-base;
+  color: ui.$color-font-dark;
+  font-family: ui.$font-family;
   font-size: 16px;
 }

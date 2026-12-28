@@ -1,3 +1,5 @@
+@use "../abstracts" as ui;
+
 .c-old-search-form__row {
   display: flex;
 
@@ -26,26 +28,26 @@
   color: var(--font-color-on-light-600);
 
   &:focus {
-    border: 1px solid $color-eggplant-500;
+    border: 1px solid ui.$color-eggplant-500;
   }
 }
 
 .c-old-search-form__clear {
-  @include button-icon(0.875rem);
+  @include ui.button-icon(0.875rem);
   right: 0.75rem;
   position: absolute;
   top: 0.75rem;
 
-  color: $color-gray-600;
+  color: ui.$color-gray-600;
 
   &:hover,
   &:focus-within {
-    color: $color-eggplant-500;
+    color: ui.$color-eggplant-500;
   }
 }
 
 .c-old-search-form__submit {
-  @include button-icon(1rem);
+  @include ui.button-icon(1rem);
 
   flex: 1 0 auto;
   max-width: 2.625rem;

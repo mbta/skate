@@ -1,7 +1,9 @@
+@use "../abstracts" as ui;
+
 .c-shuttle-map {
   height: 100%;
   position: relative;
-  transition: $transition-slide;
+  transition: ui.$transition-slide;
 
   .c-shuttle-picker-container {
     z-index: 620;

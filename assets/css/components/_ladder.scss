@@ -1,3 +1,6 @@
+@use "../abstracts" as ui;
+@use "crowding";
+
 .c-ladder {
   grid-row-start: c-ladder;
   margin: 0 auto;
@@ -11,17 +14,17 @@
 
 .c-ladder__line {
   fill: none;
-  stroke: $color-line-normal;
+  stroke: ui.$color-line-normal;
   stroke-linecap: round;
   stroke-width: 7;
 }
 
 .c-ladder__stop-circle {
-  fill: $white;
+  fill: ui.$white;
 }
 
 .c-ladder__timepoint-name {
-  @include font-timepoint;
+  @include ui.font-timepoint;
   cursor: pointer;
 }
 
@@ -30,56 +33,56 @@
 
   &:hover {
     .c-vehicle-icon__triangle {
-      stroke: $color-secondary-light;
+      stroke: ui.$color-secondary-light;
     }
 
     .c-vehicle-icon__ghost-highlight {
-      stroke: $color-secondary-light;
+      stroke: ui.$color-secondary-light;
     }
 
     .c-vehicle-icon__label-background {
-      fill: $color-secondary-light;
+      fill: ui.$color-secondary-light;
     }
   }
 
   &--selected {
     .c-vehicle-icon__triangle {
-      stroke: $color-secondary-medium;
+      stroke: ui.$color-secondary-medium;
     }
 
     .c-vehicle-icon__ghost-highlight {
-      stroke: $color-secondary-medium;
+      stroke: ui.$color-secondary-medium;
     }
 
     .c-vehicle-icon__label-background {
-      fill: $color-secondary-medium;
+      fill: ui.$color-secondary-medium;
     }
   }
 }
 
 .c-ladder__vehicle-label-text {
-  @include font-tiny;
+  @include ui.font-tiny;
 }
 
 .c-ladder__scheduled-line {
-  stroke: $color-vehicle-normal-line;
+  stroke: ui.$color-vehicle-normal-line;
   stroke-width: 2;
 
   &.early.early-red {
-    stroke: $color-vehicle-red;
+    stroke: ui.$color-vehicle-red;
   }
   &.early.early-blue {
-    stroke: $color-vehicle-blue;
+    stroke: ui.$color-vehicle-blue;
   }
 
   &.late.early-red {
-    stroke: $color-vehicle-blue;
+    stroke: ui.$color-vehicle-blue;
   }
   &.late.early-blue {
-    stroke: $color-vehicle-red;
+    stroke: ui.$color-vehicle-red;
   }
 }
 
 .c-ladder__crowding {
-  @include crowding-icon-colors;
+  @include crowding.crowding-icon-colors;
 }

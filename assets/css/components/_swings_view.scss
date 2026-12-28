@@ -1,7 +1,8 @@
 @use "sass:map";
+@use "../abstracts" as ui;
 
 .c-swings-view {
-  @include modal-content;
+  @include ui.modal-content;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -10,7 +11,7 @@
   position: absolute;
   right: 0;
   top: 0;
-  z-index: map.get($z-page-layout-context, "view");
+  z-index: map.get(ui.$z-page-layout-context, "view");
 
   .c-old-close-button {
     padding: 1.5rem;
@@ -20,7 +21,7 @@
   }
 
   // Full width on mobile portrait, to be updated with more responsive designs
-  @media screen and (max-width: map.get($breakpoints, "max-mobile-landscape-tablet-portrait-width")) {
+  @media screen and (max-width: map.get(ui.$breakpoints, "max-mobile-landscape-tablet-portrait-width")) {
     .l-nav__app-content & {
       width: 100vw;
 
@@ -29,7 +30,7 @@
       }
     }
   }
-  @media screen and (max-width: map.get($breakpoints, "max-mobile-width")) {
+  @media screen and (max-width: map.get(ui.$breakpoints, "max-mobile-width")) {
     position: fixed;
     bottom: 0;
   }
@@ -47,7 +48,7 @@
 }
 
 .c-swings-view__table-header {
-  @include font-small;
+  @include ui.font-small;
   font-weight: 700;
 }
 
@@ -59,10 +60,10 @@
   border-bottom: 1px solid #515459;
   vertical-align: top;
   text-align: right;
-  background-color: $color-bg-base;
+  background-color: ui.$color-bg-base;
   position: sticky;
   // top offset to stick below the view-header
-  top: $view-header-height;
+  top: ui.$view-header-height;
   z-index: 1002;
 
   .c-swings-view__table-header-cell-subheaders {
@@ -98,8 +99,8 @@
 }
 
 .c-swings-view__table-row-active {
-  color: $color-primary-dark-legacy;
-  background-color: $white;
+  color: ui.$color-primary-dark-legacy;
+  background-color: ui.$white;
   font-weight: 600;
 }
 
@@ -116,7 +117,7 @@
 }
 
 .c-swings-view__table-cell {
-  @include font-small;
+  @include ui.font-small;
   position: relative;
   border-bottom: 1px solid #dcdcdc;
   padding-top: 1rem;
@@ -144,7 +145,7 @@
 .c-swings-view__show-past {
   font-size: 0.6875rem;
   font-weight: 400;
-  color: $color-primary-legacy;
+  color: ui.$color-primary-legacy;
   padding-top: 0.6875rem;
   padding-bottom: 0.6875rem;
 
@@ -164,16 +165,16 @@
   padding-right: 0.375rem;
 
   svg {
-    fill: $color-primary-legacy;
-    stroke: $color-primary-legacy;
+    fill: ui.$color-primary-legacy;
+    stroke: ui.$color-primary-legacy;
   }
 }
 
 .c-swings-view__route-pill {
   margin-left: 0.5rem;
-  background: $color-primary-dark-legacy;
+  background: ui.$color-primary-dark-legacy;
   border-radius: 4px;
-  font-family: $font-family-route-pill;
+  font-family: ui.$font-family-route-pill;
   width: 1.625rem;
   height: 0.9375rem;
   display: flex;
@@ -183,7 +184,7 @@
 }
 
 .c-swings-view__route {
-  color: $white;
+  color: ui.$white;
   text-align: center;
 }
 
@@ -194,7 +195,7 @@
 
   &.c-swings-view__run-icon-arrow {
     padding-right: 0.375rem;
-    stroke: $color-primary-dark-legacy;
+    stroke: ui.$color-primary-dark-legacy;
     width: 0.5rem;
     height: 0.5rem;
 
@@ -216,7 +217,7 @@
   }
 }
 
-@media screen and (max-width: map.get($old-breakpoints, "mobile-max-width")) {
+@media screen and (max-width: map.get(ui.$old-breakpoints, "mobile-max-width")) {
   .c-swings-view__header {
     padding-left: 1.75rem;
   }

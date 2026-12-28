@@ -1,3 +1,4 @@
+@use "../../abstracts" as ui;
 @use "../../abstracts/color/definitions" as semantic;
 @use "../../abstracts/color/tokens_2024" as tokens;
 
@@ -13,7 +14,7 @@
 }
 
 .c-detour_map--original-route-shape-core {
-  stroke: $color-kiwi-500;
+  stroke: ui.$color-kiwi-500;
   opacity: 50%;
 }
 
@@ -34,14 +35,14 @@
 }
 
 .c-detour_map--original-route-shape-after-start-point {
-  stroke: $color-kiwi-500;
+  stroke: ui.$color-kiwi-500;
   stroke-dasharray: 10 10;
   opacity: 50%;
 }
 
 .c-detour_map--original-route-shape-after-start-point--interactive,
 .c-detour_map--original-route-shape {
-  stroke: $color-kiwi-500;
+  stroke: ui.$color-kiwi-500;
   opacity: 0%;
 
   &:hover {
@@ -102,12 +103,12 @@
 }
 
 .c-detour_map-circle-marker--end {
-  stroke: $color-strawberry-700;
-  fill: $color-strawberry-700;
+  stroke: ui.$color-strawberry-700;
+  fill: ui.$color-strawberry-700;
 }
 
 .c-detour_map-circle-marker--end-snap {
-  stroke: $color-strawberry-700;
+  stroke: ui.$color-strawberry-700;
 }
 
 .c-detour_map-circle-marker--start,

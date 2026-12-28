@@ -1,12 +1,12 @@
-@use "../abstracts/color/tokens_2024" as tokens;
+@use "../abstracts" as ui;
 
 .c-garage-filter {
-  @include filter-input;
+  @include ui.filter-input;
   padding: unset;
 }
 
 .c-garage-filter__header {
-  @include filter-placeholder;
+  @include ui.filter-placeholder;
 }
 
 .c-garage-filter__show-hide-button {
@@ -20,17 +20,21 @@
   user-select: none;
 
   &:not(:only-child) {
-    border-bottom: 1px solid $color-gray-300;
+    border-bottom: 1px solid ui.$color-gray-300;
   }
 
   &:focus .c-garage-filter__show-hide-icon {
-    background-color: $color-gray-200;
+    background-color: ui.$color-gray-200;
     border-radius: 4px;
   }
 }
 
+.c-filter-accordion__show-hide-icon {
+  @extend .c-garage-filter__show-hide-icon;
+}
+
 .c-garage-filter__show-hide-icon {
-  @include button-icon(0.5625rem);
+  @include ui.button-icon(0.5625rem);
   transform: rotate(90deg);
   width: 1.5rem;
   height: 1.5rem;
@@ -39,18 +43,18 @@
   align-items: center;
 
   span svg {
-    fill: $color-gray-600;
+    fill: ui.$color-gray-600;
   }
 }
 
 .c-garage-filter__garages {
-  @include font-small;
+  @include ui.font-small;
   font-weight: 400;
   margin: 0;
   padding: 1rem;
   display: flex;
   flex-direction: column;
-  color: $color-gray-700;
+  color: ui.$color-gray-700;
 }
 
 .c-garage-filter__garage {

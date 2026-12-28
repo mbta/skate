@@ -1,3 +1,5 @@
+@use "../../../abstracts" as ui;
+
 .c-location-dot-icon {
   svg {
     height: 24px;
@@ -5,13 +7,13 @@
     overflow: visible;
 
     path {
-      fill: $color-strawberry-500;
+      fill: ui.$color-strawberry-500;
     }
   }
 }
 
 .c-location-dot-icon--selected svg path {
-  stroke: $color-eggplant-500;
+  stroke: ui.$color-eggplant-500;
   stroke-width: 24px;
-  filter: drop-shadow(0px 0px 32px $color-eggplant-500);
+  filter: drop-shadow(0px 0px 32px ui.$color-eggplant-500);
 }

@@ -1,11 +1,14 @@
+@use "../../../abstracts" as ui;
+@use "../../../base";
+
 .c-user-location-button {
   @extend .inherit-box, .border-box;
 
-  color: $color-button-secondary;
+  color: ui.$color-button-secondary;
 
   &[disabled] {
-    color: $color-font-grey;
-    background-color: $color-button-disabled;
+    color: ui.$color-font-grey;
+    background-color: ui.$color-button-disabled;
   }
 
   &,

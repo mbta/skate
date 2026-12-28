@@ -20,7 +20,6 @@
 }
 
 @mixin filter-input {
-  @extend .form-control;
   padding-right: 64px;
   text-overflow: ellipsis;
   @include filter-border;
