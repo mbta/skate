@@ -1,8 +1,20 @@
 @use "../../abstracts/variables" as ui;
 @use "../../abstracts/color/tokens_2021" as tokens;
 @use "../../abstracts/color/tokens_2024" as new_tokens;
+@use "../../abstracts/typography/variables" as typography;
 
-@import "../../abstracts/typography/variables";
+$font-family-sans-serif: typography.$font-family-sans-serif;
+$font-family-monospace: typography.$font-family-monospace;
+$body-color: typography.$body-color;
+$headings-font-weight: typography.$headings-font-weight;
+$mark-bg: typography.$mark-bg;
+$mark-padding: typography.$mark-padding;
+$h1-font-size: typography.$h1-font-size;
+$h2-font-size: typography.$h2-font-size;
+$h3-font-size: typography.$h3-font-size;
+$h4-font-size: typography.$h4-font-size;
+$h5-font-size: typography.$h5-font-size;
+$h6-font-size: typography.$h6-font-size;
 
 $component-active-bg: tokens.$eggplant-700;
 
