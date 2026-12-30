@@ -1,6 +1,6 @@
 @use "../../abstracts" as ui;
 @use "../../abstracts/color/definitions" as semantic;
-@use "../../abstracts/color/tokens_2024" as tokens;
+@use "../../abstracts/color/tokens_2024" as palette;
 
 .c-detour_map--map__clickable {
   cursor:
@@ -20,7 +20,7 @@
 
 .c-detour_map--text-only {
   .c-detour_map--original-route-shape-core {
-    stroke: tokens.$gray-900;
+    stroke: palette.$gray-900;
 
     &.zoom-far {
       stroke-dasharray: 5 10;
@@ -71,7 +71,7 @@
 }
 
 .c-detour_map--detour-route-shape {
-  stroke: tokens.$eggplant-400;
+  stroke: palette.$eggplant-400;
   opacity: 50%;
 
   &:hover {
@@ -80,7 +80,7 @@
 }
 
 .c-detour_map--detour-route-shape--click-area {
-  stroke: tokens.$eggplant-400;
+  stroke: palette.$eggplant-400;
   opacity: 0%;
   stroke-linecap: butt;
 
@@ -94,12 +94,12 @@
 }
 
 .c-detour_map-circle-marker--start {
-  stroke: tokens.$detour-start-point;
-  fill: tokens.$detour-start-point;
+  stroke: palette.$detour-start-point;
+  fill: palette.$detour-start-point;
 }
 
 .c-detour_map-circle-marker--start-snap {
-  stroke: tokens.$detour-start-point;
+  stroke: palette.$detour-start-point;
 }
 
 .c-detour_map-circle-marker--end {
@@ -128,12 +128,12 @@
 }
 
 .c-detour_map-circle-marker--detour-point {
-  stroke: tokens.$eggplant-500;
+  stroke: palette.$eggplant-500;
   fill: white;
   display: block;
 
   :first-child {
-    fill: tokens.$eggplant-500;
+    fill: palette.$eggplant-500;
     stroke: none;
     opacity: 0;
   }

@@ -1,4 +1,4 @@
-@use "../abstracts/color/tokens_2024" as tokens;
+@use "../abstracts/color/tokens_2024" as palette;
 
 .c-logged-in-as__container {
   align-items: center;
@@ -11,7 +11,7 @@
 }
 
 .c-logged-in-as__text {
-  color: tokens.$gray-700;
+  color: palette.$gray-700;
   font-size: var(--font-size-s);
   font-weight: var(--font-weight-reg);
   margin-left: 0.5rem;

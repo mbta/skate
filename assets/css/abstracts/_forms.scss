@@ -1,17 +1,17 @@
 @use "sass:color";
 @use "buttons";
-@use "color/tokens_2024" as tokens;
+@use "color/tokens_2024" as palette;
 
 @mixin filter-placeholder {
-  color: tokens.$gray-700;
+  color: palette.$gray-700;
 }
 
 @mixin filter-border {
-  border-color: tokens.$eggplant-500;
+  border-color: palette.$eggplant-500;
 
   &:hover {
-    border-color: tokens.$eggplant-500;
-    box-shadow: 0 0 0 4px color.change(tokens.$eggplant-500, $alpha: 0.25);
+    border-color: palette.$eggplant-500;
+    box-shadow: 0 0 0 4px color.change(palette.$eggplant-500, $alpha: 0.25);
   }
 
   &::placeholder {
@@ -37,7 +37,7 @@
 
   button {
     @include buttons.button-icon(16px);
-    color: tokens.$gray-800;
+    color: palette.$gray-800;
     min-width: 32px;
 
     &:hover,

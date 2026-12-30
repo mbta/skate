@@ -1,7 +1,5 @@
-@use "tokens_2021" as tokens;
-
-$white: tokens.$white;
-$black: tokens.$black;
+@use "tokens_2021" as legacy;
+@forward "tokens_2021";
 
 $color-bg-light: #f7f8f9;
 $color-bg-base: #f2f3f5;
@@ -10,8 +8,8 @@ $color-bg-medium: #d5d8e0;
 $color-component-light: $color-bg-medium;
 $color-component-medium: #8b8d91;
 $color-component-dark: #1c1e23;
-$color-component-red: tokens.$persimmon;
-$color-component-highlight: tokens.$highlighter;
+$color-component-red: legacy.$persimmon;
+$color-component-highlight: legacy.$highlighter;
 
 $color-primary-legacy: #586f7c;
 $color-primary-dark-legacy: #465863;
@@ -27,19 +25,19 @@ $color-button-disabled: #e6e8ec;
 
 $color-font-dark: $color-component-dark;
 $color-font-grey: $color-component-medium;
-$color-font-light: $white;
+$color-font-light: legacy.$white;
 $color-font-warning: $color-component-red;
 $color-rule: $color-component-light;
 
 $color-vehicle-normal: $color-component-medium;
 $color-vehicle-normal-line: $color-component-light;
-$color-vehicle-ontime: tokens.$lime;
+$color-vehicle-ontime: legacy.$lime;
 $color-vehicle-ontime-light: #e8f6cd;
-$color-vehicle-blue: tokens.$sky;
+$color-vehicle-blue: legacy.$sky;
 $color-vehicle-blue-light: #b5dbf6;
 $color-vehicle-red: $color-component-red;
 $color-vehicle-red-light: #f5bfad;
-$color-vehicle-ghost: $white;
+$color-vehicle-ghost: legacy.$white;
 $color-vehicle-ghost-border: $color-component-medium;
 $color-vehicle-off-course: $color-component-dark;
 

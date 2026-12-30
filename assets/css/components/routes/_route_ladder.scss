@@ -1,5 +1,5 @@
 @use "../../abstracts" as ui;
-@use "../../abstracts/color/tokens_2024" as new_tokens;
+@use "../../abstracts/color/tokens_2024" as palette;
 
 .c-route-ladder__header,
 .c-route-ladder__controls {
@@ -56,7 +56,7 @@
   .c-route-ladder__dropdown-header-text {
     font-size: 0.875rem;
     font-weight: 600;
-    color: new_tokens.$gray-800;
+    color: palette.$gray-800;
   }
 
   .c-route-ladder__alert-icon {

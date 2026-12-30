@@ -1,7 +1,7 @@
-@use "../abstracts/color/tokens_2021" as tokens;
+@use "../abstracts/color/tokens_2021" as legacy;
 
 :root {
-  --demo-redact-color: #{tokens.$strawberry-900};
+  --demo-redact-color: #{legacy.$strawberry-900};
 }
 
 [data-demo-mode="true"] {

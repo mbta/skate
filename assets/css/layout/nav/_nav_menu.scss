@@ -1,5 +1,5 @@
 @use "../../abstracts" as ui;
-@use "../../abstracts/color/tokens_2024" as tokens;
+@use "../../abstracts/color/tokens_2024" as palette;
 
 .c-nav-menu--open {
   width: 18.125rem;
@@ -10,8 +10,8 @@
   left: 0;
   z-index: 110;
   padding: 0px;
-  background-color: tokens.$gray-50;
-  border-right: 1px solid tokens.$gray-300;
+  background-color: palette.$gray-50;
+  border-right: 1px solid palette.$gray-300;
   overflow-y: scroll;
 }
 
@@ -20,13 +20,13 @@
 }
 
 .c-nav-menu hr {
-  border-top: 1px solid tokens.$gray-300;
+  border-top: 1px solid palette.$gray-300;
 }
 
 .c-nav-menu__header {
   padding: 8px 24px 8px 24px;
   background-color: ui.$white;
-  border-bottom: 1px solid tokens.$gray-500;
+  border-bottom: 1px solid palette.$gray-500;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -51,7 +51,7 @@
 
 .c-nav-menu__logo-icon {
   svg {
-    fill: tokens.$gray-900;
+    fill: palette.$gray-900;
     width: 32px;
     height: 17px;
   }

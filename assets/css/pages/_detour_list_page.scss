@@ -1,4 +1,4 @@
-@use "../abstracts/color/tokens_2021" as old_tokens;
+@use "../abstracts/color/tokens_2021" as legacy;
 
 .c-detour-list-page {
   box-sizing: border-box;
@@ -14,5 +14,5 @@
 
 .c-detour-list-page__header-visibility,
 .c-detour-list-page__header-icon {
-  color: old_tokens.$gray-500;
+  color: legacy.$gray-500;
 }

@@ -1,4 +1,4 @@
-@use "../color/tokens_2021" as tokens;
+@use "../color/tokens_2021" as legacy;
 @use "../color/definitions" as semantic;
 
 $font-family-sans-serif:
@@ -9,7 +9,7 @@ $body-color: semantic.$dark;
 
 $headings-font-weight: 600;
 
-$mark-bg: tokens.$kiwi-200;
+$mark-bg: legacy.$kiwi-200;
 $mark-padding: 0.2rem;
 
 // Design specifies these in terms of rem, and with the way our SCSS

@@ -1,5 +1,6 @@
-@use "./tokens_2021" as tokens;
-@use "./tokens_2024" as new_tokens;
+@use "./tokens_2021" as legacy;
+@use "./tokens_2024" as palette;
+
 // #region Semantic Colors
 /*
  * A patch-panel which maps semantic colors to actual colors.
@@ -15,15 +16,15 @@
  * Bootstrap’s `scss/_variables.scss` file.
  */
 
-$primary: new_tokens.$eggplant-500;
-$secondary: new_tokens.$gray-500;
-$success: new_tokens.$kiwi-500;
-$danger: new_tokens.$strawberry-500;
-$warning: new_tokens.$lemon-500;
-$light: tokens.$gray-100;
-$dark: tokens.$gray-900;
-$missed-stop: new_tokens.$missed-stop;
-$active-detour: new_tokens.$lemon-100;
+$primary: palette.$eggplant-500;
+$secondary: palette.$gray-500;
+$success: palette.$kiwi-500;
+$danger: palette.$strawberry-500;
+$warning: palette.$lemon-500;
+$light: legacy.$gray-100;
+$dark: legacy.$gray-900;
+$missed-stop: palette.$missed-stop;
+$active-detour: palette.$lemon-100;
 
 @mixin theme-colors {
   --color-primary: #{$primary};
@@ -36,24 +37,24 @@ $active-detour: new_tokens.$lemon-100;
   --color-active-detour: #{$active-detour};
 }
 
-$primary-text: new_tokens.$eggplant-800;
-$primary-bg-subtle: new_tokens.$eggplant-50;
+$primary-text: palette.$eggplant-800;
+$primary-bg-subtle: palette.$eggplant-50;
 $primary-border-subtle: $primary;
 
-$secondary-text: new_tokens.$gray-800;
-$secondary-bg-subtle: new_tokens.$gray-50;
+$secondary-text: palette.$gray-800;
+$secondary-bg-subtle: palette.$gray-50;
 $secondary-border-subtle: $secondary;
 
-$success-text: new_tokens.$kiwi-800;
-$success-bg-subtle: new_tokens.$kiwi-100;
+$success-text: palette.$kiwi-800;
+$success-bg-subtle: palette.$kiwi-100;
 $success-border-subtle: $success;
 
-$danger-text: new_tokens.$strawberry-800;
-$danger-bg-subtle: new_tokens.$strawberry-100;
+$danger-text: palette.$strawberry-800;
+$danger-bg-subtle: palette.$strawberry-100;
 $danger-border-subtle: $danger;
 
-$warning-text: new_tokens.$lemon-800;
-$warning-bg-subtle: new_tokens.$lemon-100;
+$warning-text: palette.$lemon-800;
+$warning-bg-subtle: palette.$lemon-100;
 $warning-border-subtle: $warning;
 
 // #endregion Theme Colors
@@ -65,14 +66,14 @@ $warning-border-subtle: $warning;
   * these colors should not be used anywhere else in the UI.
  */
 
-$early: tokens.$persimmon;
-$late: tokens.$sky;
-$on-time: tokens.$lime;
+$early: legacy.$persimmon;
+$late: legacy.$sky;
+$on-time: legacy.$lime;
 
-$ghost: tokens.$white;
-$unknown-ghost: tokens.$highlighter;
-$invalid: tokens.$black;
-$logged-off: tokens.$gray-300;
+$ghost: legacy.$white;
+$unknown-ghost: legacy.$highlighter;
+$invalid: legacy.$black;
+$logged-off: legacy.$gray-300;
 
 @mixin service-colors {
   // Default color definitions for early and late
@@ -86,14 +87,14 @@ $logged-off: tokens.$gray-300;
   --color-logged-off: #{$logged-off};
 }
 
-$bus: tokens.$mbta-bus;
-$red-line: tokens.$mbta-red;
-$blue-line: tokens.$mbta-blue;
-$green-line: tokens.$mbta-green;
-$orange-line: tokens.$mbta-orange;
-$silver-line: tokens.$mbta-silver;
-$commuter-rail: tokens.$mbta-cr;
-$ferry: tokens.$mbta-ferry;
+$bus: legacy.$mbta-bus;
+$red-line: legacy.$mbta-red;
+$blue-line: legacy.$mbta-blue;
+$green-line: legacy.$mbta-green;
+$orange-line: legacy.$mbta-orange;
+$silver-line: legacy.$mbta-silver;
+$commuter-rail: legacy.$mbta-cr;
+$ferry: legacy.$mbta-ferry;
 
 @mixin mbta-colors {
   --color-bus: #{$bus};

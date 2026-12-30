@@ -1,6 +1,6 @@
 @use "sass:map";
 @use "../../abstracts" as ui;
-@use "../../abstracts/color/tokens_2024" as tokens;
+@use "../../abstracts/color/tokens_2024" as palette;
 
 .c-left-nav {
   width: calc(12rem + 1px);
@@ -36,7 +36,7 @@
   box-sizing: border-box;
   width: 100%;
   gap: 16px;
-  background-color: tokens.$gray-50;
+  background-color: palette.$gray-50;
   padding: 1rem 0.875rem;
 }
 
@@ -60,7 +60,7 @@
   margin: 0;
 
   .c-left-nav__submenu {
-    border-left: 1px solid tokens.$gray-300;
+    border-left: 1px solid palette.$gray-300;
     padding-left: 1rem;
   }
 
@@ -85,26 +85,26 @@
   font-size: var(--font-size-m);
   line-height: 150%;
   gap: 8px;
-  background-color: tokens.$eggplant-50;
-  color: tokens.$eggplant-500;
+  background-color: palette.$eggplant-50;
+  color: palette.$eggplant-500;
   text-decoration: none;
   border: 1px solid transparent;
   white-space: nowrap;
   overflow: hidden;
 
   &:hover {
-    background-color: tokens.$eggplant-100;
-    color: tokens.$eggplant-600;
+    background-color: palette.$eggplant-100;
+    color: palette.$eggplant-600;
   }
 
   &.c-left-nav__link--active {
-    background-color: tokens.$eggplant-500;
+    background-color: palette.$eggplant-500;
     font-weight: 500;
     color: ui.$white;
   }
 
   &:focus-visible {
-    outline: 2px solid tokens.$eggplant-400;
+    outline: 2px solid palette.$eggplant-400;
     border: 1px solid ui.$white;
   }
 
@@ -118,13 +118,13 @@
   font-weight: var(--font-weight-reg);
 
   &.c-left-nav__view--active {
-    background-color: tokens.$eggplant-400;
+    background-color: palette.$eggplant-400;
     color: ui.$white;
 
     .c-left-nav__icon {
       svg {
         .bang {
-          fill: tokens.$eggplant-400;
+          fill: palette.$eggplant-400;
         }
       }
     }
@@ -132,8 +132,8 @@
 
   &.c-left-nav__view--disabled {
     cursor: not-allowed;
-    background-color: tokens.$gray-100;
-    color: tokens.$gray-700;
+    background-color: palette.$gray-100;
+    color: palette.$gray-700;
   }
 
   .c-left-nav__icon {
@@ -144,7 +144,7 @@
       }
 
       .bang {
-        fill: tokens.$gray-50;
+        fill: palette.$gray-50;
         stroke: none;
       }
 

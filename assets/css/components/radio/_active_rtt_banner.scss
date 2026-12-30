@@ -1,4 +1,4 @@
-@use "../../abstracts/color/tokens_2024" as tokens;
+@use "../../abstracts/color/tokens_2024" as palette;
 
 /* ==========================================================================
    Active RTT Top Banner
@@ -9,9 +9,9 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.5rem 1.25rem;
-  background-color: tokens.$lemon-200;
-  color: tokens.$lemon-900;
-  border-bottom: 1px solid tokens.$lemon-300;
+  background-color: palette.$lemon-200;
+  color: palette.$lemon-900;
+  border-bottom: 1px solid palette.$lemon-300;
   flex-shrink: 0;
   z-index: 10;
 }
@@ -26,7 +26,7 @@
   width: 0.625rem;
   height: 0.625rem;
   border-radius: 50%;
-  background-color: tokens.$lemon-600;
+  background-color: palette.$lemon-600;
   flex-shrink: 0;
 }
 
@@ -35,7 +35,7 @@
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: tokens.$lemon-900;
+  color: palette.$lemon-900;
   background: none;
   border: none;
   padding: 0;
@@ -52,9 +52,9 @@
 }
 
 .c-active-rtt-banner__mark-done-btn {
-  background-color: tokens.$gray-800;
-  color: tokens.$white;
-  border: 1px solid tokens.$gray-800;
+  background-color: palette.$gray-800;
+  color: palette.$white;
+  border: 1px solid palette.$gray-800;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -65,12 +65,12 @@
   white-space: nowrap;
 
   &:hover {
-    background-color: tokens.$gray-900;
-    border-color: tokens.$gray-900;
+    background-color: palette.$gray-900;
+    border-color: palette.$gray-900;
   }
 
   &:focus-visible {
-    outline: 2px solid tokens.$gray-600;
+    outline: 2px solid palette.$gray-600;
     outline-offset: 1px;
   }
 }

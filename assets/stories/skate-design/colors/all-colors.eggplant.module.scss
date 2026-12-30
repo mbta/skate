@@ -1,5 +1,5 @@
-@use "../../../css/abstracts/color/tokens_2021" as colors;
+@use "../../../css/abstracts/color/tokens_2021" as legacy;
 
 :export {
-  @include colors.eggplant-colors;
+  @include legacy.eggplant-colors;
 }

@@ -1,5 +1,5 @@
 @use "../../abstracts" as ui;
-@use "../../abstracts/color/tokens_2024" as new_tokens;
+@use "../../abstracts/color/tokens_2024" as palette;
 
 .c-alert {
   @media (min-width: ui.$tablet-min-width) {
@@ -38,8 +38,8 @@
 }
 
 .c-alert.alert-warning-dark {
-  --bs-alert-color: #{new_tokens.$lemon-800};
-  --bs-alert-link-color: #{new_tokens.$lemon-800};
+  --bs-alert-color: #{palette.$lemon-800};
+  --bs-alert-link-color: #{palette.$lemon-800};
   --bs-alert-bg: #fef1e8;
   --bs-alert-border-color: #c98520;
 }

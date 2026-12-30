@@ -1,7 +1,7 @@
 @use "../../abstracts" as ui;
-@use "../../abstracts/color/tokens_2024" as tokens;
+@use "../../abstracts/color/tokens_2024" as palette;
 
-$table-border: 1px solid tokens.$gray-400;
+$table-border: 1px solid palette.$gray-400;
 $table-border-radius: 0.5rem;
 
 .c-detours-table {
@@ -13,15 +13,15 @@ $table-border-radius: 0.5rem;
   }
 
   th {
-    background-color: tokens.$gray-50;
-    color: tokens.$gray-700;
+    background-color: palette.$gray-50;
+    color: palette.$gray-700;
 
     white-space: nowrap;
   }
 
   .search-header {
     th {
-      background: tokens.$eggplant-50;
+      background: palette.$eggplant-50;
 
       label {
         font-size: inherit;
@@ -37,7 +37,7 @@ $table-border-radius: 0.5rem;
   }
 
   td {
-    color: tokens.$gray-900;
+    color: palette.$gray-900;
   }
 
   th,
@@ -95,5 +95,5 @@ $table-border-radius: 0.5rem;
 }
 
 .c-detours-table__route-info-direction {
-  color: tokens.$gray-600;
+  color: palette.$gray-600;
 }

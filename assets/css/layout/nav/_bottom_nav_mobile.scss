@@ -1,5 +1,5 @@
 @use "../../abstracts" as ui;
-@use "../../abstracts/color/tokens_2024" as tokens;
+@use "../../abstracts/color/tokens_2024" as palette;
 
 .c-bottom-nav-mobile {
   background-color: ui.$color-gray-50;
@@ -21,7 +21,7 @@
   align-items: center;
   gap: 4px;
 
-  color: tokens.$eggplant-500;
+  color: palette.$eggplant-500;
   text-decoration: none;
 
   svg {
@@ -33,12 +33,12 @@
 
   &.c-bottom-nav-mobile__link--active {
     .c-bottom-nav-mobile__icon {
-      background-color: tokens.$eggplant-500;
+      background-color: palette.$eggplant-500;
       color: ui.$white;
     }
 
     .c-bottom-nav-mobile__text {
-      color: tokens.$eggplant-500;
+      color: palette.$eggplant-500;
       font-weight: var(--font-weight-bold);
     }
   }
@@ -57,7 +57,7 @@
   }
 
   &:hover {
-    background-color: tokens.$eggplant-100;
+    background-color: palette.$eggplant-100;
   }
 }
 

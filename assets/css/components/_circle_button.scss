@@ -1,14 +1,14 @@
-@use "../abstracts/color/tokens_2024" as tokens;
+@use "../abstracts/color/tokens_2024" as palette;
 
 .c-circle-button {
   width: 2rem;
   height: 2rem;
 
-  background-color: tokens.$gray-50;
+  background-color: palette.$gray-50;
   border-radius: 50%;
 
   &:hover {
-    background-color: tokens.$gray-100;
+    background-color: palette.$gray-100;
   }
 
   &:focus-visible {
@@ -20,7 +20,7 @@
   }
 
   &.c-circle-button--active {
-    background-color: tokens.$gray-200;
+    background-color: palette.$gray-200;
   }
 }
 
