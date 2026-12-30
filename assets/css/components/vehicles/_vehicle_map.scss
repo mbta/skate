@@ -1,5 +1,5 @@
 @use "sass:map";
-@use "../abstracts" as ui;
+@use "../../abstracts" as ui;
 
 $map-component-z-index: (
   "overlay-cutout": 800,

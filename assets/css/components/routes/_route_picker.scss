@@ -1,5 +1,5 @@
-@use "../abstracts" as ui;
-@use "../abstracts/color/definitions" as semantic;
+@use "../../abstracts" as ui;
+@use "../../abstracts/color/definitions" as semantic;
 
 .c-route-picker {
   flex-grow: 1;

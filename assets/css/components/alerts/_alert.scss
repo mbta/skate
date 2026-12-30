@@ -1,5 +1,5 @@
-@use "../abstracts" as ui;
-@use "../abstracts/color/tokens_2024" as new_tokens;
+@use "../../abstracts" as ui;
+@use "../../abstracts/color/tokens_2024" as new_tokens;
 
 .c-alert {
   @media (min-width: ui.$tablet-min-width) {

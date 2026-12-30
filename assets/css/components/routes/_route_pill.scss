@@ -1,5 +1,5 @@
-@use "../abstracts" as ui;
-@use "../abstracts/typography/variables" as typography;
+@use "../../abstracts" as ui;
+@use "../../abstracts/typography/variables" as typography;
 
 .c-route-pill {
   min-width: 2.875rem;
