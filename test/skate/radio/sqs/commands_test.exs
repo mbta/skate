@@ -7,7 +7,7 @@ defmodule Skate.Radio.SQS.CommandsTest do
   alias Skate.Radio.SQS.Commands
   alias Skate.Radio.SQS.Constants
 
-  @fake_valid_command %{name: :noop, data: nil}
+  @fake_valid_command %{name: :claim_rtt, data: %{"id" => "123"}}
 
   @fake_queue_url "https://sqs.us-east-2.amazonaws.com/123456789012/FakeCommandsQueue"
 
@@ -72,7 +72,7 @@ defmodule Skate.Radio.SQS.CommandsTest do
   describe "handle_call/3" do
     for {scenario, input, stub, expected} <- [
           {
-            "sending a noop command",
+            "sending a claim_rtt command",
             @fake_valid_command,
             @fake_send_message_response,
             :ok

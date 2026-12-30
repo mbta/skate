@@ -11,8 +11,8 @@ defmodule Skate.Radio.SQS.Commands do
   @type command :: %{name: Constants.command_name(), data: any()}
 
   @spec start_link(GenServer.options()) :: GenServer.on_start()
-  def start_link(options \\ [name: __MODULE__]) do
-    GenServer.start_link(__MODULE__, nil, options)
+  def start_link(options \\ []) do
+    GenServer.start_link(__MODULE__, nil, Keyword.put_new(options, :name, __MODULE__))
   end
 
   @impl GenServer
