@@ -1,0 +1,43 @@
+@use "sass:map";
+@use "../abstracts" as ui;
+
+.c-drawer {
+  width: ui.$drawer-panel-width;
+  height: 100%;
+  background-color: ui.$color-gray-50;
+  position: relative;
+  z-index: map.get(ui.$z-map-page-context, "drawer");
+  transition: ui.$transition-slide;
+
+  &--visible {
+    left: 0;
+  }
+
+  &--hidden {
+    width: ui.$drawer-panel-width;
+    left: calc(-1 * #{ui.$drawer-panel-width});
+  }
+}
+
+.c-drawer .c-drawer-tab {
+  @include ui.button-primary-new;
+  left: 100%;
+}
+
+.c-drawer__backdrop-button {
+  display: none;
+
+  .c-drawer--visible ~ & {
+    display: block;
+    width: 100%;
+
+    // Ignore flex layout and fill screen
+    position: absolute;
+    inset: 48.8px 0 0 0;
+
+    // Inbetween panel and map
+    z-index: map.get(ui.$z-map-page-context, "drawer-backdrop");
+
+    backdrop-filter: blur(3.25px);
+  }
+}

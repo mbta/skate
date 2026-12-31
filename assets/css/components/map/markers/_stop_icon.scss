@@ -1,0 +1,77 @@
+@use "../../../abstracts" as ui;
+
+.c-stop-icon {
+  transition: 50ms 50ms;
+
+  &,
+  svg {
+    display: block;
+    overflow: visible;
+  }
+
+  &,
+  svg,
+  .c-stop-icon__circle,
+  .c-stop-icon__bus,
+  .c-stop-icon__focus-circle {
+    transform-origin: center;
+  }
+
+  .c-stop-icon__circle {
+    fill: ui.$white;
+    stroke: ui.$color-gray-700;
+    stroke-width: 1px;
+  }
+
+  .c-stop-icon__focus-circle {
+    stroke: transparent;
+  }
+
+  .c-stop-icon__bus {
+    scale: 1 - 0.2;
+    fill: ui.$color-gray-700;
+    stroke-width: 0;
+
+    fill-rule: evenodd;
+    clip-rule: evenodd;
+  }
+}
+
+.c-stop-icon-container:not(.c-stop-icon-container--interactions-disabled) {
+  &:focus-visible {
+    outline-offset: 2px;
+  }
+
+  &:hover .c-stop-icon,
+  &:focus .c-stop-icon,
+  .c-stop-icon[data-selected] {
+    scale: 1.2;
+
+    .c-stop-icon__circle {
+      stroke-width: 2px;
+    }
+
+    .c-stop-icon__bus {
+      fill: ui.$color-eggplant-700;
+    }
+  }
+
+  &:focus .c-stop-icon {
+    .c-stop-icon__focus-circle {
+      stroke: ui.$color-eggplant-500;
+    }
+  }
+
+  &:hover .c-stop-icon {
+    .c-stop-icon__circle--small {
+      stroke: ui.$color-eggplant-700;
+    }
+  }
+
+  .c-stop-icon[data-selected] {
+    .c-stop-icon__circle {
+      fill: ui.$color-eggplant-200;
+      stroke: ui.$color-eggplant-700;
+    }
+  }
+}

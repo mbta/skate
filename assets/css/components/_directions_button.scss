@@ -1,0 +1,10 @@
+@use "../abstracts" as ui;
+
+.c-directions-button {
+  @include ui.button-primary;
+  @include ui.button-icon(1rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}

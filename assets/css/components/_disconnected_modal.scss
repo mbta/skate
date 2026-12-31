@@ -1,0 +1,7 @@
+@use "../abstracts" as ui;
+
+.c-disconnected-modal__refresh-button {
+  @include ui.button-primary;
+  margin-top: 1.5rem;
+  width: 100%;
+}

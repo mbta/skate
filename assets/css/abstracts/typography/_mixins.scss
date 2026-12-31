@@ -1,0 +1,52 @@
+@use "../color/legacy";
+
+@mixin font-header-big {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+@mixin font-header {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+@mixin font-header-small {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+@mixin font-big {
+  font-size: 1.25rem;
+}
+
+@mixin font-body {
+  font-size: 0.875rem;
+}
+
+@mixin font-emph {
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@mixin font-small {
+  font-size: 0.75rem;
+}
+
+@mixin font-tiny {
+  font-size: 0.5625rem;
+}
+
+@mixin font-label {
+  color: legacy.$color-font-grey;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+@mixin font-timepoint {
+  // Timepoint labels are SVG text.
+  fill: legacy.$color-font-grey;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 700;
+}

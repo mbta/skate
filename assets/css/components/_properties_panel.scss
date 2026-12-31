@@ -1,0 +1,41 @@
+@use "sass:map";
+@use "../abstracts" as ui;
+
+.c-properties-panel {
+  @include ui.modal-content;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 23.5rem;
+  z-index: map.get(ui.$z-page-layout-context, "properties-panel");
+
+  @media screen and (max-width: map.get(ui.$breakpoints, "max-mobile-landscape-tablet-portrait-width")) {
+    width: 100vw;
+  }
+  @media screen and (max-width: map.get(ui.$breakpoints, "max-mobile-width")) {
+    position: fixed;
+    bottom: 0;
+  }
+}
+
+.c-properties-panel .c-properties-panel__header-wrapper {
+  position: sticky;
+  position: -webkit-sticky;
+  top: 0;
+  z-index: map.get(ui.$z-properties-panel-context, "header");
+}
+
+.c-properties-panel .c-properties-panel__header {
+  background-color: ui.$color-bg-base;
+  border-bottom: 1px solid ui.$color-rule;
+}
+
+.c-properties-panel-backdrop {
+  @include ui.modal-backdrop;
+  z-index: map.get(ui.$z-page-layout-context, "properties-panel-backdrop");
+}

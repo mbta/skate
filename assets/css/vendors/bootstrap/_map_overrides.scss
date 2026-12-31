@@ -1,0 +1,27 @@
+@use "../../abstracts/color/definitions" as semantic;
+@use "../../abstracts/color/tokens_2024" as palette;
+
+$theme-colors: (
+  "primary": semantic.$primary,
+  "secondary": palette.$gray-500,
+  "success": semantic.$success,
+  "danger": semantic.$danger,
+  "warning": semantic.$warning,
+  "service-alert": semantic.$warning,
+  "light": palette.$gray-50,
+  "dark": palette.$gray-900,
+  "missed-stop": semantic.$missed-stop,
+  "active-detour": semantic.$active-detour,
+);
+
+$table-variants: $theme-colors;
+
+$utilities: (
+  // Shorthand for specifying utility classes `top-0 start-0 bottom-0 end-0`
+  "inset": (
+      property: inset,
+      values: (
+        0: 0,
+      ),
+    )
+);

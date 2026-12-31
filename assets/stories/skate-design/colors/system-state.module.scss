@@ -1,0 +1,5 @@
+@use "../../../css/abstracts/color/tokens_2024" as palette;
+
+:export {
+  @include palette.system-state-colors;
+}

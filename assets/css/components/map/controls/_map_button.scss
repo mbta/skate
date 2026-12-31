@@ -1,0 +1,31 @@
+@use "../../../abstracts" as ui;
+@use "../../../abstracts/color/tokens_2024" as palette;
+
+.c-map-button {
+  box-shadow: 0 0 0 2px rgb(ui.$black, 0.15);
+  --bs-btn-font-size: 0.625rem;
+  --bs-btn-border-radius: 0.2rem;
+  --bs-btn-color: #{ui.$black};
+  --bs-btn-bg: #{ui.$white};
+  --bs-btn-hover-color: #{ui.$black};
+  --bs-btn-hover-bg: #{palette.$eggplant-50};
+  --bs-btn-active-color: #{palette.$eggplant-500};
+  --bs-btn-active-bg: #{ui.$white};
+  --bs-btn-focus-box-shadow: 0 0 0 2px #{rgb(palette.$eggplant-500, 0.5)};
+  --bs-btn-disabled-color: #{palette.$gray-700};
+  --bs-btn-disabled-bg: #{palette.$gray-100};
+  --bs-btn-disabled-opacity: 1;
+
+  width: 2.375rem;
+  height: 2.375rem;
+}
+
+.c-map-button--sm {
+  width: 2rem;
+  height: 2rem;
+}
+
+.c-map-button--lg {
+  width: 3rem;
+  height: 3rem;
+}

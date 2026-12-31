@@ -1,0 +1,72 @@
+@use "../../abstracts" as ui;
+
+.c-search-results {
+  @include ui.font-body;
+}
+
+.c-search-results__heading {
+  @include ui.font-label;
+}
+
+.c-search-results__clear-search-button {
+  @include ui.button-text;
+}
+
+.c-search-results__none {
+  *:not(:last-child) {
+    margin-bottom: 1rem;
+  }
+
+  .c-search-results__heading {
+    font-size: var(--font-size-s);
+    font-weight: var(--font-weight-bold);
+    color: ui.$black;
+  }
+
+  p {
+    font-size: var(--font-size-s);
+    font-weight: var(--font-weight-reg);
+    color: ui.$color-gray-700;
+  }
+
+  button {
+    color: ui.$color-eggplant-700;
+    font-size: var(--font-size-s);
+    font-weight: var(--font-weight-semi);
+    padding: 0;
+    text-decoration: none;
+
+    &:hover {
+      color: ui.$color-eggplant-500;
+    }
+
+    &:focus {
+      color: ui.$color-eggplant-500;
+      border: 1px solid ui.$color-eggplant-700;
+      border-radius: 3px;
+    }
+  }
+}
+
+.c-search-results__list {
+  margin: 0;
+  position: relative;
+
+  & > *:not(:last-child) {
+    margin-bottom: 1rem;
+  }
+}
+
+.c-search-results__vehicle_result {
+  .c-card__icon {
+    padding-right: 1rem;
+
+    svg {
+      width: 2.5rem !important;
+
+      .c-vehicle-icon__label-background {
+        fill: none;
+      }
+    }
+  }
+}

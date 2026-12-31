@@ -1,0 +1,88 @@
+@use "../abstracts" as ui;
+@use "crowding";
+
+.c-ladder {
+  grid-row-start: c-ladder;
+  margin: 0 auto;
+  position: relative;
+}
+
+.c-ladder__svg {
+  display: block;
+  position: absolute;
+}
+
+.c-ladder__line {
+  fill: none;
+  stroke: ui.$color-line-normal;
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+
+.c-ladder__stop-circle {
+  fill: ui.$white;
+}
+
+.c-ladder__timepoint-name {
+  @include ui.font-timepoint;
+  cursor: pointer;
+}
+
+.c-ladder__vehicle {
+  cursor: pointer;
+
+  &:hover {
+    .c-vehicle-icon__triangle {
+      stroke: ui.$color-secondary-light;
+    }
+
+    .c-vehicle-icon__ghost-highlight {
+      stroke: ui.$color-secondary-light;
+    }
+
+    .c-vehicle-icon__label-background {
+      fill: ui.$color-secondary-light;
+    }
+  }
+
+  &--selected {
+    .c-vehicle-icon__triangle {
+      stroke: ui.$color-secondary-medium;
+    }
+
+    .c-vehicle-icon__ghost-highlight {
+      stroke: ui.$color-secondary-medium;
+    }
+
+    .c-vehicle-icon__label-background {
+      fill: ui.$color-secondary-medium;
+    }
+  }
+}
+
+.c-ladder__vehicle-label-text {
+  @include ui.font-tiny;
+}
+
+.c-ladder__scheduled-line {
+  stroke: ui.$color-vehicle-normal-line;
+  stroke-width: 2;
+
+  &.early.early-red {
+    stroke: ui.$color-vehicle-red;
+  }
+  &.early.early-blue {
+    stroke: ui.$color-vehicle-blue;
+  }
+
+  &.late.early-red {
+    stroke: ui.$color-vehicle-blue;
+  }
+  &.late.early-blue {
+    stroke: ui.$color-vehicle-red;
+  }
+}
+
+.c-ladder__crowding {
+  @include crowding.crowding-icon-colors;
+}

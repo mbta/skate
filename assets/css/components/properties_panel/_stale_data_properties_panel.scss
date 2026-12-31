@@ -1,0 +1,12 @@
+@use "../../abstracts" as ui;
+
+.c-stale-data-properties-panel {
+  .c-card {
+    width: calc(100% - 2rem);
+    margin: 1.25rem 1rem 0 1rem;
+  }
+
+  .c-vehicle-icon__triangle {
+    fill: ui.$color-gray-400;
+  }
+}

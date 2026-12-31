@@ -1,0 +1,5 @@
+@use "../../../css/abstracts/color/tokens_2021" as legacy;
+
+:export {
+  @include legacy.gray-colors;
+}

@@ -1,0 +1,14 @@
+@use "../abstracts" as ui;
+
+.c-loading-spinner {
+  svg {
+    animation: rotate 2s linear infinite;
+    fill: ui.$color-secondary-dark;
+  }
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}

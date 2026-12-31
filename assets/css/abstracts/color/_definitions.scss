@@ -1,0 +1,110 @@
+@use "./tokens_2021" as legacy;
+@use "./tokens_2024" as palette;
+
+// #region Semantic Colors
+/*
+ * A patch-panel which maps semantic colors to actual colors.
+ *
+ * Use this when interacting with systems that need
+ * raw color values (i.e., bootstrap)
+ */
+
+// #region Theme Colors
+/*
+ * We use a subset of all colors to create a smaller color palette for
+ * generating color schemes, also available as Sass variables and a Sass map in
+ * Bootstrap’s `scss/_variables.scss` file.
+ */
+
+$primary: palette.$eggplant-500;
+$secondary: palette.$gray-500;
+$success: palette.$kiwi-500;
+$danger: palette.$strawberry-500;
+$warning: palette.$lemon-500;
+$light: legacy.$gray-100;
+$dark: legacy.$gray-900;
+$missed-stop: palette.$missed-stop;
+$active-detour: palette.$lemon-100;
+
+@mixin theme-colors {
+  --color-primary: #{$primary};
+  --color-secondary: #{$secondary};
+  --color-danger: #{$danger};
+  --color-success: #{$success};
+  --color-warning: #{$warning};
+  --color-light: #{$light};
+  --color-dark: #{$dark};
+  --color-active-detour: #{$active-detour};
+}
+
+$primary-text: palette.$eggplant-800;
+$primary-bg-subtle: palette.$eggplant-50;
+$primary-border-subtle: $primary;
+
+$secondary-text: palette.$gray-800;
+$secondary-bg-subtle: palette.$gray-50;
+$secondary-border-subtle: $secondary;
+
+$success-text: palette.$kiwi-800;
+$success-bg-subtle: palette.$kiwi-100;
+$success-border-subtle: $success;
+
+$danger-text: palette.$strawberry-800;
+$danger-bg-subtle: palette.$strawberry-100;
+$danger-border-subtle: $danger;
+
+$warning-text: palette.$lemon-800;
+$warning-bg-subtle: palette.$lemon-100;
+$warning-border-subtle: $warning;
+
+// #endregion Theme Colors
+
+// #region Service Colors
+/*
+  * Skate uses service colors to show users information about service, including
+  * adherence and transit type. With exceptions for black, white, and grays,
+  * these colors should not be used anywhere else in the UI.
+ */
+
+$early: legacy.$persimmon;
+$late: legacy.$sky;
+$on-time: legacy.$lime;
+
+$ghost: legacy.$white;
+$unknown-ghost: legacy.$highlighter;
+$invalid: legacy.$black;
+$logged-off: legacy.$gray-300;
+
+@mixin service-colors {
+  // Default color definitions for early and late
+  --color-early: #{$early};
+  --color-late: #{$late};
+  --color-on-time: #{$on-time};
+
+  --color-ghost: #{$ghost};
+  --color-unknown-ghost: #{$unknown-ghost};
+  --color-invalid: #{$invalid};
+  --color-logged-off: #{$logged-off};
+}
+
+$bus: legacy.$mbta-bus;
+$red-line: legacy.$mbta-red;
+$blue-line: legacy.$mbta-blue;
+$green-line: legacy.$mbta-green;
+$orange-line: legacy.$mbta-orange;
+$silver-line: legacy.$mbta-silver;
+$commuter-rail: legacy.$mbta-cr;
+$ferry: legacy.$mbta-ferry;
+
+@mixin mbta-colors {
+  --color-bus: #{$bus};
+  --color-red-line: #{$red-line};
+  --color-blue-line: #{$blue-line};
+  --color-green-line: #{$green-line};
+  --color-orange-line: #{$orange-line};
+  --color-silver-line: #{$silver-line};
+  --color-commuter-rail: #{$commuter-rail};
+  --color-ferry: #{$ferry};
+}
+// #endregion Service Colors
+// #endregion Semantic Colors

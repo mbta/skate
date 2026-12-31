@@ -1,12 +1,12 @@
-import themeCss from "../../css/exports/colors/theme.module.scss"
-import serviceCss from "../../css/exports/colors/service.module.scss"
-import mbtaCss from "../../css/exports/colors/mbta.module.scss"
-import eggplantCss from "../../css/exports/colors/all-colors.eggplant.module.scss"
-import kiwiCss from "../../css/exports/colors/all-colors.kiwi.module.scss"
-import strawberryCss from "../../css/exports/colors/all-colors.strawberry.module.scss"
-import lemonCss from "../../css/exports/colors/all-colors.lemon.module.scss"
-import grayCss from "../../css/exports/colors/all-colors.gray.module.scss"
-import systemStateCss from "../../css/exports/colors/system-state.module.scss"
+import themeCss from "./colors/theme.module.scss"
+import serviceCss from "./colors/service.module.scss"
+import mbtaCss from "./colors/mbta.module.scss"
+import eggplantCss from "./colors/all-colors.eggplant.module.scss"
+import kiwiCss from "./colors/all-colors.kiwi.module.scss"
+import strawberryCss from "./colors/all-colors.strawberry.module.scss"
+import lemonCss from "./colors/all-colors.lemon.module.scss"
+import grayCss from "./colors/all-colors.gray.module.scss"
+import systemStateCss from "./colors/system-state.module.scss"
 
 const sanitizeKeys = (
   css: { [key: string]: string },

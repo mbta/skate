@@ -1,0 +1,106 @@
+@use "../../abstracts" as ui;
+
+.c-vehicle-icon__triangle {
+  fill: ui.$color-vehicle-normal;
+  stroke: ui.$color-bg-base;
+  stroke-width: 2;
+
+  .logged-out & {
+    fill: ui.$color-gray-300;
+    stroke: ui.$color-gray-600;
+    stroke-width: 1px;
+  }
+  .on-time & {
+    fill: ui.$color-vehicle-ontime;
+  }
+  .early.early-red & {
+    fill: ui.$color-vehicle-red;
+  }
+  .early.early-blue & {
+    fill: ui.$color-vehicle-blue;
+  }
+  .late.early-red & {
+    fill: ui.$color-vehicle-blue;
+  }
+  .late.early-blue & {
+    fill: ui.$color-vehicle-red;
+  }
+  .off-course & {
+    fill: ui.$color-vehicle-off-course;
+  }
+}
+
+.c-vehicle-icon__ghost-highlight {
+  fill: none;
+  stroke: none;
+  stroke-width: 9;
+}
+
+.c-vehicle-icon__ghost-body {
+  fill: ui.$color-vehicle-ghost;
+  stroke: ui.$color-vehicle-ghost-border;
+  stroke-width: 3;
+}
+
+.c-vehicle-icon__ghost-eye {
+  fill: ui.$color-vehicle-ghost-border;
+}
+
+.c-vehicle-icon__label-background {
+  fill: ui.$color-bg-base;
+
+  .c-vehicle-icon--highlighted & {
+    fill: ui.$color-component-highlight;
+  }
+}
+
+.c-vehicle-icon__label {
+  fill: currentColor;
+}
+
+.c-vehicle-icon__variant {
+  fill: ui.$color-font-light;
+
+  .ghost & {
+    fill: ui.$color-vehicle-ghost-border;
+  }
+}
+
+.c-vehicle-icon--small {
+  .c-vehicle-icon__label {
+    @include ui.font-tiny;
+  }
+
+  .c-vehicle-icon__variant {
+    @include ui.font-tiny;
+  }
+}
+
+.c-vehicle-icon--medium {
+  .c-vehicle-icon__label {
+    @include ui.font-tiny;
+  }
+
+  .c-vehicle-icon__variant {
+    @include ui.font-small;
+  }
+}
+
+.c-vehicle-icon--large {
+  .c-vehicle-icon__label {
+    @include ui.font-header-big;
+
+    &--extended {
+      @include ui.font-header-small;
+    }
+  }
+
+  .c-vehicle-icon__variant {
+    @include ui.font-big;
+  }
+}
+
+.c-icon-battery-status {
+  width: 18px;
+  height: 16px;
+}

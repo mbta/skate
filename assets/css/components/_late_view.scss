@@ -1,0 +1,354 @@
+@use "sass:map";
+@use "../abstracts" as ui;
+
+$late-view-background-color: ui.$color-bg-light;
+
+.c-late-view {
+  @include ui.modal-content;
+  background-color: $late-view-background-color;
+  height: 100%;
+  width: 33.5rem;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: map.get(ui.$z-page-layout-context, "view");
+
+  @media screen and (max-width: map.get(ui.$breakpoints, "max-mobile-landscape-tablet-portrait-width")) {
+    width: 100vw;
+  }
+}
+
+.c-late-view__content-wrapper {
+  height: 100%;
+  overflow-y: scroll;
+}
+
+.c-late-view__panels {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem 0 1.6rem;
+}
+
+.c-late-view__panel {
+  overflow-x: scroll;
+  background-color: ui.$white;
+  border-radius: 0.5rem;
+  filter: drop-shadow(0px 8px 25px rgba(23, 31, 38, 0.14))
+    drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.11))
+    drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.06));
+
+  height: fit-content;
+
+  margin-bottom: 2.25rem;
+
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .c-late-view__panel-header {
+    font: inherit;
+    margin: 0;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  table {
+    border-collapse: collapse;
+    font-size: 0.75rem;
+    width: 100%;
+
+    thead {
+      background-color: ui.$color-bg-light;
+      border-bottom: solid ui.$color-primary-dark-legacy 1px;
+      border-top: solid ui.$color-bg-medium 1px;
+      color: ui.$color-component-dark;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    tbody {
+      tr {
+        border-right: solid transparent 1px;
+        border-left: solid transparent 1px;
+      }
+
+      tr:not(:last-child) {
+        border-bottom: solid ui.$color-secondary-light 1px;
+      }
+
+      tr:hover {
+        border-right: solid ui.$color-bg-medium 1px;
+        border-left: solid ui.$color-bg-medium 1px;
+        box-shadow: 0 0 3px 0 rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    th {
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      vertical-align: top;
+    }
+
+    td {
+      padding-bottom: 1rem;
+      padding-top: 1rem;
+    }
+  }
+}
+
+.c-late-view__missing-logons {
+  width: 100%;
+}
+
+.c-late-view__late-buses {
+  width: 100%;
+}
+
+.c-late-view__run-link {
+  align-items: center;
+  display: flex;
+  font-weight: 600;
+  height: 100%;
+
+  .c-late-view__run-icon {
+    display: inline-block;
+    margin-right: 0.375rem;
+    position: relative;
+    width: 1.25rem;
+  }
+
+  svg {
+    position: absolute;
+    right: 0;
+  }
+
+  .c-late-view__block-waiver-icon {
+    svg {
+      height: 1.25rem;
+      stroke: ui.$color-primary-dark-legacy;
+      top: -0.625rem;
+      width: 1.25rem;
+    }
+  }
+
+  .c-late-view__ghost-icon {
+    svg {
+      height: 1.25rem;
+      top: -0.625rem;
+      width: 1.25rem;
+    }
+  }
+
+  .c-late-view__up-right-icon {
+    svg {
+      height: 0.5rem;
+      stroke: ui.$color-primary-dark-legacy;
+      top: -0.25rem;
+      width: 0.5rem;
+    }
+  }
+}
+
+.c-late-view__hide-check-header {
+  width: 5%;
+  min-width: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.c-late-view__adherence-header {
+  width: 15%;
+}
+
+.c-late-view__route-header {
+  width: 15%;
+}
+
+.c-late-view__vehicle-header {
+  width: 15%;
+}
+
+.c-late-view__run-number-header {
+  width: 15%;
+}
+
+.c-late-view__scheduled-logon-header {
+  width: 20%;
+}
+
+.c-late-view__location-header {
+  width: 45%;
+}
+
+.c-late-view__operator-header {
+  padding-left: 0.5rem;
+  width: 35%;
+}
+
+.c-late-view__run-number-cell {
+  position: relative;
+  text-decoration: underline;
+
+  a {
+    cursor: pointer;
+  }
+}
+
+.c-late-view__operator-name {
+  padding-left: 0.5rem;
+}
+
+.c-late-view__route-pill {
+  background: ui.$color-primary-dark-legacy;
+  border-radius: 0.25rem;
+  font-family: ui.$font-family-route-pill;
+  width: 1.625rem;
+  height: 0.9375rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: ui.$white;
+}
+
+.c-late-view__popup {
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.25);
+  border: 1px solid #e5e7eb;
+  position: absolute;
+  bottom: 1rem;
+  left: 3rem;
+  width: 28rem;
+  background-color: ui.$color-gray-50;
+  border-radius: 0.25rem;
+  padding: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  button {
+    padding: 0.25rem;
+    position: absolute;
+    top: 0.5rem;
+    right: 0.75rem;
+    border-radius: 0.25rem;
+
+    svg {
+      height: 0.75rem;
+      width: 0.75rem;
+      position: relative;
+      top: 0.125rem;
+      padding-right: 0.25rem;
+    }
+  }
+}
+
+.c-late-view__hide-popup {
+  button {
+    background-color: #055c66;
+    color: ui.$color-gray-50;
+
+    &:hover {
+      background-color: #118d86;
+    }
+
+    svg path {
+      stroke: ui.$color-gray-50;
+    }
+  }
+}
+
+.c-late-view__unhide-popup {
+  button {
+    background-color: ui.$color-gray-50;
+    color: #055c66;
+  }
+}
+
+.c-late-view__data-row {
+  td:first-child {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  input:hover::before {
+    background-color: #beede2;
+    content: "\000A0";
+    opacity: 0.3;
+    display: block;
+    height: 200%;
+    width: 200%;
+    position: relative;
+    top: -50%;
+    left: -50%;
+    clip-path: circle(50%);
+    -webkit-clip-path: circle(50%);
+  }
+}
+
+.c-late-view__data-row--selected {
+  background-color: #f1f8f3;
+}
+
+.c-late-view__hide-toggle {
+  svg {
+    height: 1rem;
+    width: 1rem;
+  }
+}
+
+.c-late-view__toggle-exterior {
+  display: inline-block;
+  width: 2rem;
+  margin-left: 0.5rem;
+  position: relative;
+  border-width: 1px;
+}
+
+.c-late-view__toggle-interior {
+  width: 1rem;
+  position: absolute;
+  border-width: 1px;
+  top: -1px;
+}
+
+.c-late-view__toggle-exterior,
+.c-late-view__toggle-interior {
+  height: 1rem;
+  border-radius: 0.5rem;
+  border-style: solid;
+}
+
+.c-late-view__hide-toggle--hidden {
+  svg path {
+    stroke: #6e717d;
+  }
+
+  .c-late-view__toggle-interior {
+    left: -1px;
+  }
+
+  .c-late-view__toggle-exterior,
+  .c-late-view__toggle-interior {
+    border-color: #6e717d;
+  }
+}
+
+.c-late-view__hide-toggle--unhidden {
+  svg path {
+    stroke: ui.$color-gray-800;
+  }
+
+  .c-late-view__toggle-interior {
+    right: -1px;
+    background-color: ui.$color-gray-800;
+  }
+
+  .c-late-view__toggle-exterior,
+  .c-late-view__toggle-interior {
+    border-color: ui.$color-gray-800;
+  }
+}

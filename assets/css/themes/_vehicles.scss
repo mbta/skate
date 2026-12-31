@@ -1,0 +1,17 @@
+@use "../abstracts/color/legacy";
+
+:root {
+  --color-vehicle-off-course: #{legacy.$color-vehicle-off-course};
+  --color-vehicle-ontime: #{legacy.$color-vehicle-ontime};
+}
+
+:root,
+.early-red {
+  --color-vehicle-early: #{legacy.$color-vehicle-red};
+  --color-vehicle-late: #{legacy.$color-vehicle-blue};
+}
+
+.early-blue {
+  --color-vehicle-early: #{legacy.$color-vehicle-blue};
+  --color-vehicle-late: #{legacy.$color-vehicle-red};
+}

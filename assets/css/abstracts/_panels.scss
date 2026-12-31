@@ -1,0 +1,14 @@
+$map-page-search-panel-width: 24rem;
+// Leave room for the drawer tab and Leaflet's 10px margin.
+$drawer-panel-width: Min(
+  $map-page-search-panel-width,
+  calc((100vw - 2rem - 10px))
+);
+
+$z-map-page-context: (
+  "map": 100,
+  "drawer-backdrop": 199,
+  "drawer": 200,
+  "search-drawer-backdrop": 199,
+  "search-drawer": 200,
+);

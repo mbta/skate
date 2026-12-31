@@ -1,0 +1,134 @@
+@use "sass:map";
+@use "../../abstracts" as ui;
+
+$map-component-z-index: (
+  "overlay-cutout": 800,
+  "control-layer": 1000,
+);
+
+.c-vehicle-map {
+  .c-street-view-switch {
+    // Same control layer as leaflet controls
+    z-index: map.get($map-component-z-index, "control-layer");
+  }
+
+  .c-cutout-overlay {
+    // Below controls, above map
+    z-index: map.get($map-component-z-index, "overlay-cutout");
+  }
+}
+
+.c-vehicle-properties-panel__location .c-vehicle-map .leaflet-right {
+  padding-right: calc(env(safe-area-inset-right) - #{ui.$vpp-location-padding});
+}
+
+.c-vehicle-map__train-icon {
+  fill: ui.$white;
+  stroke: ui.$color-component-dark;
+  stroke-width: 4;
+  width: 12px;
+  height: 12px;
+
+  svg {
+    overflow: visible;
+  }
+}
+
+.c-vehicle-map__route-shape {
+  stroke: ui.$color-kiwi-500;
+  stroke-opacity: 0.5;
+  stroke-width: 5;
+}
+
+.c-vehicle-map__route-shape:focus {
+  outline: none;
+}
+
+.route-shape--rail {
+  stroke-opacity: 1;
+  stroke-width: 4;
+}
+
+.c-vehicle-map__route-shape.route-shape--blue {
+  stroke: ui.$color-mbta-blue;
+}
+
+.c-vehicle-map__route-shape.route-shape--green {
+  stroke: ui.$color-mbta-green;
+}
+
+.c-vehicle-map__route-shape.route-shape--orange {
+  stroke: ui.$color-mbta-orange;
+}
+
+.c-vehicle-map__route-shape.route-shape--red {
+  stroke: ui.$color-mbta-red;
+}
+
+.c-vehicle-map__route-shape:not(.c-vehicle-map__route-shape--no-hover):hover,
+.c-vehicle-map__route-shape--selected {
+  stroke-width: 7;
+}
+
+.c-vehicle-map__route-shape--satellite {
+  stroke: ui.$color-kiwi-300;
+  stroke-opacity: 1;
+}
+
+.leaflet-tooltip.c-vehicle-map__mobile-friendly-tooltip,
+.leaflet-tooltip.route-shape__tooltip {
+  background-color: ui.$color-tooltip-background;
+  color: ui.$white;
+  border-color: ui.$color-tooltip-background;
+  opacity: 1 !important;
+}
+
+.leaflet-popup.c-vehicle-map__mobile-friendly-tooltip .leaflet-popup-content {
+  margin: 0px;
+  background-color: ui.$color-tooltip-background;
+  opacity: 1 !important;
+  text-align: center;
+}
+
+.leaflet-popup.c-vehicle-map__mobile-friendly-tooltip
+  .leaflet-popup-content-wrapper {
+  background-color: ui.$color-tooltip-background;
+  color: ui.$white;
+  padding: 0;
+  box-shadow: none;
+}
+
+.leaflet-popup.c-vehicle-map__mobile-friendly-tooltip .leaflet-popup-content {
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.leaflet-popup.c-vehicle-map__mobile-friendly-tooltip {
+  margin-bottom: 6px !important;
+}
+
+// Hide popup pointer triangle - replaced by tooltip triangle
+.leaflet-popup.c-vehicle-map__mobile-friendly-tooltip
+  .leaflet-popup-tip-container {
+  display: none;
+}
+
+// The tooltip triangle
+.leaflet-tooltip-top.c-vehicle-map__mobile-friendly-tooltip::before,
+.leaflet-tooltip-top.route-shape__tooltip::before {
+  border-top-color: ui.$color-tooltip-background;
+}
+
+.c-garage-icon__label {
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 2px;
+  font-family: ui.$font-family;
+  font-weight: 600;
+  color: ui.$color-gray-800;
+
+  &--satellite {
+    stroke-width: 4px;
+    letter-spacing: 0.03rem;
+  }
+}

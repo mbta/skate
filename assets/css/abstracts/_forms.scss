@@ -1,0 +1,52 @@
+@use "sass:color";
+@use "buttons";
+@use "color/tokens_2024" as palette;
+
+@mixin filter-placeholder {
+  color: palette.$gray-700;
+}
+
+@mixin filter-border {
+  border-color: palette.$eggplant-500;
+
+  &:hover {
+    border-color: palette.$eggplant-500;
+    box-shadow: 0 0 0 4px color.change(palette.$eggplant-500, $alpha: 0.25);
+  }
+
+  &::placeholder {
+    @include filter-placeholder;
+  }
+}
+
+@mixin filter-input {
+  padding-right: 64px;
+  text-overflow: ellipsis;
+  @include filter-border;
+}
+
+@mixin filter-input-controls {
+  position: absolute;
+  // Stick to the right edge without intercepting events on the text input.
+  inset: 0;
+  left: unset;
+  width: 0;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: end;
+
+  button {
+    @include buttons.button-icon(16px);
+    color: palette.$gray-800;
+    min-width: 32px;
+
+    &:hover,
+    &:focus {
+      color: var(--bs-primary);
+    }
+
+    span svg {
+      stroke: none;
+    }
+  }
+}

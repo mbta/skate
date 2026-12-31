@@ -1,0 +1,135 @@
+@use "color/legacy" as legacy;
+@use "color/tokens_2024" as palette;
+
+@mixin button-base {
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.3125rem;
+  text-decoration: none;
+}
+
+@mixin button-light {
+  @include button-base;
+  background-color: legacy.$color-button-light;
+
+  &:focus,
+  &:hover {
+    background-color: legacy.$color-secondary-medium;
+  }
+}
+
+@mixin button-primary-legacy {
+  @include button-base;
+  background-color: legacy.$color-primary-legacy;
+  color: legacy.$color-font-light;
+
+  &:focus,
+  &:hover {
+    background-color: legacy.$color-primary-dark-legacy;
+  }
+}
+
+@mixin -primary($background, $hover, $disabled) {
+  color: legacy.$white;
+  padding: 8px;
+  background-color: $background;
+  border-radius: 4px;
+
+  &:hover {
+    background-color: $hover;
+  }
+
+  &:focus-visible {
+    background-color: $background;
+    outline: 2px solid $background;
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    background-color: $disabled;
+  }
+}
+
+@mixin button-primary {
+  @include -primary(
+    legacy.$eggplant-700,
+    legacy.$eggplant-500,
+    legacy.$gray-500
+  );
+}
+
+@mixin button-primary-new {
+  @include -primary(palette.$eggplant-500, #5d3092, palette.$gray-400);
+}
+
+@mixin button-secondary {
+  color: legacy.$eggplant-700;
+  background-color: legacy.$white;
+  border: 1px solid legacy.$eggplant-700;
+  border-radius: 4px;
+  span svg path {
+    stroke: currentColor;
+  }
+
+  &:hover {
+    color: legacy.$white;
+    background-color: legacy.$eggplant-700;
+  }
+
+  &:focus {
+    border: 2px solid legacy.$eggplant-500;
+  }
+
+  &:disabled {
+    color: legacy.$white;
+    background-color: legacy.$gray-500;
+  }
+}
+
+@mixin button-disabled {
+  @include button-base;
+  background-color: legacy.$color-button-disabled;
+  color: legacy.$color-font-grey;
+  cursor: default;
+}
+
+@mixin button-transparent {
+  color: currentColor;
+
+  &:focus,
+  &:hover {
+    color: legacy.$color-secondary-dark;
+  }
+}
+
+@mixin button-icon($size) {
+  // Typical HTML: <button><span><svg/></span>optional text</button>
+  span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: $size;
+
+    svg {
+      stroke: currentColor;
+      fill: currentColor;
+      height: $size;
+      width: $size;
+    }
+  }
+}
+
+@mixin button-text {
+  color: legacy.$color-button-secondary;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0;
+  text-decoration: none;
+
+  &:focus,
+  &:hover {
+    color: legacy.$color-primary-legacy;
+  }
+}

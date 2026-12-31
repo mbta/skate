@@ -1,0 +1,16 @@
+@use "../abstracts" as ui;
+
+.c-user-avatar {
+  .c-user-avatar__circle {
+    fill: var(--bs-primary);
+  }
+
+  text {
+    fill: ui.$white;
+    font-size: var(--font-size-l);
+    font-weight: var(--font-weight-semi);
+    text-anchor: middle;
+
+    user-select: none;
+  }
+}

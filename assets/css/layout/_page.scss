@@ -1,0 +1,27 @@
+@use "../abstracts" as ui;
+
+.l-page {
+  height: 100%;
+  overflow: scroll;
+}
+
+.c-page__container {
+  background: ui.$color-bg-light;
+  box-sizing: border-box;
+  max-width: 34rem;
+  min-height: 100%;
+  padding: 2rem;
+}
+
+.c-page__title {
+  @include ui.font-header;
+  text-align: center;
+}
+
+.c-page__section {
+  background-color: ui.$white;
+  border-radius: 8px;
+  box-shadow: ui.$subtle-box-shadow;
+  margin-bottom: 1rem;
+  padding: 0.5rem 1rem;
+}

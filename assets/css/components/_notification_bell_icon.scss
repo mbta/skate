@@ -1,0 +1,25 @@
+@use "../abstracts" as ui;
+
+.c-notification-bell-icon--open {
+  path {
+    fill: ui.$color-secondary-dark;
+  }
+}
+
+.c-notification-bell-icon--closed {
+  path {
+    fill: ui.$color-secondary-light;
+  }
+}
+
+.c-notification-bell-icon--read {
+  circle {
+    display: none;
+  }
+}
+
+.c-notification-bell-icon--unread {
+  circle {
+    fill: ui.$color-component-red;
+  }
+}

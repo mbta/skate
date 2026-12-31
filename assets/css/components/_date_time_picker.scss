@@ -1,0 +1,70 @@
+@use "../abstracts/color/tokens_2024" as palette;
+
+.flatpickr-calendar {
+  .flatpickr-current-month {
+    .flatpickr-monthDropdown-months {
+      // fix bug in flatpickr where year overflows
+      display: inline-block !important;
+      font-weight: 600;
+      font-size: 1.25rem;
+    }
+
+    input.cur-year {
+      color: palette.$gray-700;
+      font-weight: 600;
+      font-size: 1.25rem;
+    }
+  }
+
+  .flatpickr-prev-month,
+  .flatpickr-next-month {
+    svg {
+      fill: palette.$gray-900;
+    }
+
+    &:hover svg {
+      fill: palette.$eggplant-500 !important;
+    }
+  }
+
+  .flatpickr-day {
+    color: palette.$black;
+
+    &.today {
+      border: unset;
+    }
+
+    &:hover,
+    &:not(.flatpickr-disabled).today:hover {
+      color: palette.$black;
+      background-color: palette.$gray-300;
+      border-color: palette.$gray-300;
+    }
+
+    &.prevMonthDay,
+    &.nextMonthDay {
+      &:not(.flatpickr-disabled):not(.selected) {
+        color: palette.$gray-500;
+      }
+    }
+
+    &.disabled {
+      color: palette.$gray-300;
+    }
+
+    &.selected,
+    &.selected.prevMonthDay,
+    &.selected.nextMonthDay,
+    &.selected.today {
+      color: palette.$white;
+      background-color: palette.$eggplant-500;
+      border-color: palette.$eggplant-500;
+
+      &:hover {
+        color: palette.$white;
+        background-color: palette.$eggplant-300;
+        border-color: palette.$eggplant-300;
+      }
+    }
+  }
+}
